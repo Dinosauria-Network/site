@@ -121,6 +121,37 @@
       "verified": true
     }
   ],
+  "giraffatitan": [
+    {
+      "id": "muvhn-skull-replica",
+      "label": "Skull (replica)",
+      "element": "skull",
+      "specimen": "Giraffatitan brancai skull replica (MUVHN teaching collection, 1:4 scale)",
+      "file": "/models/giraffatitan/muvhn-skull-replica.glb",
+      "poster": "/images/models/giraffatitan/muvhn-skull-replica.jpg",
+      "triangles": 149996,
+      "vertices": 75000,
+      "sizeBytes": 3301272,
+      "scanMethod": "structured-light",
+      "cameraOrbit": "180deg 85deg 80%",
+      "notes": [
+        "Einscan Pro scan of a plaster copy of a 1:4-scale metal replica of a Giraffatitan brancai skull from Tendaguru, Tanzania (MUVHN teaching collection). The replica is truncated at the base, as preserved in the teaching copy."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "José Antonio Villena Gómez / MUVHN — Zenodo (CC BY 4.0)",
+      "source": {
+        "name": "Zenodo (Objaverse / Sketchfab)",
+        "url": "https://zenodo.org/records/10422080",
+        "fileUrl": ".cache/models/Giraffatitan_skull_replica.glb"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
   "massospondylus": [
     {
       "id": "neotype-anterior-cervicals",
