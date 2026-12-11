@@ -48,3 +48,6 @@ next-env.d.ts
 /.agents/
 .notfair-src/
 skills-lock.json
+
+# 3D model import scratch (downloaded source meshes; the decimated GLBs live in public/models/)
+/.cache/

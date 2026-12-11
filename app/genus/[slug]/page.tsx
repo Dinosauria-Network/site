@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import { getGenusBySlug, getAllGenera, getGenusPeriodLabel } from "@/lib/genus-data";
 import type { FossilLocation } from "@/lib/genus-data";
+import { getModelsForGenus } from "@/lib/fossil-models";
 import { pageTitle, SITE_NAME } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
 import GenusFossilSection from "@/components/GenusFossilSection";
+import GenusModelViewer from "@/components/GenusModelViewer";
 
 export async function generateStaticParams() {
   const genera = getAllGenera();
@@ -62,6 +64,7 @@ export default async function GenusPage({
 
   const fossilLocations = genus.meta?.fossilLocations ?? [];
   const regions = fossilLocations.length ? summarizeRegions(fossilLocations) : null;
+  const models = getModelsForGenus(genus.post_name);
 
   // Derive which Mesozoic periods this genus is actually found in.
   // Primary: the `period` field on each bubble. Fallback: infer from maxMa.
@@ -90,6 +93,8 @@ export default async function GenusPage({
       </PageHeader>
 
       <main className="genus-content">
+        {models.length > 0 && <GenusModelViewer models={models} genusName={genus.post_title} />}
+
         <article className="genus-article">
           <p>
             {genus.post_content ||
