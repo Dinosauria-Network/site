@@ -13,14 +13,14 @@
       "scanMethod": "unknown",
       "cameraOrbit": "35deg 72deg 85%",
       "notes": [
-        "Digitised as an isolated element by the Smithsonian \u2014 a single claw, not the skeleton."
+        "Digitised as an isolated element by the Smithsonian — a single claw, not the skeleton."
       ],
       "licence": {
         "id": "cc0-1.0",
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "credit": "Smithsonian Institution \u2014 3D Digitization (CC0 1.0)",
+      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
       "source": {
         "name": "Smithsonian 3D Digitization",
         "url": "https://3d.si.edu/object/3d/allosaurus-fragilis-marsh-1877-claw:5ea6957a-316c-44e6-953d-13a5e339c92c",
@@ -51,7 +51,7 @@
         "name": "CC BY 2.5",
         "url": "https://creativecommons.org/licenses/by/2.5/"
       },
-      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel \u2014 PLOS ONE (CC BY 2.5)",
+      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel — PLOS ONE (CC BY 2.5)",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Aquilops_cranium_scan.stl",
@@ -80,7 +80,7 @@
         "name": "CC BY 2.5",
         "url": "https://creativecommons.org/licenses/by/2.5/"
       },
-      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel \u2014 PLOS ONE (CC BY 2.5)",
+      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel — PLOS ONE (CC BY 2.5)",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Aquilops_lower_jaw_scan.stl",
@@ -95,7 +95,7 @@
       "id": "neotype-anterior-cervicals",
       "label": "Anterior cervical vertebrae",
       "element": "vertebrae",
-      "specimen": "Neotype specimen \u2014 anterior cervical series",
+      "specimen": "Neotype specimen — anterior cervical series",
       "file": "/models/massospondylus/neotype-anterior-cervicals.glb",
       "poster": "/images/models/massospondylus/neotype-anterior-cervicals.jpg",
       "triangles": 150000,
@@ -111,7 +111,7 @@
         "name": "CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "credit": "Barrett, Chapelle, Staunton, Botha & Choiniere, 'Postcranial osteology of the neotype specimen of Massospondylus carinatus' (2019) \u2014 CC BY 4.0",
+      "credit": "Barrett, Chapelle, Staunton, Botha & Choiniere, 'Postcranial osteology of the neotype specimen of Massospondylus carinatus' (2019) — CC BY 4.0",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Massospondylus_Neotype_Anterior_Cervicals.stl",
@@ -142,7 +142,7 @@
         "name": "CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "credit": "Farke, Chok, Herrero, Scolieri & Werning, PeerJ 1:e182 (2013) \u2014 CC BY 4.0",
+      "credit": "Farke, Chok, Herrero, Scolieri & Werning, PeerJ 1:e182 (2013) — CC BY 4.0",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Parasaurolophus_Juvenile_Right_Skeleton_RAM14000_Scan.stl",
@@ -166,18 +166,47 @@
       "scanMethod": "unknown",
       "cameraOrbit": "35deg 72deg 85%",
       "notes": [
-        "One of a pair of tail spikes from USNM V6531, digitised as an isolated element by the Smithsonian \u2014 not the skeleton."
+        "One of a pair of tail spikes from USNM V6531, digitised as an isolated element by the Smithsonian — not the skeleton."
       ],
       "licence": {
         "id": "cc0-1.0",
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "credit": "Smithsonian Institution \u2014 3D Digitization (CC0 1.0)",
+      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
       "source": {
         "name": "Smithsonian 3D Digitization",
         "url": "https://3d.si.edu/object/3d/stegosaurus-stenops-marsh-1887-tail-spike:68adcbc1-84bc-4e3c-9f85-a08c81a5a820",
         "fileUrl": "https://3d-api.si.edu/content/document/3d_package:68adcbc1-84bc-4e3c-9f85-a08c81a5a820/resources/Stegosaurus_stenops_Marsh__1887-150k-4096_std.glb"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    },
+    {
+      "id": "usnm-v6531-tail-spike-b",
+      "label": "Tail spike B",
+      "element": "other",
+      "specimen": "USNM V6531",
+      "file": "/models/stegosaurus/usnm-v6531-tail-spike-b.glb",
+      "poster": "/images/models/stegosaurus/usnm-v6531-tail-spike-b.jpg",
+      "triangles": 149995,
+      "vertices": 74996,
+      "sizeBytes": 3301040,
+      "scanMethod": "unknown",
+      "cameraOrbit": "215deg 72deg 85%",
+      "notes": [
+        "The second of a pair of tail spikes from USNM V6531, digitised as an isolated element by the Smithsonian — not the skeleton."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
+      "source": {
+        "name": "Smithsonian 3D Digitization",
+        "url": "https://3d.si.edu/object/3d/stegosaurus-stenops-marsh-1887-b-tail-spike:49a64b98-2d21-4d9b-a1e0-b0360fcb9e2d",
+        "fileUrl": "https://3d-api.si.edu/content/document/3d_package:49a64b98-2d21-4d9b-a1e0-b0360fcb9e2d/resources/Stegosaurus_stenops_Marsh__1887-150k-4096_std.glb"
       },
       "importedAt": "2026-12-11",
       "verified": true
@@ -204,7 +233,7 @@
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "credit": "Smithsonian Institution \u2014 3D Digitization (CC0 1.0)",
+      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
       "source": {
         "name": "Wikimedia Commons / Smithsonian 3D Digitization",
         "url": "https://commons.wikimedia.org/wiki/File:Triceratops_horridus_Marsh_1889-150k_(Smithsonian_Institute).stl",
@@ -228,14 +257,14 @@
       "scanMethod": "photogrammetry",
       "cameraOrbit": "35deg 74deg 88%",
       "notes": [
-        "Scan of a skull cast held by the Mus\u00e9um d'histoire naturelle de Gen\u00e8ve (MHNG GEPI V2246), not an original fossil; the source does not identify the original specimen the cast was taken from."
+        "Scan of a skull cast held by the Muséum d'histoire naturelle de Genève (MHNG GEPI V2246), not an original fossil; the source does not identify the original specimen the cast was taken from."
       ],
       "licence": {
         "id": "cc-by-sa-3.0-fr",
         "name": "CC BY-SA 3.0 fr",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/fr/"
       },
-      "credit": "Rama \u2014 Wikimedia Commons (CC BY-SA 3.0 fr)",
+      "credit": "Rama — Wikimedia Commons (CC BY-SA 3.0 fr)",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_skull_at_the_Mus%C3%A9um_d%27histoire_naturelle_de_Gen%C3%A8ve-High_poly.stl",
