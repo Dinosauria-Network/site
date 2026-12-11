@@ -57,6 +57,105 @@ export function readStl(buf: Buffer): RawMesh {
   return { positions, triangleCount, ascii: false };
 }
 
+// --- GLB input ---------------------------------------------------------------
+// Some sources publish GLB instead of STL (e.g. Smithsonian 3D Digitization
+// via 3d-api.si.edu). Reading them through the same pipeline keeps one
+// decimation/AO/poster path: expand the indexed geometry (with node world
+// transforms baked) into the triangle soup the rest of the pipeline expects.
+// Draco-compressed primitives are rejected — use the uncompressed file.
+
+type Mat4 = number[]; // column-major, glTF convention
+
+function mat4Identity(): Mat4 {
+  return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+}
+
+function mat4Multiply(a: Mat4, b: Mat4): Mat4 {
+  const out = new Array(16).fill(0);
+  for (let col = 0; col < 4; col++) {
+    for (let row = 0; row < 4; row++) {
+      let sum = 0;
+      for (let k = 0; k < 4; k++) sum += a[k * 4 + row] * b[col * 4 + k];
+      out[col * 4 + row] = sum;
+    }
+  }
+  return out;
+}
+
+function mat4FromTRS(t: number[], q: number[], s: number[]): Mat4 {
+  const [x, y, z, w] = q;
+  const x2 = x + x, y2 = y + y, z2 = z + z;
+  const xx = x * x2, xy = x * y2, xz = x * z2;
+  const yy = y * y2, yz = y * z2, zz = z * z2;
+  const wx = w * x2, wy = w * y2, wz = w * z2;
+  return [
+    (1 - (yy + zz)) * s[0], (xy + wz) * s[0], (xz - wy) * s[0], 0,
+    (xy - wz) * s[1], (1 - (xx + zz)) * s[1], (yz + wx) * s[1], 0,
+    (xz + wy) * s[2], (yz - wx) * s[2], (1 - (xx + yy)) * s[2], 0,
+    t[0], t[1], t[2], 1,
+  ];
+}
+
+function mat4ApplyPoint(m: Mat4, x: number, y: number, z: number): [number, number, number] {
+  return [
+    m[0] * x + m[4] * y + m[8] * z + m[12],
+    m[1] * x + m[5] * y + m[9] * z + m[13],
+    m[2] * x + m[6] * y + m[10] * z + m[14],
+  ];
+}
+
+/** Read a .glb file into the same triangle-soup shape as {@link readStl}. */
+export async function readGlb(filePath: string): Promise<RawMesh> {
+  const io = new NodeIO();
+  const doc = await io.read(filePath);
+  const chunks: number[][] = [];
+  let triangleCount = 0;
+
+  function visit(node: { getTranslation(): number[]; getRotation(): number[]; getScale(): number[]; getMatrix(): number[] | null; getMesh(): unknown; listChildren(): unknown[] }, parent: Mat4) {
+    const local = node.getMatrix() ?? mat4FromTRS(node.getTranslation(), node.getRotation(), node.getScale());
+    const world = mat4Multiply(parent, Array.from(local));
+    const mesh = node.getMesh() as null | { listPrimitives(): Array<{ getMode(): number; getIndices(): { getArray(): ArrayLike<number> } | null; getAttribute(name: string): { getArray(): ArrayLike<number> } | null; getExtension?(name: string): unknown }> };
+    if (mesh) {
+      for (const prim of mesh.listPrimitives()) {
+        if (prim.getMode() !== 4) throw new Error(`Unsupported GLB primitive mode ${prim.getMode()} (want TRIANGLES=4)`);
+        if (prim.getExtension?.("KHR_draco_mesh_compression")) {
+          throw new Error("Draco-compressed GLB primitives are not supported — re-export without Draco.");
+        }
+        const posAttr = prim.getAttribute("POSITION");
+        if (!posAttr) continue;
+        const pos = Float32Array.from(posAttr.getArray() as ArrayLike<number>);
+        const idxAttr = prim.getIndices();
+        const indices = idxAttr ? Array.from(idxAttr.getArray() as ArrayLike<number>) : Array.from({ length: pos.length / 3 }, (_, i) => i);
+        if (indices.length % 3 !== 0) throw new Error("GLB primitive index count is not divisible by 3");
+        const soup: number[] = [];
+        for (const index of indices) {
+          const [x, y, z] = mat4ApplyPoint(world, pos[index * 3], pos[index * 3 + 1], pos[index * 3 + 2]);
+          soup.push(x, y, z);
+        }
+        chunks.push(soup);
+        triangleCount += indices.length / 3;
+      }
+    }
+    for (const child of node.listChildren()) {
+      visit(child as never, world);
+    }
+  }
+
+  const scenes = doc.getRoot().listScenes();
+  for (const scene of scenes) {
+    for (const child of scene.listChildren()) visit(child as never, mat4Identity());
+  }
+  if (triangleCount === 0) throw new Error("No triangle primitives found in GLB — is the geometry under a scene node?");
+
+  const positions = new Float32Array(triangleCount * 9);
+  let off = 0;
+  for (const soup of chunks) {
+    positions.set(soup, off);
+    off += soup.length;
+  }
+  return { positions, triangleCount, ascii: false };
+}
+
 function rotateX(p: Float32Array, degrees: number): Float32Array {
   const rad = (degrees * Math.PI) / 180;
   const c = Math.cos(rad);

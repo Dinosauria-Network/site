@@ -1,4 +1,35 @@
 {
+  "allosaurus": [
+    {
+      "id": "usnm-v8257-claw",
+      "label": "Claw",
+      "element": "other",
+      "specimen": "USNM V8257",
+      "file": "/models/allosaurus/usnm-v8257-claw.glb",
+      "poster": "/images/models/allosaurus/usnm-v8257-claw.jpg",
+      "triangles": 150000,
+      "vertices": 75002,
+      "sizeBytes": 3301220,
+      "scanMethod": "unknown",
+      "cameraOrbit": "35deg 72deg 85%",
+      "notes": [
+        "Digitised as an isolated element by the Smithsonian — a single claw, not the skeleton."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
+      "source": {
+        "name": "Smithsonian 3D Digitization",
+        "url": "https://3d.si.edu/object/3d/allosaurus-fragilis-marsh-1877-claw:5ea6957a-316c-44e6-953d-13a5e339c92c",
+        "fileUrl": "https://3d-api.si.edu/content/document/3d_package:5ea6957a-316c-44e6-953d-13a5e339c92c/resources/Allosaurus_fragilis_Marsh__1877-150k-4096_std.glb"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
   "aquilops": [
     {
       "id": "omnh-34557-cranium",
@@ -25,6 +56,97 @@
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Aquilops_cranium_scan.stl",
         "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Aquilops_cranium_scan.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    },
+    {
+      "id": "omnh-34557-lower-jaw",
+      "label": "Lower jaw",
+      "element": "jaw",
+      "specimen": "OMNH 34557 (holotype)",
+      "file": "/models/aquilops/omnh-34557-lower-jaw.glb",
+      "poster": "/images/models/aquilops/omnh-34557-lower-jaw.jpg",
+      "triangles": 141151,
+      "vertices": 70617,
+      "sizeBytes": 3107336,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "15deg 74deg 80%",
+      "notes": [
+        "Surface scans of elements from the lower jaw of the holotype (multiple elements, not an articulated jaw)."
+      ],
+      "licence": {
+        "id": "cc-by-2.5",
+        "name": "CC BY 2.5",
+        "url": "https://creativecommons.org/licenses/by/2.5/"
+      },
+      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel — PLOS ONE (CC BY 2.5)",
+      "source": {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Aquilops_lower_jaw_scan.stl",
+        "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Aquilops_lower_jaw_scan.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "erlikosaurus": [
+    {
+      "id": "igm-100-111-skull",
+      "label": "Skull",
+      "element": "skull",
+      "specimen": "IGM 100/111",
+      "file": "/models/erlikosaurus/igm-100-111-skull.glb",
+      "poster": "/images/models/erlikosaurus/igm-100-111-skull.jpg",
+      "triangles": 148438,
+      "vertices": 69745,
+      "sizeBytes": 3177428,
+      "scanMethod": "ct",
+      "cameraOrbit": "35deg 72deg 80%",
+      "notes": [
+        "Digital restoration of a CT-scanned skull: breaks filled and damaged regions restored following Lautenschlager (2016)."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Stephan Lautenschlager — Royal Society Open Science (CC0 1.0)",
+      "source": {
+        "name": "Dryad / Zenodo",
+        "url": "https://doi.org/10.5061/dryad.f26dt",
+        "fileUrl": ".cache/models/Erlikosaurus_skull_model.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "giraffatitan": [
+    {
+      "id": "muvhn-skull-replica",
+      "label": "Skull (replica)",
+      "element": "skull",
+      "specimen": "Giraffatitan brancai skull replica (MUVHN teaching collection, 1:4 scale)",
+      "file": "/models/giraffatitan/muvhn-skull-replica.glb",
+      "poster": "/images/models/giraffatitan/muvhn-skull-replica.jpg",
+      "triangles": 149996,
+      "vertices": 75000,
+      "sizeBytes": 3301272,
+      "scanMethod": "structured-light",
+      "cameraOrbit": "180deg 85deg 80%",
+      "notes": [
+        "Einscan Pro scan of a plaster copy of a 1:4-scale metal replica of a Giraffatitan brancai skull from Tendaguru, Tanzania (MUVHN teaching collection). The replica is truncated at the base, as preserved in the teaching copy."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "José Antonio Villena Gómez / MUVHN — Zenodo (CC BY 4.0)",
+      "source": {
+        "name": "Zenodo (Objaverse / Sketchfab)",
+        "url": "https://zenodo.org/records/10422080",
+        "fileUrl": ".cache/models/Giraffatitan_skull_replica.glb"
       },
       "importedAt": "2026-12-11",
       "verified": true
@@ -87,6 +209,188 @@
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Parasaurolophus_Juvenile_Right_Skeleton_RAM14000_Scan.stl",
         "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Parasaurolophus_Juvenile_Right_Skeleton_RAM14000_Scan.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "stegosaurus": [
+    {
+      "id": "usnm-v6531-tail-spike-a",
+      "label": "Tail spike",
+      "element": "other",
+      "specimen": "USNM V6531",
+      "file": "/models/stegosaurus/usnm-v6531-tail-spike-a.glb",
+      "poster": "/images/models/stegosaurus/usnm-v6531-tail-spike-a.jpg",
+      "triangles": 150000,
+      "vertices": 74998,
+      "sizeBytes": 3301140,
+      "scanMethod": "unknown",
+      "cameraOrbit": "35deg 72deg 85%",
+      "notes": [
+        "One of a pair of tail spikes from USNM V6531, digitised as an isolated element by the Smithsonian — not the skeleton."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
+      "source": {
+        "name": "Smithsonian 3D Digitization",
+        "url": "https://3d.si.edu/object/3d/stegosaurus-stenops-marsh-1887-tail-spike:68adcbc1-84bc-4e3c-9f85-a08c81a5a820",
+        "fileUrl": "https://3d-api.si.edu/content/document/3d_package:68adcbc1-84bc-4e3c-9f85-a08c81a5a820/resources/Stegosaurus_stenops_Marsh__1887-150k-4096_std.glb"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    },
+    {
+      "id": "usnm-v6531-tail-spike-b",
+      "label": "Tail spike B",
+      "element": "other",
+      "specimen": "USNM V6531",
+      "file": "/models/stegosaurus/usnm-v6531-tail-spike-b.glb",
+      "poster": "/images/models/stegosaurus/usnm-v6531-tail-spike-b.jpg",
+      "triangles": 149995,
+      "vertices": 74996,
+      "sizeBytes": 3301040,
+      "scanMethod": "unknown",
+      "cameraOrbit": "215deg 72deg 85%",
+      "notes": [
+        "The second of a pair of tail spikes from USNM V6531, digitised as an isolated element by the Smithsonian — not the skeleton."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
+      "source": {
+        "name": "Smithsonian 3D Digitization",
+        "url": "https://3d.si.edu/object/3d/stegosaurus-stenops-marsh-1887-b-tail-spike:49a64b98-2d21-4d9b-a1e0-b0360fcb9e2d",
+        "fileUrl": "https://3d-api.si.edu/content/document/3d_package:49a64b98-2d21-4d9b-a1e0-b0360fcb9e2d/resources/Stegosaurus_stenops_Marsh__1887-150k-4096_std.glb"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "therizinosaurus": [
+    {
+      "id": "lauthenschlager-2016-claw",
+      "label": "Manual ungual (claw)",
+      "element": "other",
+      "specimen": "Therizinosaurus cheloniformis manual ungual",
+      "file": "/models/therizinosaurus/lauthenschlager-2016-claw.glb",
+      "poster": "/images/models/therizinosaurus/lauthenschlager-2016-claw.jpg",
+      "triangles": 25000,
+      "vertices": 12502,
+      "sizeBytes": 401220,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "35deg 72deg 80%",
+      "notes": [
+        "Digital restoration (remeshed, breaks removed) of a photogrammetry model made from a museum-quality cast of the claw housed at the Sauriermuseum Aathal, Switzerland (Lautenschlager 2016)."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Stephan Lautenschlager — Royal Society Open Science (CC0 1.0)",
+      "source": {
+        "name": "Dryad / Zenodo",
+        "url": "https://doi.org/10.5061/dryad.f26dt",
+        "fileUrl": ".cache/models/Therizinosaurus_claw_model.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "triceratops": [
+    {
+      "id": "usnm-pal500000-skeleton",
+      "label": "Mounted skeleton",
+      "element": "skeleton",
+      "specimen": "USNM PAL500000 (Smithsonian mounted skeleton)",
+      "file": "/models/triceratops/usnm-pal500000-skeleton.glb",
+      "poster": "/images/models/triceratops/usnm-pal500000-skeleton.jpg",
+      "triangles": 149998,
+      "vertices": 74282,
+      "sizeBytes": 3286796,
+      "scanMethod": "unknown",
+      "cameraOrbit": "35deg 74deg 62%",
+      "notes": [
+        "Smithsonian record (NMNH Paleobiology, USNM PAL500000) describes the scan as a complete mounted skeleton."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
+      "source": {
+        "name": "Wikimedia Commons / Smithsonian 3D Digitization",
+        "url": "https://commons.wikimedia.org/wiki/File:Triceratops_horridus_Marsh_1889-150k_(Smithsonian_Institute).stl",
+        "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Triceratops_horridus_Marsh_1889-150k_%28Smithsonian_Institute%29.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "tyrannosaurus": [
+    {
+      "id": "knuthenborg-mounted-replica",
+      "label": "Mounted replica skeleton",
+      "element": "skeleton",
+      "specimen": "Replica mount, Knuthenborg Safaripark (original specimen not documented)",
+      "file": "/models/tyrannosaurus/knuthenborg-mounted-replica.glb",
+      "poster": "/images/models/tyrannosaurus/knuthenborg-mounted-replica.jpg",
+      "triangles": 149998,
+      "vertices": 74778,
+      "sizeBytes": 3296832,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "0deg 82deg 72%",
+      "notes": [
+        "Quick photogrammetry capture (under 2 minutes, single loop of 133 photos) of a replica skeleton mount; the source does not document which specimen the replica is based on."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Rigsters — Wikimedia Commons (CC BY 4.0)",
+      "source": {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_skeleton.stl",
+        "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Tyrannosaurus_rex_skeleton.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    },
+    {
+      "id": "mhng-gepi-v2246-skull-cast",
+      "label": "Skull (cast)",
+      "element": "skull",
+      "specimen": "MHNG GEPI V2246 (skull cast)",
+      "file": "/models/tyrannosaurus/mhng-gepi-v2246-skull-cast.glb",
+      "poster": "/images/models/tyrannosaurus/mhng-gepi-v2246-skull-cast.jpg",
+      "triangles": 149997,
+      "vertices": 74933,
+      "sizeBytes": 3299852,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "35deg 74deg 88%",
+      "notes": [
+        "Scan of a skull cast held by the Muséum d'histoire naturelle de Genève (MHNG GEPI V2246), not an original fossil; the source does not identify the original specimen the cast was taken from."
+      ],
+      "licence": {
+        "id": "cc-by-sa-3.0-fr",
+        "name": "CC BY-SA 3.0 fr",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/fr/"
+      },
+      "credit": "Rama — Wikimedia Commons (CC BY-SA 3.0 fr)",
+      "source": {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_skull_at_the_Mus%C3%A9um_d%27histoire_naturelle_de_Gen%C3%A8ve-High_poly.stl",
+        "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Tyrannosaurus_skull_at_the_Mus%C3%A9um_d%27histoire_naturelle_de_Gen%C3%A8ve-High_poly.stl"
       },
       "importedAt": "2026-12-11",
       "verified": true

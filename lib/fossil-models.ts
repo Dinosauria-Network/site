@@ -15,7 +15,7 @@ import path from "path";
  * self-certifies.
  */
 
-export type ModelLicenceId = "cc0-1.0" | "public-domain" | "cc-by-2.5" | "cc-by-4.0" | "cc-by-sa-4.0";
+export type ModelLicenceId = "cc0-1.0" | "public-domain" | "cc-by-2.5" | "cc-by-4.0" | "cc-by-sa-4.0" | "cc-by-sa-3.0-fr";
 
 export type FossilElement =
   | "skull"
@@ -128,6 +128,11 @@ export const LICENCES: Record<ModelLicenceId, FossilModelLicence> = {
     name: "CC BY-SA 4.0",
     url: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
+  "cc-by-sa-3.0-fr": {
+    id: "cc-by-sa-3.0-fr",
+    name: "CC BY-SA 3.0 fr",
+    url: "https://creativecommons.org/licenses/by-sa/3.0/fr/",
+  },
 };
 
 /**
@@ -140,4 +145,5 @@ export const REUSABLE_LICENCES: ModelLicenceId[] = [
   "cc-by-2.5",
   "cc-by-4.0",
   "cc-by-sa-4.0",
+  "cc-by-sa-3.0-fr",
 ];
