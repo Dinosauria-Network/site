@@ -53,8 +53,15 @@ Dedup runs before the per-adapter `--limit` cap, so re-runs walk forward through
 
 Reuse is tracked in `media_assets` (`reuse_status`: `pending_verification` → `verified`). Nothing auto-flips to `verified`.
 
+### 3D specimen models (`lib/fossil-models.ts`, `scripts/lib/mesh-pipeline.ts`)
+Real scans only — a specimen number and a reusable licence are required, never a reconstruction.
+- **Import**: `models:import -- --genus <slug> --id <id> --label … --specimen … --licence … --credit … --source-url … --file <stl-url>` — welds, decimates to `--target-tris` (default 150k), quantises to `public/models/<slug>/<id>.glb`, renders a matching poster to `public/images/models/`, appends an **unverified** row to `_data/fossil-models.json`
+- **Verify**: `models:verify -- --genus <slug> --id <id>` (human gate — nothing unverified renders); `models:pending` lists the queue
+- Licences: CC0 / public domain / CC BY / CC BY-SA only. NC breaks if the site takes ads; ND breaks because decimation is a derivative
+- Attribution lives on `/models` and under every viewer
+
 ### Routes
-`/` · `/news`, `/news/[id]` · `/genera` · `/genus/[slug]` · `/mesozoic` · `/phylogeny` · `/search` · `/about` · `/how-many-dinosaurs-are-there`
+`/` · `/news`, `/news/[id]` · `/genera` · `/genus/[slug]` · `/mesozoic` · `/phylogeny` · `/search` · `/models` · `/about` · `/how-many-dinosaurs-are-there`
 
 ### Preview mode
 `?preview` (dev only) includes draft stories in `/news` feeds and enables click-through. Disabled in production — drafts are never reachable via query params in a prod build.

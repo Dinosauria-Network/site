@@ -1,0 +1,95 @@
+{
+  "aquilops": [
+    {
+      "id": "omnh-34557-cranium",
+      "label": "Cranium",
+      "element": "skull",
+      "specimen": "OMNH 34557 (holotype)",
+      "file": "/models/aquilops/omnh-34557-cranium.glb",
+      "poster": "/images/models/aquilops/omnh-34557-cranium.jpg",
+      "triangles": 150000,
+      "vertices": 75000,
+      "sizeBytes": 3301184,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "180deg 78deg 85%",
+      "notes": [
+        "Surface scan of the right side of the cranium; the scan covers the outer surface, not the internal cavities."
+      ],
+      "licence": {
+        "id": "cc-by-2.5",
+        "name": "CC BY 2.5",
+        "url": "https://creativecommons.org/licenses/by/2.5/"
+      },
+      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel — PLOS ONE (CC BY 2.5)",
+      "source": {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Aquilops_cranium_scan.stl",
+        "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Aquilops_cranium_scan.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "massospondylus": [
+    {
+      "id": "neotype-anterior-cervicals",
+      "label": "Anterior cervical vertebrae",
+      "element": "vertebrae",
+      "specimen": "Neotype specimen — anterior cervical series",
+      "file": "/models/massospondylus/neotype-anterior-cervicals.glb",
+      "poster": "/images/models/massospondylus/neotype-anterior-cervicals.jpg",
+      "triangles": 150000,
+      "vertices": 75002,
+      "sizeBytes": 3301336,
+      "scanMethod": "ct",
+      "cameraOrbit": "0deg 70deg 75%",
+      "notes": [
+        "Surface scan of the anterior cervical vertebrae of the neotype, not the whole skeleton."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Barrett, Chapelle, Staunton, Botha & Choiniere, 'Postcranial osteology of the neotype specimen of Massospondylus carinatus' (2019) — CC BY 4.0",
+      "source": {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Massospondylus_Neotype_Anterior_Cervicals.stl",
+        "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Massospondylus_Neotype_Anterior_Cervicals.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "parasaurolophus": [
+    {
+      "id": "ram-14000-right-skeleton",
+      "label": "Right-side skeleton",
+      "element": "skeleton",
+      "specimen": "RAM 14000 (juvenile, referred)",
+      "file": "/models/parasaurolophus/ram-14000-right-skeleton.glb",
+      "poster": "/images/models/parasaurolophus/ram-14000-right-skeleton.jpg",
+      "triangles": 200000,
+      "vertices": 100002,
+      "sizeBytes": 4401268,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "35deg 72deg 72%",
+      "notes": [
+        "Referred specimen, not the holotype: RAM 14000 is a juvenile assigned to Parasaurolophus sp."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Farke, Chok, Herrero, Scolieri & Werning, PeerJ 1:e182 (2013) — CC BY 4.0",
+      "source": {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Parasaurolophus_Juvenile_Right_Skeleton_RAM14000_Scan.stl",
+        "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Parasaurolophus_Juvenile_Right_Skeleton_RAM14000_Scan.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ]
+}

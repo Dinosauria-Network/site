@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/news`, lastModified: new Date() },
     { url: `${base}/phylogeny`, lastModified: new Date() },
     { url: `${base}/mesozoic`, lastModified: new Date() },
+    { url: `${base}/models`, lastModified: new Date() },
   ];
   for (const g of genera) {
     urls.push({ url: `${base}/genus/${g.post_name}`, lastModified: new Date() });
