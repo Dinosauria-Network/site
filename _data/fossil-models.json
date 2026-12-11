@@ -90,6 +90,37 @@
       "verified": true
     }
   ],
+  "erlikosaurus": [
+    {
+      "id": "igm-100-111-skull",
+      "label": "Skull",
+      "element": "skull",
+      "specimen": "IGM 100/111",
+      "file": "/models/erlikosaurus/igm-100-111-skull.glb",
+      "poster": "/images/models/erlikosaurus/igm-100-111-skull.jpg",
+      "triangles": 148438,
+      "vertices": 69745,
+      "sizeBytes": 3177428,
+      "scanMethod": "ct",
+      "cameraOrbit": "35deg 72deg 80%",
+      "notes": [
+        "Digital restoration of a CT-scanned skull: breaks filled and damaged regions restored following Lautenschlager (2016)."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Stephan Lautenschlager — Royal Society Open Science (CC0 1.0)",
+      "source": {
+        "name": "Dryad / Zenodo",
+        "url": "https://doi.org/10.5061/dryad.f26dt",
+        "fileUrl": ".cache/models/Erlikosaurus_skull_model.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
   "massospondylus": [
     {
       "id": "neotype-anterior-cervicals",
@@ -212,6 +243,37 @@
       "verified": true
     }
   ],
+  "therizinosaurus": [
+    {
+      "id": "lauthenschlager-2016-claw",
+      "label": "Manual ungual (claw)",
+      "element": "other",
+      "specimen": "Therizinosaurus cheloniformis manual ungual",
+      "file": "/models/therizinosaurus/lauthenschlager-2016-claw.glb",
+      "poster": "/images/models/therizinosaurus/lauthenschlager-2016-claw.jpg",
+      "triangles": 25000,
+      "vertices": 12502,
+      "sizeBytes": 401220,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "35deg 72deg 80%",
+      "notes": [
+        "Digital restoration (remeshed, breaks removed) of a photogrammetry model made from a museum-quality cast of the claw housed at the Sauriermuseum Aathal, Switzerland (Lautenschlager 2016)."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Stephan Lautenschlager — Royal Society Open Science (CC0 1.0)",
+      "source": {
+        "name": "Dryad / Zenodo",
+        "url": "https://doi.org/10.5061/dryad.f26dt",
+        "fileUrl": ".cache/models/Therizinosaurus_claw_model.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
   "triceratops": [
     {
       "id": "usnm-pal500000-skeleton",
@@ -244,6 +306,35 @@
     }
   ],
   "tyrannosaurus": [
+    {
+      "id": "knuthenborg-mounted-replica",
+      "label": "Mounted replica skeleton",
+      "element": "skeleton",
+      "specimen": "Replica mount, Knuthenborg Safaripark (original specimen not documented)",
+      "file": "/models/tyrannosaurus/knuthenborg-mounted-replica.glb",
+      "poster": "/images/models/tyrannosaurus/knuthenborg-mounted-replica.jpg",
+      "triangles": 149998,
+      "vertices": 74778,
+      "sizeBytes": 3296832,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "0deg 82deg 72%",
+      "notes": [
+        "Quick photogrammetry capture (under 2 minutes, single loop of 133 photos) of a replica skeleton mount; the source does not document which specimen the replica is based on."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Rigsters — Wikimedia Commons (CC BY 4.0)",
+      "source": {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_skeleton.stl",
+        "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Tyrannosaurus_rex_skeleton.stl"
+      },
+      "importedAt": "2026-12-11",
+      "verified": true
+    },
     {
       "id": "mhng-gepi-v2246-skull-cast",
       "label": "Skull (cast)",
