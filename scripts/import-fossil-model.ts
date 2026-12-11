@@ -38,6 +38,7 @@ import {
   bounds,
   computeOcclusion,
   normalise,
+  readGlb,
   readStl,
   renderPoster,
   simplify,
@@ -168,7 +169,10 @@ async function main() {
   console.log(`  source   ${source}`);
 
   const localFile = /^https?:\/\//.test(source) ? await fetchToTemp(source) : source;
-  const raw = readStl(fs.readFileSync(localFile));
+  // GLB inputs (e.g. Smithsonian 3d-api.si.edu) expand to the same triangle
+  // soup as STL; node transforms are baked in readGlb. Note GLB is Y-up glTF
+  // convention, so pass --rotate-x 0 for those sources (STL scans are Z-up).
+  const raw = /\.glb($|\?)/i.test(source) ? await readGlb(localFile) : readStl(fs.readFileSync(localFile));
   const rawBounds = bounds(raw.positions);
   console.log(
     `  raw      ${raw.triangleCount.toLocaleString()} tris · ` +
