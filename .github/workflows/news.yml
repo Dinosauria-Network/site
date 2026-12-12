@@ -8,6 +8,10 @@ name: News pipeline
 # Required repo secrets (Settings → Secrets and variables → Actions):
 #   DATABASE_URL       transaction-pooler URL used by the site build/scripts
 #   JEVSTYLE_API_KEY   classifier API key (editorial:classify)
+#   OPENROUTER_API_KEY optional — Jev fallback via OpenRouter Decisions
+#                      (typesafe/jev-1.14) when api.jevstyle.com is down;
+#                      ~$0.00002/paper. Without it a Jev-Style outage fails
+#                      the classify step by design (see below).
 #   ELSEVIER_API_KEY   optional — multi-provider abstract resolver's last resort
 #
 # The digest is an issue so it doubles as history; published stories stay
@@ -33,6 +37,7 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       JEVSTYLE_API_KEY: ${{ secrets.JEVSTYLE_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
     steps:
       - uses: actions/checkout@v5
@@ -118,9 +123,20 @@ jobs:
             echo
             echo "Workflow: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo
-            if [ "${{ steps.classify.outcome }}" = "failure" ]; then echo "**⚠️ Jev-Style classification FAILED this run (see Classify section below) — unscored papers remain queued.**"; echo; fi
-            echo "### Classify (Jev-Style)"
-            if [ -s classify.log ]; then echo '```'; cat classify.log; echo '```'; else echo "(classify did not run — an earlier step failed)"; fi
+            if [ "${{ steps.classify.outcome }}" = "failure" ]; then echo "**⚠️ Classification FAILED this run — Jev-Style and the OpenRouter fallback both failed (see Classify section below). Unscored papers remain queued.**"; echo; fi
+            echo "### Classify (Jev-Style, OpenRouter fallback)"
+            if [ -s classify.log ]; then
+              echo '```'
+              CLASSIFY_LINES=$(wc -l < classify.log | tr -d ' ')
+              if [ "$CLASSIFY_LINES" -gt 60 ]; then
+                head -n 30 classify.log
+                echo "... ($CLASSIFY_LINES lines total — middle omitted) ..."
+                tail -n 30 classify.log
+              else
+                cat classify.log
+              fi
+              echo '```'
+            else echo "(classify did not run — an earlier step failed)"; fi
             echo
             echo "### Auto-publish gate"
             if [ -s autopublish.log ]; then echo '```'; cat autopublish.log; echo '```'; else echo "(gate did not run — an earlier step failed)"; fi
@@ -144,5 +160,5 @@ jobs:
       - name: Fail run if classification failed
         if: steps.classify.outcome == 'failure'
         run: |
-          echo "::error::Jev-Style classification failed (see Classify step and the digest comment). Ingest/propose/autopublish still ran; unscored papers remain queued for the next run."
+          echo "::error::Classification failed — Jev-Style and the OpenRouter fallback both failed (see Classify step and the digest comment). Ingest/propose/autopublish still ran; unscored papers remain queued for the next run."
           exit 1
