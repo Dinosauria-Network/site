@@ -1,4 +1,5 @@
 import { NewsPost } from "@/lib/genus-data";
+import { isNewsStorageUrl } from "@/lib/storage-url";
 import EntryMeta from "./EntryMeta";
 
 interface ArticleCardProps {
@@ -40,11 +41,17 @@ export default function ArticleCard({ post, index, preview }: ArticleCardProps) 
   // No image on the story → render no image at all. Never substitute a
   // generic photo: a story must carry its own licensed image or none.
   const hasImage = Boolean(rawImage);
+  // Admin-attached images live in Supabase Storage (absolute public URLs) —
+  // render them directly; rewriting them to /images/news/ would break them.
+  // Their derivatives are uploaded as <filename>-<width>.jpg alongside.
+  const storageImage = hasImage && isNewsStorageUrl(rawImage);
   const basename = hasImage
     ? rawImage.replace('/images/news/', '').replace(/\.(jpg|jpeg|png|gif|webp|avif)$/i, '')
     : '';
   const ext = hasImage ? (rawImage.match(/\.([^.\/]+)$/)?.[1] || 'jpg') : 'jpg';
-  const imgSrc = hasImage ? `/images/news/${basename}.${ext}` : '';
+  const imgSrc = storageImage ? rawImage : hasImage ? `/images/news/${basename}.${ext}` : '';
+  const derivativeSrc = (w: number) =>
+    storageImage ? `${rawImage}-${w}.jpg` : `/images/news/${basename}-${w}.jpg`;
   // CC BY/BY-SA images legally require attribution — it travels with the
   // image everywhere the card renders (homepage masonry, /news archive).
   const credit = (() => {
@@ -67,9 +74,9 @@ export default function ArticleCard({ post, index, preview }: ArticleCardProps) 
         <div className="post-image">
           <a className="responsive-image" href={postHref} title={post.title}>
             <picture>
-              <source srcSet={`/images/news/${basename}-1024.jpg`} media="(min-width: 1024px)" />
-              <source srcSet={`/images/news/${basename}-640.jpg`} media="(min-width: 640px)" />
-              <source srcSet={`/images/news/${basename}-480.jpg`} media="(min-width: 480px)" />
+              <source srcSet={derivativeSrc(1024)} media="(min-width: 1024px)" />
+              <source srcSet={derivativeSrc(640)} media="(min-width: 640px)" />
+              <source srcSet={derivativeSrc(480)} media="(min-width: 480px)" />
               <img
                 className="wp-post-image"
                 src={imgSrc}

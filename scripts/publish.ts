@@ -4,6 +4,7 @@ import { getStoryBySlug, argValue } from './lib/story';
 import { eq } from 'drizzle-orm';
 import fs from 'fs';
 import path from 'path';
+import { isNewsStorageUrl } from '../lib/storage-url';
 
 const all = process.argv.slice(2);
 const explicitDate = argValue(all, '--date');
@@ -29,10 +30,18 @@ const run = async () => {
     console.error('Attach one with: npm run editorial:attach-image -- ' + slug + ' <path-or-url>');
     process.exit(1);
   }
-  const storagePath = path.join(process.cwd(), 'public', body.image);
-  if (!fs.existsSync(storagePath)) {
-    console.error('Refusing to publish: image file is missing on disk:', storagePath);
-    process.exit(1);
+  // Admin-attached images live in Supabase Storage, not public/ — the ledger
+  // row + successful upload are their existence proof. Local CLI images are
+  // still required to exist on disk.
+  if (!isNewsStorageUrl(body.image)) {
+    const rel = body.image.startsWith('/images/') ? body.image.slice(1)
+      : body.image.startsWith('images/') ? body.image
+      : `images/news/${path.basename(body.image)}`;
+    const storagePath = path.join(process.cwd(), 'public', rel);
+    if (!storagePath.startsWith(path.join(process.cwd(), 'public') + path.sep) || !fs.existsSync(storagePath)) {
+      console.error('Refusing to publish: image file is missing on disk:', storagePath);
+      process.exit(1);
+    }
   }
   if (!(story.description ?? '').trim()) {
     console.error('Refusing to publish: description is empty for', slug);

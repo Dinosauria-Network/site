@@ -1,5 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isNewsStorageUrl } from "@/lib/storage-url";
+
+export { isNewsStorageUrl } from "@/lib/storage-url";
 
 const PUBLIC_ROOT = path.join(process.cwd(), "public");
 const NEWS_DIR = path.join(PUBLIC_ROOT, "images", "news");
@@ -7,7 +10,8 @@ const NEWS_DIR = path.join(PUBLIC_ROOT, "images", "news");
 /**
  * ok         = local file confirmed on disk
  * missing    = local reference we can prove is dead (or a remote URL we refuse)
- * unverified = `public/` isn't readable from this runtime, so let the browser decide
+ * unverified = cannot be proven dead from here (own Storage URL, or `public/`
+ *              isn't readable from this runtime) — let the browser decide
  * none       = no image was ever set
  */
 export type StoryImageStatus = "ok" | "missing" | "unverified" | "none";
@@ -25,16 +29,20 @@ export interface StoryImage {
  *
  * The public site renders whatever `editorial_stories.body.image` holds, so the
  * admin reads that same field — not `media_assets`, which is only the asset
- * ledger and can disagree with what a reader actually sees. Only local
- * `/images/...` paths are previewable (remote publisher URLs aren't licensed for
- * reuse), and a dangling reference would otherwise paint a broken square in the
- * articles table, so the file is checked when the filesystem allows it.
+ * ledger and can disagree with what a reader actually sees. Previewable forms
+ * are local `/images/...` paths and our own news-images Storage public URLs
+ * (arbitrary remote publisher URLs aren't licensed for reuse), and a dangling
+ * reference would otherwise paint a broken square in the articles table, so
+ * local files are checked on disk when the filesystem allows it. Storage
+ * objects can't be probed synchronously here — they come back "unverified"
+ * with the URL as src and the browser's onError decides if one is dead.
  */
 export function readStoryImage(body: unknown): StoryImage {
   const raw = (body as { image?: unknown } | null | undefined)?.image;
   const referenced = typeof raw === "string" && raw.trim() !== "" ? raw.trim() : null;
 
   if (!referenced) return { src: null, referenced: null, status: "none" };
+  if (isNewsStorageUrl(referenced)) return { src: referenced, referenced, status: "unverified" };
   if (!referenced.startsWith("/images/")) return { src: null, referenced, status: "missing" };
 
   const abs = path.join(PUBLIC_ROOT, referenced.replace(/^\/+/, ""));

@@ -3,6 +3,7 @@ import { editorialStories, mediaAssets, researchPapers, publicationEvents } from
 import { eq, inArray } from 'drizzle-orm';
 import fs from 'fs';
 import path from 'path';
+import { isNewsStorageUrl } from '../lib/storage-url';
 
 /**
  * editorial:autopublish — the daily-cron publish gate.
@@ -82,9 +83,17 @@ const run = async () => {
       const lic = mine[0]?.licenseName;
       if (!mine.length) reasons.push('image has no media_assets row');
       else if (!isMachineKnownCc(lic)) reasons.push(`licence not machine-known CC (${lic ?? 'unknown'})`);
-      else if (image) {
-        const imagePath = path.join(process.cwd(), 'public', 'images', 'news', image);
-        if (!fs.existsSync(imagePath)) {
+      else if (!isNewsStorageUrl(image)) {
+        // Local form (CLI/propose): /images/news/<file>. Storage URLs skip the
+        // disk check — attachStoryImage writes the media_assets ledger only
+        // after the upload succeeds, so a matching row implies the object
+        // exists. (The old join produced public/images/news/images/news/…
+        // for the canonical /images/news/… form and held everything.)
+        const rel = image.startsWith('/images/') ? image.slice(1)
+          : image.startsWith('images/') ? image
+          : `images/news/${path.basename(image)}`;
+        const imagePath = path.join(process.cwd(), 'public', rel);
+        if (!imagePath.startsWith(path.join(process.cwd(), 'public') + path.sep) || !fs.existsSync(imagePath)) {
           reasons.push('image file missing on disk');
         }
       }
