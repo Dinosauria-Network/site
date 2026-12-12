@@ -16,7 +16,7 @@
  */
 
 import { Document, NodeIO } from '@gltf-transform/core';
-import { KHRMeshQuantization } from '@gltf-transform/extensions';
+import { KHRMaterialsPBRSpecularGlossiness, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { dedup, prune, quantize } from '@gltf-transform/functions';
 import { MeshoptSimplifier } from 'meshoptimizer';
 
@@ -106,7 +106,7 @@ function mat4ApplyPoint(m: Mat4, x: number, y: number, z: number): [number, numb
 
 /** Read a .glb file into the same triangle-soup shape as {@link readStl}. */
 export async function readGlb(filePath: string): Promise<RawMesh> {
-  const io = new NodeIO();
+  const io = new NodeIO().registerExtensions([KHRMeshQuantization, KHRMaterialsPBRSpecularGlossiness]);
   const doc = await io.read(filePath);
   const chunks: number[][] = [];
   let triangleCount = 0;
@@ -117,7 +117,7 @@ export async function readGlb(filePath: string): Promise<RawMesh> {
     const mesh = node.getMesh() as null | { listPrimitives(): Array<{ getMode(): number; getIndices(): { getArray(): ArrayLike<number> } | null; getAttribute(name: string): { getArray(): ArrayLike<number> } | null; getExtension?(name: string): unknown }> };
     if (mesh) {
       for (const prim of mesh.listPrimitives()) {
-        if (prim.getMode() !== 4) throw new Error(`Unsupported GLB primitive mode ${prim.getMode()} (want TRIANGLES=4)`);
+        if (prim.getMode() !== 4) continue; // skip LINES/POINTS overlays some Sketchfab exports carry
         if (prim.getExtension?.("KHR_draco_mesh_compression")) {
           throw new Error("Draco-compressed GLB primitives are not supported — re-export without Draco.");
         }

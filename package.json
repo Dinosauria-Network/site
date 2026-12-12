@@ -39,6 +39,7 @@
     "models:verify": "npx tsx scripts/verify-fossil-model.ts",
     "models:pending": "npx tsx scripts/pending-models.ts",
     "models:env": "npx tsx scripts/make-model-environment.ts",
+    "models:sweep": "npx tsx scripts/sweep-sketchfab.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

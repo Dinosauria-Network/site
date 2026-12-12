@@ -13,14 +13,14 @@
       "scanMethod": "unknown",
       "cameraOrbit": "35deg 72deg 85%",
       "notes": [
-        "Digitised as an isolated element by the Smithsonian — a single claw, not the skeleton."
+        "Digitised as an isolated element by the Smithsonian \u2014 a single claw, not the skeleton."
       ],
       "licence": {
         "id": "cc0-1.0",
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
+      "credit": "Smithsonian Institution \u2014 3D Digitization (CC0 1.0)",
       "source": {
         "name": "Smithsonian 3D Digitization",
         "url": "https://3d.si.edu/object/3d/allosaurus-fragilis-marsh-1877-claw:5ea6957a-316c-44e6-953d-13a5e339c92c",
@@ -51,7 +51,7 @@
         "name": "CC BY 2.5",
         "url": "https://creativecommons.org/licenses/by/2.5/"
       },
-      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel — PLOS ONE (CC BY 2.5)",
+      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel \u2014 PLOS ONE (CC BY 2.5)",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Aquilops_cranium_scan.stl",
@@ -80,13 +80,137 @@
         "name": "CC BY 2.5",
         "url": "https://creativecommons.org/licenses/by/2.5/"
       },
-      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel — PLOS ONE (CC BY 2.5)",
+      "credit": "A. A. Farke, W. D. Maxwell, R. L. Cifelli & M. J. Wedel \u2014 PLOS ONE (CC BY 2.5)",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Aquilops_lower_jaw_scan.stl",
         "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Aquilops_lower_jaw_scan.stl"
       },
       "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "brontosaurus": [
+    {
+      "id": "mnhn-paris-mount",
+      "label": "Skeleton (museum mount)",
+      "element": "skeleton",
+      "specimen": "Brontosaurus mount, Mus\u00e9um national d'Histoire naturelle, Paris",
+      "file": "/models/brontosaurus/mnhn-paris-mount.glb",
+      "poster": "/images/models/brontosaurus/mnhn-paris-mount.jpg",
+      "triangles": 83709,
+      "vertices": 42362,
+      "sizeBytes": 1350672,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "35deg 78deg 58%",
+      "notes": [
+        "iPhone photogrammetry scan of the mounted Brontosaurus skeleton in the Galerie de Pal\u00e9ontologie et d'Anatomie compar\u00e9e, Mus\u00e9um national d'Histoire naturelle, Paris. The capture includes the display plinths; the tail is mounted on a separate plinth."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Emm (edemaistre) \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (edemaistre) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/a9cd8a9bfb38443488734bbc7f2f5e5a",
+        "fileUrl": ".cache/models/brontosaurus-amnh.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
+  "camarasaurus": [
+    {
+      "id": "cmnh-11338-skull",
+      "label": "Skull and jaw",
+      "element": "skull",
+      "specimen": "CMNH 11338 (juvenile)",
+      "file": "/models/camarasaurus/cmnh-11338-skull.glb",
+      "poster": "/images/models/camarasaurus/cmnh-11338-skull.jpg",
+      "triangles": 149865,
+      "vertices": 73667,
+      "sizeBytes": 3272904,
+      "scanMethod": "ct",
+      "cameraOrbit": "35deg 74deg 96%",
+      "notes": [
+        "CT-based digital reconstruction of the skull and mandible of CMNH 11338, a juvenile Camarasaurus lentus, published by Button, Rayfield & Barrett (2014)."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "D. J. Button / R. Gonzalez \u2014 Proceedings of the Royal Society B (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (ramon.gonzalez.cabrera) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/a2753346bb3b4148b32af57ca7e48631",
+        "fileUrl": ".cache/models/camarasaurus-skull.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
+  "camptosaurus": [
+    {
+      "id": "hutchings-skull-mold",
+      "label": "Skull (mold)",
+      "element": "skull",
+      "specimen": "Camptosaurus skull mold, Hutchings Museum",
+      "file": "/models/camptosaurus/hutchings-skull-mold.glb",
+      "poster": "/images/models/camptosaurus/hutchings-skull-mold.jpg",
+      "triangles": 150000,
+      "vertices": 74954,
+      "sizeBytes": 3300376,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "0deg 72deg 85%",
+      "notes": [
+        "Agisoft Metashape photogrammetry (138 photos, iPhone XS) of a mould of a Camptosaurus skull in the Hutchings Museum collection; the lower jaw is not preserved in this copy."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Hutchings Museum \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (hutchings-museum) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/ef356495e9534a3fafbf57b9e5272dbc",
+        "fileUrl": ".cache/models/camptosaurus-skull-hi.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
+  "edmontosaurus": [
+    {
+      "id": "ccm-v-38-8-skull",
+      "label": "Skull and jaw",
+      "element": "skull",
+      "specimen": "CCM V 38-8",
+      "file": "/models/edmontosaurus/ccm-v-38-8-skull.glb",
+      "poster": "/images/models/edmontosaurus/ccm-v-38-8-skull.jpg",
+      "triangles": 149997,
+      "vertices": 74973,
+      "sizeBytes": 3300740,
+      "scanMethod": "unknown",
+      "cameraOrbit": "0deg 78deg 80%",
+      "notes": [
+        "Skull and mandible of CCM V 38-8, an Edmontosaurus specimen excavated in 1938 on the Winkley ranch, Carter County, Montana; digitised by the Carter County Museum. The first dinosaur skeleton displayed in Montana; this skull comes from that mount."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Carter County Museum \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (CarterCountyMuseum)",
+        "url": "https://sketchfab.com/3d-models/f7baf2440e0e44a19baa03b8a776c100",
+        "fileUrl": ".cache/models/sketchfab-f7baf2440e0e44a19baa03b8a776c100.glb"
+      },
+      "importedAt": "2026-12-12",
       "verified": true
     }
   ],
@@ -111,7 +235,7 @@
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "credit": "Stephan Lautenschlager — Royal Society Open Science (CC0 1.0)",
+      "credit": "Stephan Lautenschlager \u2014 Royal Society Open Science (CC0 1.0)",
       "source": {
         "name": "Dryad / Zenodo",
         "url": "https://doi.org/10.5061/dryad.f26dt",
@@ -142,7 +266,7 @@
         "name": "CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "credit": "José Antonio Villena Gómez / MUVHN — Zenodo (CC BY 4.0)",
+      "credit": "Jos\u00e9 Antonio Villena G\u00f3mez / MUVHN \u2014 Zenodo (CC BY 4.0)",
       "source": {
         "name": "Zenodo (Objaverse / Sketchfab)",
         "url": "https://zenodo.org/records/10422080",
@@ -152,12 +276,43 @@
       "verified": true
     }
   ],
+  "iguanodon": [
+    {
+      "id": "nhm-r2998-mandible",
+      "label": "Partial mandible (type specimen)",
+      "element": "jaw",
+      "specimen": "NHM R2998",
+      "file": "/models/iguanodon/nhm-r2998-mandible.glb",
+      "poster": "/images/models/iguanodon/nhm-r2998-mandible.jpg",
+      "triangles": 149992,
+      "vertices": 74994,
+      "sizeBytes": 3301096,
+      "scanMethod": "laser",
+      "cameraOrbit": "35deg 74deg 85%",
+      "notes": [
+        "Laser scan of a 14 cm partial mandible of Iguanodon hoggi, the type specimen (NHM R2998), Natural History Museum, London."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Natural History Museum Imaging \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (NHM_Imaging) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/f016ad38ebb647988dafd6bbdc1510d0",
+        "fileUrl": ".cache/models/iguanodon-jaw.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
   "massospondylus": [
     {
       "id": "neotype-anterior-cervicals",
       "label": "Anterior cervical vertebrae",
       "element": "vertebrae",
-      "specimen": "Neotype specimen — anterior cervical series",
+      "specimen": "Neotype specimen \u2014 anterior cervical series",
       "file": "/models/massospondylus/neotype-anterior-cervicals.glb",
       "poster": "/images/models/massospondylus/neotype-anterior-cervicals.jpg",
       "triangles": 150000,
@@ -173,13 +328,75 @@
         "name": "CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "credit": "Barrett, Chapelle, Staunton, Botha & Choiniere, 'Postcranial osteology of the neotype specimen of Massospondylus carinatus' (2019) — CC BY 4.0",
+      "credit": "Barrett, Chapelle, Staunton, Botha & Choiniere, 'Postcranial osteology of the neotype specimen of Massospondylus carinatus' (2019) \u2014 CC BY 4.0",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Massospondylus_Neotype_Anterior_Cervicals.stl",
         "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Massospondylus_Neotype_Anterior_Cervicals.stl"
       },
       "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "pachycephalosaurus": [
+    {
+      "id": "ccm-frontal-dome",
+      "label": "Frontal dome",
+      "element": "skull",
+      "specimen": "Pachycephalosaurus frontal dome, Carter County Museum",
+      "file": "/models/pachycephalosaurus/ccm-frontal-dome.glb",
+      "poster": "/images/models/pachycephalosaurus/ccm-frontal-dome.jpg",
+      "triangles": 150000,
+      "vertices": 75000,
+      "sizeBytes": 3301184,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "35deg 74deg 85%",
+      "notes": [
+        "Photogrammetry of the thickened frontal dome of Pachycephalosaurus from the Hell Creek Formation, Carter County Museum collection."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Carter County Museum \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (CarterCountyMuseum) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/3a7a5989623645b5a58c10bc3f73bfcf",
+        "fileUrl": ".cache/models/pachy-dome.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
+  "panoplosaurus": [
+    {
+      "id": "ct-skull",
+      "label": "Skull (CT reconstruction)",
+      "element": "skull",
+      "specimen": "Panoplosaurus mirus skull (CT)",
+      "file": "/models/panoplosaurus/ct-skull.glb",
+      "poster": "/images/models/panoplosaurus/ct-skull.jpg",
+      "triangles": 150000,
+      "vertices": 74977,
+      "sizeBytes": 3300860,
+      "scanMethod": "ct",
+      "cameraOrbit": "35deg 74deg 85%",
+      "notes": [
+        "CT-based reconstruction of a dorsoventrally crushed Panoplosaurus mirus skull; the specimen's original shape is distorted by fossilisation."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "CT scan: Ohio University (Witmer lab); model by valchanov \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (valchanov) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/f8764fdeb570429e80015d9cc067f65d",
+        "fileUrl": ".cache/models/panoplosaurus-skull.glb"
+      },
+      "importedAt": "2026-12-12",
       "verified": true
     }
   ],
@@ -204,13 +421,75 @@
         "name": "CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "credit": "Farke, Chok, Herrero, Scolieri & Werning, PeerJ 1:e182 (2013) — CC BY 4.0",
+      "credit": "Farke, Chok, Herrero, Scolieri & Werning, PeerJ 1:e182 (2013) \u2014 CC BY 4.0",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Parasaurolophus_Juvenile_Right_Skeleton_RAM14000_Scan.stl",
         "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Parasaurolophus_Juvenile_Right_Skeleton_RAM14000_Scan.stl"
       },
       "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "plateosaurus": [
+    {
+      "id": "sketchfab-mount",
+      "label": "Mounted skeleton",
+      "element": "skeleton",
+      "specimen": "Mounted Plateosaurus skeleton (specimen undocumented)",
+      "file": "/models/plateosaurus/sketchfab-mount.glb",
+      "poster": "/images/models/plateosaurus/sketchfab-mount.jpg",
+      "triangles": 149963,
+      "vertices": 74191,
+      "sizeBytes": 3284560,
+      "scanMethod": "unknown",
+      "cameraOrbit": "0deg 78deg 65%",
+      "notes": [
+        "Complete articulated mounted skeleton; capture method, specimen number and museum are not documented by the uploader. Posed bipedally in the mount. Anatomy is consistent with Plateosaurus: small low skull on a long neck, four-digit manus with an enlarged thumb claw, hindlimb-dominated proportions and a gastral basket."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "tech.service.allwe \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (tech.service.allwe)",
+        "url": "https://sketchfab.com/3d-models/2f93623729d94b5a9df4296779074495",
+        "fileUrl": ".cache/models/sketchfab-2f93623729d94b5a9df4296779074495.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
+  "protoceratops": [
+    {
+      "id": "usp-skull-replica",
+      "label": "Skull (replica)",
+      "element": "skull",
+      "specimen": "Protoceratops skull replica, University of S\u00e3o Paulo",
+      "file": "/models/protoceratops/usp-skull-replica.glb",
+      "poster": "/images/models/protoceratops/usp-skull-replica.jpg",
+      "triangles": 149974,
+      "vertices": 96458,
+      "sizeBytes": 3730076,
+      "scanMethod": "laser",
+      "cameraOrbit": "90deg 76deg 85%",
+      "notes": [
+        "FARO Arm scan of a Protoceratops skull replica held at the Institute of Geosciences, University of S\u00e3o Paulo (FAPESP grant 2016/06628-0)."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "spamlab / Institute of Geosciences, University of S\u00e3o Paulo \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (spamlab) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/32d5900dd3044c2abfd94ac7c5989664",
+        "fileUrl": ".cache/models/protoceratops-spamlab.glb"
+      },
+      "importedAt": "2026-12-12",
       "verified": true
     }
   ],
@@ -228,14 +507,14 @@
       "scanMethod": "unknown",
       "cameraOrbit": "35deg 72deg 85%",
       "notes": [
-        "One of a pair of tail spikes from USNM V6531, digitised as an isolated element by the Smithsonian — not the skeleton."
+        "One of a pair of tail spikes from USNM V6531, digitised as an isolated element by the Smithsonian \u2014 not the skeleton."
       ],
       "licence": {
         "id": "cc0-1.0",
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
+      "credit": "Smithsonian Institution \u2014 3D Digitization (CC0 1.0)",
       "source": {
         "name": "Smithsonian 3D Digitization",
         "url": "https://3d.si.edu/object/3d/stegosaurus-stenops-marsh-1887-tail-spike:68adcbc1-84bc-4e3c-9f85-a08c81a5a820",
@@ -257,14 +536,14 @@
       "scanMethod": "unknown",
       "cameraOrbit": "215deg 72deg 85%",
       "notes": [
-        "The second of a pair of tail spikes from USNM V6531, digitised as an isolated element by the Smithsonian — not the skeleton."
+        "The second of a pair of tail spikes from USNM V6531, digitised as an isolated element by the Smithsonian \u2014 not the skeleton."
       ],
       "licence": {
         "id": "cc0-1.0",
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
+      "credit": "Smithsonian Institution \u2014 3D Digitization (CC0 1.0)",
       "source": {
         "name": "Smithsonian 3D Digitization",
         "url": "https://3d.si.edu/object/3d/stegosaurus-stenops-marsh-1887-b-tail-spike:49a64b98-2d21-4d9b-a1e0-b0360fcb9e2d",
@@ -295,7 +574,7 @@
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "credit": "Stephan Lautenschlager — Royal Society Open Science (CC0 1.0)",
+      "credit": "Stephan Lautenschlager \u2014 Royal Society Open Science (CC0 1.0)",
       "source": {
         "name": "Dryad / Zenodo",
         "url": "https://doi.org/10.5061/dryad.f26dt",
@@ -326,7 +605,7 @@
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "credit": "Smithsonian Institution — 3D Digitization (CC0 1.0)",
+      "credit": "Smithsonian Institution \u2014 3D Digitization (CC0 1.0)",
       "source": {
         "name": "Wikimedia Commons / Smithsonian 3D Digitization",
         "url": "https://commons.wikimedia.org/wiki/File:Triceratops_horridus_Marsh_1889-150k_(Smithsonian_Institute).stl",
@@ -357,7 +636,7 @@
         "name": "CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "credit": "Rigsters — Wikimedia Commons (CC BY 4.0)",
+      "credit": "Rigsters \u2014 Wikimedia Commons (CC BY 4.0)",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_skeleton.stl",
@@ -379,20 +658,51 @@
       "scanMethod": "photogrammetry",
       "cameraOrbit": "35deg 74deg 88%",
       "notes": [
-        "Scan of a skull cast held by the Muséum d'histoire naturelle de Genève (MHNG GEPI V2246), not an original fossil; the source does not identify the original specimen the cast was taken from."
+        "Scan of a skull cast held by the Mus\u00e9um d'histoire naturelle de Gen\u00e8ve (MHNG GEPI V2246), not an original fossil; the source does not identify the original specimen the cast was taken from."
       ],
       "licence": {
         "id": "cc-by-sa-3.0-fr",
         "name": "CC BY-SA 3.0 fr",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/fr/"
       },
-      "credit": "Rama — Wikimedia Commons (CC BY-SA 3.0 fr)",
+      "credit": "Rama \u2014 Wikimedia Commons (CC BY-SA 3.0 fr)",
       "source": {
         "name": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_skull_at_the_Mus%C3%A9um_d%27histoire_naturelle_de_Gen%C3%A8ve-High_poly.stl",
         "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Tyrannosaurus_skull_at_the_Mus%C3%A9um_d%27histoire_naturelle_de_Gen%C3%A8ve-High_poly.stl"
       },
       "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "utahraptor": [
+    {
+      "id": "sketchfab-mount",
+      "label": "Mounted skeleton",
+      "element": "skeleton",
+      "specimen": "Mounted Utahraptor skeleton (specimen undocumented)",
+      "file": "/models/utahraptor/sketchfab-mount.glb",
+      "poster": "/images/models/utahraptor/sketchfab-mount.jpg",
+      "triangles": 149998,
+      "vertices": 76405,
+      "sizeBytes": 3329372,
+      "scanMethod": "unknown",
+      "cameraOrbit": "0deg 78deg 70%",
+      "notes": [
+        "Complete articulated mounted skeleton; capture method, specimen number and museum are not documented by the uploader. Anatomy is consistent with Utahraptor, a large dromaeosaurid: deep skull with numerous small teeth, three-fingered manus, and an enlarged raised sickle claw on the second toe of the pes."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "tech.service.allwe \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (tech.service.allwe)",
+        "url": "https://sketchfab.com/3d-models/2ef1135c92854ee0bc234e966adabcc2",
+        "fileUrl": ".cache/models/sketchfab-2ef1135c92854ee0bc234e966adabcc2.glb"
+      },
+      "importedAt": "2026-12-12",
       "verified": true
     }
   ]
