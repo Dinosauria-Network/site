@@ -117,7 +117,7 @@ export async function readGlb(filePath: string): Promise<RawMesh> {
     const mesh = node.getMesh() as null | { listPrimitives(): Array<{ getMode(): number; getIndices(): { getArray(): ArrayLike<number> } | null; getAttribute(name: string): { getArray(): ArrayLike<number> } | null; getExtension?(name: string): unknown }> };
     if (mesh) {
       for (const prim of mesh.listPrimitives()) {
-        if (prim.getMode() !== 4) throw new Error(`Unsupported GLB primitive mode ${prim.getMode()} (want TRIANGLES=4)`);
+        if (prim.getMode() !== 4) continue; // skip LINES/POINTS overlays some Sketchfab exports carry
         if (prim.getExtension?.("KHR_draco_mesh_compression")) {
           throw new Error("Draco-compressed GLB primitives are not supported — re-export without Draco.");
         }

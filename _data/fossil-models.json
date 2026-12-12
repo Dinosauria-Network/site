@@ -183,6 +183,37 @@
       "verified": true
     }
   ],
+  "edmontosaurus": [
+    {
+      "id": "ccm-v-38-8-skull",
+      "label": "Skull and jaw",
+      "element": "skull",
+      "specimen": "CCM V 38-8",
+      "file": "/models/edmontosaurus/ccm-v-38-8-skull.glb",
+      "poster": "/images/models/edmontosaurus/ccm-v-38-8-skull.jpg",
+      "triangles": 149997,
+      "vertices": 74973,
+      "sizeBytes": 3300740,
+      "scanMethod": "unknown",
+      "cameraOrbit": "0deg 78deg 80%",
+      "notes": [
+        "Skull and mandible of CCM V 38-8, an Edmontosaurus specimen excavated in 1938 on the Winkley ranch, Carter County, Montana; digitised by the Carter County Museum. The first dinosaur skeleton displayed in Montana; this skull comes from that mount."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Carter County Museum \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (CarterCountyMuseum)",
+        "url": "https://sketchfab.com/3d-models/f7baf2440e0e44a19baa03b8a776c100",
+        "fileUrl": ".cache/models/sketchfab-f7baf2440e0e44a19baa03b8a776c100.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
   "erlikosaurus": [
     {
       "id": "igm-100-111-skull",
@@ -400,6 +431,37 @@
       "verified": true
     }
   ],
+  "plateosaurus": [
+    {
+      "id": "sketchfab-mount",
+      "label": "Mounted skeleton",
+      "element": "skeleton",
+      "specimen": "Mounted Plateosaurus skeleton (specimen undocumented)",
+      "file": "/models/plateosaurus/sketchfab-mount.glb",
+      "poster": "/images/models/plateosaurus/sketchfab-mount.jpg",
+      "triangles": 149963,
+      "vertices": 74191,
+      "sizeBytes": 3284560,
+      "scanMethod": "unknown",
+      "cameraOrbit": "0deg 78deg 65%",
+      "notes": [
+        "Complete articulated mounted skeleton; capture method, specimen number and museum are not documented by the uploader. Posed bipedally in the mount. Anatomy is consistent with Plateosaurus: small low skull on a long neck, four-digit manus with an enlarged thumb claw, hindlimb-dominated proportions and a gastral basket."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "tech.service.allwe \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (tech.service.allwe)",
+        "url": "https://sketchfab.com/3d-models/2f93623729d94b5a9df4296779074495",
+        "fileUrl": ".cache/models/sketchfab-2f93623729d94b5a9df4296779074495.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
   "protoceratops": [
     {
       "id": "usp-skull-replica",
@@ -610,6 +672,37 @@
         "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Tyrannosaurus_skull_at_the_Mus%C3%A9um_d%27histoire_naturelle_de_Gen%C3%A8ve-High_poly.stl"
       },
       "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "utahraptor": [
+    {
+      "id": "sketchfab-mount",
+      "label": "Mounted skeleton",
+      "element": "skeleton",
+      "specimen": "Mounted Utahraptor skeleton (specimen undocumented)",
+      "file": "/models/utahraptor/sketchfab-mount.glb",
+      "poster": "/images/models/utahraptor/sketchfab-mount.jpg",
+      "triangles": 149998,
+      "vertices": 76405,
+      "sizeBytes": 3329372,
+      "scanMethod": "unknown",
+      "cameraOrbit": "0deg 78deg 70%",
+      "notes": [
+        "Complete articulated mounted skeleton; capture method, specimen number and museum are not documented by the uploader. Anatomy is consistent with Utahraptor, a large dromaeosaurid: deep skull with numerous small teeth, three-fingered manus, and an enlarged raised sickle claw on the second toe of the pes."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "tech.service.allwe \u2014 Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (tech.service.allwe)",
+        "url": "https://sketchfab.com/3d-models/2ef1135c92854ee0bc234e966adabcc2",
+        "fileUrl": ".cache/models/sketchfab-2ef1135c92854ee0bc234e966adabcc2.glb"
+      },
+      "importedAt": "2026-12-12",
       "verified": true
     }
   ]

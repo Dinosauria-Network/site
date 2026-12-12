@@ -96,36 +96,47 @@ async function main() {
     const found: Candidate[] = [];
     let cursor: string | undefined;
 
-    try {
-      for (let page = 0; page < 2; page++) {
-        const { results, next } = await searchSketchfab(query, { count: 24, cursor });
-        for (const r of results) {
-          if (!r.titleMatches) continue;
-          const licenceId = mapSketchfabLicence(r.licenceLabel);
-          if (!licenceId) continue;
-          if (r.faceCount < MIN_FACES) continue;
-          if (found.some((f) => f.uid === r.uid)) continue;
-          found.push({
-            genus: g.slug,
-            uid: r.uid,
-            name: r.name,
-            user: r.username,
-            faces: r.faceCount,
-            licence: r.licenceLabel,
-            licenceId,
-            pageUrl: r.pageUrl,
-            description: r.description.replace(/\s+/g, " ").slice(0, 400),
-            looksLikeSkeleton: SKELETON_WORDS.test(`${r.name} ${r.description}`),
-          });
+    let ok = false;
+    for (let attempt = 0; attempt < 6 && !ok; attempt++) {
+      cursor = undefined;
+      try {
+        for (let page = 0; page < 2; page++) {
+          const { results, next } = await searchSketchfab(query, { count: 24, cursor });
+          for (const r of results) {
+            if (!r.titleMatches) continue;
+            const licenceId = mapSketchfabLicence(r.licenceLabel);
+            if (!licenceId) continue;
+            if (r.faceCount < MIN_FACES) continue;
+            if (found.some((f) => f.uid === r.uid)) continue;
+            found.push({
+              genus: g.slug,
+              uid: r.uid,
+              name: r.name,
+              user: r.username,
+              faces: r.faceCount,
+              licence: r.licenceLabel,
+              licenceId,
+              pageUrl: r.pageUrl,
+              description: r.description.replace(/\s+/g, " ").slice(0, 400),
+              looksLikeSkeleton: SKELETON_WORDS.test(`${r.name} ${r.description}`),
+            });
+          }
+          cursor = next ? new URL(next).searchParams.get("cursor") ?? undefined : undefined;
+          if (!cursor) break;
+          await sleep(800);
         }
-        cursor = next ? new URL(next).searchParams.get("cursor") ?? undefined : undefined;
-        if (!cursor) break;
-        await sleep(250);
+        ok = true;
+      } catch (err) {
+        const message = (err as Error).message;
+        if (message.includes("429") && attempt < 5) {
+          await sleep(20000 * (attempt + 1));
+          continue;
+        }
+        console.error(`✗ ${g.slug}: ${message}`);
+        break;
       }
-    } catch (err) {
-      console.error(`✗ ${g.slug}: ${(err as Error).message}`);
-      continue;
     }
+    if (!ok) continue;
 
     cache[g.slug] = found;
     queried++;
@@ -137,7 +148,7 @@ async function main() {
       writeCache(cache);
       console.log(`… ${queried} genera queried`);
     }
-    await sleep(300);
+    await sleep(800);
   }
 
   writeCache(cache);

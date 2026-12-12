@@ -36,6 +36,10 @@ interface SketchfabApiModel {
 
 const API = "https://api.sketchfab.com/v3";
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 /** Map a Sketchfab licence label onto our allowlist. Returns null for NC/ND. */
 export function mapSketchfabLicence(label: string): ModelLicenceId | null {
   switch (label) {
@@ -82,11 +86,12 @@ export interface SketchfabSearchResult extends SketchfabModel {
 
 export async function searchSketchfab(
   query: string,
-  options: { count?: number; cursor?: string } = {}
+  options: { count?: number; cursor?: string; token?: string } = {}
 ): Promise<{ results: SketchfabSearchResult[]; next: string | null }> {
   const params = new URLSearchParams({ type: "models", q: query, downloadable: "true", count: String(options.count ?? 24) });
   if (options.cursor) params.set("cursor", options.cursor);
-  const d = await api<{ results: SketchfabApiModel[]; next?: string | null }>(`${API}/search?${params}`);
+  const token = options.token ?? process.env.SKETCHFAB_TOKEN;
+  const d = await api<{ results: SketchfabApiModel[]; next?: string | null }>(`${API}/search?${params}`, token);
   const results = (d.results ?? []).map((m) => ({
     uid: m.uid,
     name: m.name ?? "",
@@ -99,7 +104,7 @@ export async function searchSketchfab(
     licenceSlug: m.license?.slug ?? "",
     pageUrl: `https://sketchfab.com/3d-models/${m.uid}`,
     downloadable: m.isDownloadable === true,
-    titleMatches: m.name ? new RegExp(`\\b${query}\\b`, "i").test(m.name) : false,
+    titleMatches: m.name ? new RegExp(`(?<![a-z])${escapeRegExp(query)}(?![a-z])`, "i").test(m.name) : false,
   }));
   return { results, next: d.next ?? null };
 }
