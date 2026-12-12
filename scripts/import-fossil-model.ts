@@ -18,6 +18,16 @@
  *     --scan-method photogrammetry \
  *     --note "Surface scan of the right side of the cranium."
  *
+ * Sketchfab sources skip --file/--licence/--credit/--source-url: pass the model
+ * uid and the importer fills licence, credit and source from the API and streams
+ * the GLB with SKETCHFAB_TOKEN (load it with
+ * NODE_OPTIONS="-r dotenv/config").
+ *
+ *   NODE_OPTIONS="-r dotenv/config" npm run models:import -- \
+ *     --genus carnotaurus --id magorius-skeleton --label "Skeleton" \
+ *     --element skeleton --specimen "Carnotaurus sastrei" \
+ *     --sketchfab 04c8d6e0e1794091aeae0d2f54cca43b
+ *
  * The mesh is welded, decimated to `--target-tris` (default 150k), quantised and
  * written to public/models/<genus>/<id>.glb. A poster still is rendered from the
  * decimated mesh to public/images/models/<genus>/<id>.jpg so the viewer has
@@ -45,6 +55,7 @@ import {
   weld,
   writeGlb,
 } from "./lib/mesh-pipeline";
+import { mapSketchfabLicence, sketchfabDownload, sketchfabModel } from "./lib/sketchfab";
 
 interface Args {
   [key: string]: string | boolean;
@@ -115,12 +126,13 @@ async function main() {
   const slug = typeof args.genus === "string" ? args.genus : "";
   const id = typeof args.id === "string" ? args.id : "";
   const label = typeof args.label === "string" ? args.label : "";
-  const source = typeof args.file === "string" ? args.file : "";
+  let source = typeof args.file === "string" ? args.file : "";
   const specimen = typeof args.specimen === "string" ? args.specimen : "";
-  const licenceId = typeof args.licence === "string" ? (args.licence as ModelLicenceId) : undefined;
-  const credit = typeof args.credit === "string" ? args.credit : "";
-  const sourceName = typeof args.source === "string" ? args.source : "Unknown source";
-  const sourceUrl = typeof args["source-url"] === "string" ? args["source-url"] : "";
+  let licenceId = typeof args.licence === "string" ? (args.licence as ModelLicenceId) : undefined;
+  let credit = typeof args.credit === "string" ? args.credit : "";
+  let sourceName = typeof args.source === "string" ? args.source : "Unknown source";
+  let sourceUrl = typeof args["source-url"] === "string" ? args["source-url"] : "";
+  const sketchfabUid = typeof args.sketchfab === "string" ? args.sketchfab : "";
   const element = (typeof args.element === "string" ? args.element : "other") as FossilElement;
   const scanMethod = (typeof args["scan-method"] === "string" ? args["scan-method"] : "unknown") as
     (typeof SCAN_METHODS)[number];
@@ -139,15 +151,37 @@ async function main() {
   if (!slug) missing.push("--genus");
   if (!id) missing.push("--id");
   if (!label) missing.push("--label");
-  if (!source) missing.push("--file");
+  if (!source && !sketchfabUid) missing.push("--file");
   if (!specimen) missing.push("--specimen");
-  if (!licenceId) missing.push("--licence");
-  if (!credit) missing.push("--credit");
-  if (!sourceUrl) missing.push("--source-url");
+  if (!licenceId && !sketchfabUid) missing.push("--licence");
+  if (!credit && !sketchfabUid) missing.push("--credit");
+  if (!sourceUrl && !sketchfabUid) missing.push("--source-url");
   if (missing.length) fail(`Missing required arguments: ${missing.join(", ")}`);
 
   const genus = getAllGenera().find((g) => g.post_name === slug);
   if (!genus) fail(`No genus with slug "${slug}" in _data/genus-data.json`);
+
+  // --sketchfab <uid> fills licence, credit and source from the model metadata
+  // and streams the source GLB down with SKETCHFAB_TOKEN. Anything passed
+  // explicitly still wins, so a curated credit can override the auto text.
+  if (sketchfabUid) {
+    const meta = await sketchfabModel(sketchfabUid);
+    if (!licenceId) {
+      const mapped = mapSketchfabLicence(meta.licenceLabel);
+      if (!mapped) {
+        fail(
+          `Sketchfab licence "${meta.licenceLabel || "unknown"}" is not reusable here ` +
+            `(NonCommercial or NoDerivatives). Refusing ${meta.pageUrl}`
+        );
+      }
+      licenceId = mapped;
+    }
+    if (!credit) credit = `${meta.displayName} — Sketchfab (${LICENCES[licenceId!].name})`;
+    if (sourceName === "Unknown source") sourceName = `Sketchfab (${meta.username})`;
+    if (!sourceUrl) sourceUrl = meta.pageUrl;
+    if (!source) source = await sketchfabDownload(sketchfabUid);
+    console.log(`  sketchfab ${meta.name} · ${meta.username} · ${meta.licenceLabel}`);
+  }
 
   if (!LICENCES[licenceId!]) {
     fail(`Unknown licence "${licenceId}". Known: ${Object.keys(LICENCES).join(", ")}`);
