@@ -235,7 +235,7 @@ export default function ArticleEditor({ story, image }: Props) {
 
         {imageMissing && (
           <p className="admin-image-warning" role="status">
-            {image.referenced ? (
+            {image.referenced && !image.referenced.startsWith("http") ? (
               <>This story references <code>{image.referenced}</code>, but that file is not in <code>public/</code>. Readers currently get a broken image.</>
             ) : (
               <>The image could not be loaded. Readers may currently get a broken image.</>
