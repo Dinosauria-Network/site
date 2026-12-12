@@ -28,6 +28,35 @@
       },
       "importedAt": "2026-12-11",
       "verified": true
+    },
+    {
+      "id": "mor-693-skull",
+      "label": "Skull",
+      "element": "skull",
+      "specimen": "MOR 693 (Big Al)",
+      "file": "/models/allosaurus/mor-693-skull.glb",
+      "poster": "/images/models/allosaurus/mor-693-skull.jpg",
+      "triangles": 149992,
+      "vertices": 74974,
+      "sizeBytes": 3300676,
+      "scanMethod": "ct",
+      "cameraOrbit": "0deg 76deg 85%",
+      "notes": [
+        "Digital restoration of the skull of Allosaurus fragilis MOR 693 (Museum of the Rockies), based on X-ray CT data and published by Lautenschlager (2015)."
+      ],
+      "licence": {
+        "id": "cc0-1.0",
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "credit": "Stephan Lautenschlager — Royal Society Open Science / Dryad (CC0 1.0)",
+      "source": {
+        "name": "Sketchfab (nebulousflynn) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/b30bd9c9d048435cb412bc76314cca62",
+        "fileUrl": ".cache/models/allosaurus-lautenschlager.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
     }
   ],
   "aquilops": [
@@ -87,6 +116,99 @@
         "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Aquilops_lower_jaw_scan.stl"
       },
       "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "brontosaurus": [
+    {
+      "id": "mnhn-paris-mount",
+      "label": "Skeleton (museum mount)",
+      "element": "skeleton",
+      "specimen": "Brontosaurus mount, Muséum national d'Histoire naturelle, Paris",
+      "file": "/models/brontosaurus/mnhn-paris-mount.glb",
+      "poster": "/images/models/brontosaurus/mnhn-paris-mount.jpg",
+      "triangles": 83709,
+      "vertices": 42362,
+      "sizeBytes": 1350672,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "35deg 80deg 80%",
+      "notes": [
+        "iPhone photogrammetry scan of the mounted Brontosaurus skeleton in the Galerie de Paléontologie et d'Anatomie comparée, Muséum national d'Histoire naturelle, Paris. The capture includes the display plinths; the tail is mounted on a separate plinth."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Emm (edemaistre) — Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (edemaistre) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/a9cd8a9bfb38443488734bbc7f2f5e5a",
+        "fileUrl": ".cache/models/brontosaurus-amnh.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
+  "camarasaurus": [
+    {
+      "id": "cmnh-11338-skull",
+      "label": "Skull and jaw",
+      "element": "skull",
+      "specimen": "CMNH 11338 (juvenile)",
+      "file": "/models/camarasaurus/cmnh-11338-skull.glb",
+      "poster": "/images/models/camarasaurus/cmnh-11338-skull.jpg",
+      "triangles": 149865,
+      "vertices": 73667,
+      "sizeBytes": 3272904,
+      "scanMethod": "ct",
+      "cameraOrbit": "35deg 74deg 85%",
+      "notes": [
+        "CT-based digital reconstruction of the skull and mandible of CMNH 11338, a juvenile Camarasaurus lentus, published by Button, Rayfield & Barrett (2014)."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "D. J. Button / R. Gonzalez — Proceedings of the Royal Society B (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (ramon.gonzalez.cabrera) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/a2753346bb3b4148b32af57ca7e48631",
+        "fileUrl": ".cache/models/camarasaurus-skull.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
+  "camptosaurus": [
+    {
+      "id": "hutchings-skull-mold",
+      "label": "Skull (mold)",
+      "element": "skull",
+      "specimen": "Camptosaurus skull mold, Hutchings Museum",
+      "file": "/models/camptosaurus/hutchings-skull-mold.glb",
+      "poster": "/images/models/camptosaurus/hutchings-skull-mold.jpg",
+      "triangles": 150000,
+      "vertices": 74954,
+      "sizeBytes": 3300376,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "0deg 72deg 85%",
+      "notes": [
+        "Agisoft Metashape photogrammetry (138 photos, iPhone XS) of a mould of a Camptosaurus skull in the Hutchings Museum collection; the lower jaw is not preserved in this copy."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Hutchings Museum — Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (hutchings-museum) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/ef356495e9534a3fafbf57b9e5272dbc",
+        "fileUrl": ".cache/models/camptosaurus-skull-hi.glb"
+      },
+      "importedAt": "2026-12-12",
       "verified": true
     }
   ],
@@ -152,6 +274,37 @@
       "verified": true
     }
   ],
+  "iguanodon": [
+    {
+      "id": "nhm-r2998-mandible",
+      "label": "Partial mandible (type specimen)",
+      "element": "jaw",
+      "specimen": "NHM R2998",
+      "file": "/models/iguanodon/nhm-r2998-mandible.glb",
+      "poster": "/images/models/iguanodon/nhm-r2998-mandible.jpg",
+      "triangles": 149992,
+      "vertices": 74994,
+      "sizeBytes": 3301096,
+      "scanMethod": "laser",
+      "cameraOrbit": "35deg 74deg 85%",
+      "notes": [
+        "Laser scan of a 14 cm partial mandible of Iguanodon hoggi, the type specimen (NHM R2998), Natural History Museum, London."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Natural History Museum Imaging — Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (NHM_Imaging) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/f016ad38ebb647988dafd6bbdc1510d0",
+        "fileUrl": ".cache/models/iguanodon-jaw.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
   "massospondylus": [
     {
       "id": "neotype-anterior-cervicals",
@@ -183,6 +336,68 @@
       "verified": true
     }
   ],
+  "pachycephalosaurus": [
+    {
+      "id": "ccm-frontal-dome",
+      "label": "Frontal dome",
+      "element": "skull",
+      "specimen": "Pachycephalosaurus frontal dome, Carter County Museum",
+      "file": "/models/pachycephalosaurus/ccm-frontal-dome.glb",
+      "poster": "/images/models/pachycephalosaurus/ccm-frontal-dome.jpg",
+      "triangles": 150000,
+      "vertices": 75000,
+      "sizeBytes": 3301184,
+      "scanMethod": "photogrammetry",
+      "cameraOrbit": "35deg 74deg 85%",
+      "notes": [
+        "Photogrammetry of the thickened frontal dome of Pachycephalosaurus from the Hell Creek Formation, Carter County Museum collection."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "Carter County Museum — Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (CarterCountyMuseum) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/3a7a5989623645b5a58c10bc3f73bfcf",
+        "fileUrl": ".cache/models/pachy-dome.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
+  "panoplosaurus": [
+    {
+      "id": "ct-skull",
+      "label": "Skull (CT reconstruction)",
+      "element": "skull",
+      "specimen": "Panoplosaurus mirus skull (CT)",
+      "file": "/models/panoplosaurus/ct-skull.glb",
+      "poster": "/images/models/panoplosaurus/ct-skull.jpg",
+      "triangles": 150000,
+      "vertices": 74977,
+      "sizeBytes": 3300860,
+      "scanMethod": "ct",
+      "cameraOrbit": "35deg 74deg 85%",
+      "notes": [
+        "CT-based reconstruction of a dorsoventrally crushed Panoplosaurus mirus skull; the specimen's original shape is distorted by fossilisation."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "CT scan: Ohio University (Witmer lab); model by valchanov — Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (valchanov) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/f8764fdeb570429e80015d9cc067f65d",
+        "fileUrl": ".cache/models/panoplosaurus-skull.glb"
+      },
+      "importedAt": "2026-12-12",
+      "verified": true
+    }
+  ],
   "parasaurolophus": [
     {
       "id": "ram-14000-right-skeleton",
@@ -211,6 +426,37 @@
         "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Parasaurolophus_Juvenile_Right_Skeleton_RAM14000_Scan.stl"
       },
       "importedAt": "2026-12-11",
+      "verified": true
+    }
+  ],
+  "protoceratops": [
+    {
+      "id": "usp-skull-replica",
+      "label": "Skull (replica)",
+      "element": "skull",
+      "specimen": "Protoceratops skull replica, University of São Paulo",
+      "file": "/models/protoceratops/usp-skull-replica.glb",
+      "poster": "/images/models/protoceratops/usp-skull-replica.jpg",
+      "triangles": 149974,
+      "vertices": 96458,
+      "sizeBytes": 3730076,
+      "scanMethod": "laser",
+      "cameraOrbit": "90deg 76deg 85%",
+      "notes": [
+        "FARO Arm scan of a Protoceratops skull replica held at the Institute of Geosciences, University of São Paulo (FAPESP grant 2016/06628-0)."
+      ],
+      "licence": {
+        "id": "cc-by-4.0",
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "credit": "spamlab / Institute of Geosciences, University of São Paulo — Sketchfab (CC BY 4.0)",
+      "source": {
+        "name": "Sketchfab (spamlab) via Objaverse",
+        "url": "https://sketchfab.com/3d-models/32d5900dd3044c2abfd94ac7c5989664",
+        "fileUrl": ".cache/models/protoceratops-spamlab.glb"
+      },
+      "importedAt": "2026-12-12",
       "verified": true
     }
   ],

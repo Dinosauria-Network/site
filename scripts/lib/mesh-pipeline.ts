@@ -16,7 +16,7 @@
  */
 
 import { Document, NodeIO } from '@gltf-transform/core';
-import { KHRMeshQuantization } from '@gltf-transform/extensions';
+import { KHRMaterialsPBRSpecularGlossiness, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { dedup, prune, quantize } from '@gltf-transform/functions';
 import { MeshoptSimplifier } from 'meshoptimizer';
 
@@ -106,7 +106,7 @@ function mat4ApplyPoint(m: Mat4, x: number, y: number, z: number): [number, numb
 
 /** Read a .glb file into the same triangle-soup shape as {@link readStl}. */
 export async function readGlb(filePath: string): Promise<RawMesh> {
-  const io = new NodeIO();
+  const io = new NodeIO().registerExtensions([KHRMeshQuantization, KHRMaterialsPBRSpecularGlossiness]);
   const doc = await io.read(filePath);
   const chunks: number[][] = [];
   let triangleCount = 0;
