@@ -41,7 +41,9 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          # Node 22: @supabase/supabase-js 2.120+ declares engines node>=22.
+          # (Node 20 only warned EBADENGINE, but the pin is the honest floor.)
+          node-version: 22
           cache: npm
 
       - run: npm ci
@@ -57,8 +59,18 @@ jobs:
       - name: Ingest Crossref keyword
         run: npm run ingest:crossref
 
+      # --limit 250 (script default is 30): daily ingest is ~46 papers and
+      # there is a ~680-paper unscored backlog from the 2026-11-17 bulk
+      # import plus the late-Nov/Dec outage window, so 30/day never drains.
+      # continue-on-error: a Jev-Style outage (script exits 1 when every
+      # paper fails) must NOT skip propose/autopublish/status/digest — the
+      # final step below re-fails the run after the digest is posted.
       - name: Classify (Jev-Style)
-        run: npm run editorial:classify
+        id: classify
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npm run editorial:classify -- --limit 250 | tee classify.log
 
       - name: Propose drafts
         run: npm run editorial:propose
@@ -106,6 +118,10 @@ jobs:
             echo
             echo "Workflow: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo
+            if [ "${{ steps.classify.outcome }}" = "failure" ]; then echo "**⚠️ Jev-Style classification FAILED this run (see Classify section below) — unscored papers remain queued.**"; echo; fi
+            echo "### Classify (Jev-Style)"
+            if [ -s classify.log ]; then echo '```'; cat classify.log; echo '```'; else echo "(classify did not run — an earlier step failed)"; fi
+            echo
             echo "### Auto-publish gate"
             if [ -s autopublish.log ]; then echo '```'; cat autopublish.log; echo '```'; else echo "(gate did not run — an earlier step failed)"; fi
             echo
@@ -121,3 +137,12 @@ jobs:
           else
             gh issue create --title "$TITLE" --body-file digest.md
           fi
+
+      # Re-fail the run AFTER the digest is posted (and after ingest/propose/
+      # autopublish already ran) so a Jev-Style outage is red in the Actions
+      # list instead of a green run that silently scored nothing.
+      - name: Fail run if classification failed
+        if: steps.classify.outcome == 'failure'
+        run: |
+          echo "::error::Jev-Style classification failed (see Classify step and the digest comment). Ingest/propose/autopublish still ran; unscored papers remain queued for the next run."
+          exit 1

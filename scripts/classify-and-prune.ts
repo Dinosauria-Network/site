@@ -1,6 +1,6 @@
 import { db } from '../lib/db/client';
 import { researchPapers, editorialStories } from '../lib/db/schema';
-import { classifyDinosaur } from '../lib/ai/jev-style';
+import { classifyDinosaur, extractDinosaurProbability } from '../lib/ai/jev-style';
 import { and, desc, eq, gte, isNull, lt, sql } from 'drizzle-orm';
 
 /**
@@ -17,7 +17,8 @@ import { and, desc, eq, gte, isNull, lt, sql } from 'drizzle-orm';
  * `editorial:classify` are both aliases of this script, per AGENTS.md.
  *
  * Args:
- *   --limit N     max rows to score (default 30)
+ *   --limit N     max rows to score (default 30; the nightly workflow passes
+ *                 --limit 250 to drain backlog — daily ingest is ~46 papers)
  *   --threshold   delete cutoff (default 0.25)
  *   --prune       actually delete below-threshold papers (default: dry-run)
  *   --since       only score papers published on/after YYYY[-MM[-DD]] or "all"
@@ -55,6 +56,10 @@ const run = async () => {
   }
 
   const key = process.env.JEVSTYLE_API_KEY || '';
+  // Set when papers were attempted but none could be scored (provider outage).
+  // The run exits 1 at the end in that case — a silent success while the
+  // unscored backlog grows is how the Dec 2026 outage went unnoticed.
+  let classifierOutage = false;
 
   // Phase 1 — score papers that have no stored score yet (never re-scores).
   if (key) {
@@ -69,16 +74,31 @@ const run = async () => {
 
     if (papers.length) {
       console.log(`Scoring ${papers.length} unscored paper(s) (limit=${limit} threshold=${threshold}${prune ? ' | --prune ON' : ''}):`);
+      let scored = 0, failed = 0, consecutiveFailed = 0;
       for (const p of papers) {
         try {
-          const cls = await classifyDinosaur(p.title + ' ' + (p.abstract || ''), key) as any;
-          const prob = cls.answers?.dinosaur?.noul ?? cls.questions?.dinosaur?.probability ?? 0;
+          const cls = await classifyDinosaur(p.title + ' ' + (p.abstract || ''), key);
+          const prob = extractDinosaurProbability(cls);
+          if (prob === null) throw new Error('JevStyle error: no numeric dinosaur probability in response');
           await db.update(researchPapers)
             .set({ editorialScore: prob })
             .where(eq(researchPapers.id, p.id));
+          scored++; consecutiveFailed = 0;
           console.log(`${prob.toFixed(3)} | ${p.title?.slice(0, 60)} | id=${p.id}`);
-        } catch (e) { console.log('ERR', p.id, String(e).slice(0, 120)); }
+        } catch (e) {
+          failed++; consecutiveFailed++;
+          console.log('ERR', p.id, String(e).slice(0, 200));
+          // Total-outage fast fail: 5 failures in a row with zero successes
+          // means the provider is down — stop burning calls and go red.
+          // The remaining papers stay unscored for the next run.
+          if (scored === 0 && consecutiveFailed >= 5) {
+            console.error(`Jev-Style unreachable: ${consecutiveFailed} consecutive failures, 0 scored — aborting classification (papers remain unscored).`);
+            break;
+          }
+        }
       }
+      console.log(`\nClassification summary: scored=${scored} failed=${failed} attempted=${scored + failed} of ${papers.length} selected`);
+      if (failed > 0 && scored === 0) classifierOutage = true;
     } else {
       console.log('No unscored papers to classify.');
     }
@@ -104,6 +124,11 @@ const run = async () => {
     console.log(`\nDeleted ${deleted} paper(s) below threshold ${threshold}.${skipped ? ` Skipped ${skipped} below-threshold paper(s) linked to a story.` : ''}`);
   } else {
     console.log(`\nDry-run complete. Re-run with --prune to delete below ${threshold} (papers linked to a story are never deleted).`);
+  }
+
+  if (classifierOutage) {
+    console.error('\nERROR: Jev-Style classification failed for every attempted paper (provider outage?). Unscored papers remain queued for the next run.');
+    process.exit(1);
   }
 };
 
