@@ -55,6 +55,8 @@ export default function ArticleEditor({ story, image }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const hasImage = Boolean(image.src) && !imageFailed;
   const imageMissing = image.status === "missing" || imageFailed;
+  // Deck-length guidance (AGENTS.md): ~35–40 words reads well on cards.
+  const descriptionWords = description.trim() ? description.trim().split(/\s+/).length : 0;
 
   const run = async (fn: () => Promise<unknown>, okMsg: string, redirectTo?: string) => {
     setSaving(true);
@@ -144,6 +146,9 @@ export default function ArticleEditor({ story, image }: Props) {
         <div className="admin-field">
           <label className="admin-field-label" htmlFor="description">Description / deck</label>
           <textarea id="description" className="admin-textarea" value={description} onChange={(e) => setDescription(e.target.value)} />
+          <p className="admin-image-meta">
+            {descriptionWords} word{descriptionWords === 1 ? "" : "s"} · target ~35–40 words
+          </p>
         </div>
         <div className="admin-field">
           <label className="admin-field-label" htmlFor="source">Source</label>
