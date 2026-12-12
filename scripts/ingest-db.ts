@@ -142,19 +142,30 @@ const run = async () => {
         // needed a second call from editorial:classify to ever get scored.)
         // Optional path: a provider outage leaves the paper unscored for the
         // classify step / next run, and the failure stays visible in the log.
-        if (process.env.JEVSTYLE_API_KEY && r.title) {
+        if ((process.env.JEVSTYLE_API_KEY || process.env.OPENROUTER_API_KEY) && r.title) {
           if (classifyFailStreak >= 5) {
             classifySkipped++;
           } else {
             try {
-              const cls = await classifyDinosaur(r.title + ' ' + abstractText, process.env.JEVSTYLE_API_KEY);
+              const cls = await classifyDinosaur(r.title + ' ' + abstractText, process.env.JEVSTYLE_API_KEY || '');
               const prob = extractDinosaurProbability(cls);
               if (prob === null) throw new Error('no numeric dinosaur probability in response');
+              // Score provenance (fetch current metadata so we merge rather
+              // than clobber the abstract-enrichment outcome written above).
+              const classifier = {
+                provider: typeof cls?.provider === 'string' ? cls.provider : 'JevStyle',
+                model: typeof cls?.model === 'string' ? cls.model : null,
+                at: new Date().toISOString(),
+              };
               if (paperId) {
-                await db.update(researchPapers).set({ editorialScore: prob }).where(eq(researchPapers.id, paperId));
+                const cur = await db.select({ metadata: researchPapers.metadata }).from(researchPapers).where(eq(researchPapers.id, paperId)).limit(1);
+                const meta = (cur[0]?.metadata && typeof cur[0].metadata === 'object' && !Array.isArray(cur[0].metadata))
+                  ? cur[0].metadata as Record<string, unknown>
+                  : {};
+                await db.update(researchPapers).set({ editorialScore: prob, metadata: { ...meta, classifier } }).where(eq(researchPapers.id, paperId));
               }
               classifyFailStreak = 0;
-              console.log('  classified:', r.title?.slice(0, 40), 'dinosaur prob:', prob.toFixed(3));
+              console.log('  classified:', r.title?.slice(0, 40), 'dinosaur prob:', prob.toFixed(3), `(${classifier.provider}${classifier.model ? `/${classifier.model}` : ''})`);
             } catch (e) {
               classifyFailStreak++;
               // Optional path, but failures must be visible (fail-loud).

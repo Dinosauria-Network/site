@@ -56,13 +56,16 @@ const run = async () => {
   }
 
   const key = process.env.JEVSTYLE_API_KEY || '';
+  // Jev-Style is primary; an OpenRouter key alone also enables scoring via
+  // the Decisions fallback (typesafe/jev-1.14) inside classifyDinosaur.
+  const hasClassifier = Boolean(key || process.env.OPENROUTER_API_KEY);
   // Set when papers were attempted but none could be scored (provider outage).
   // The run exits 1 at the end in that case — a silent success while the
   // unscored backlog grows is how the Dec 2026 outage went unnoticed.
   let classifierOutage = false;
 
   // Phase 1 — score papers that have no stored score yet (never re-scores).
-  if (key) {
+  if (hasClassifier) {
     const where = [
       isNull(researchPapers.editorialScore),
       ...(since ? [gte(researchPapers.publicationDate, since)] : []),
@@ -80,11 +83,21 @@ const run = async () => {
           const cls = await classifyDinosaur(p.title + ' ' + (p.abstract || ''), key);
           const prob = extractDinosaurProbability(cls);
           if (prob === null) throw new Error('JevStyle error: no numeric dinosaur probability in response');
+          // Score provenance: which provider/model actually answered (the
+          // OpenRouter fallback returns TypeSafe + a versioned model name).
+          const classifier = {
+            provider: typeof cls?.provider === 'string' ? cls.provider : 'JevStyle',
+            model: typeof cls?.model === 'string' ? cls.model : null,
+            at: new Date().toISOString(),
+          };
+          const meta = (p.metadata && typeof p.metadata === 'object' && !Array.isArray(p.metadata))
+            ? p.metadata as Record<string, unknown>
+            : {};
           await db.update(researchPapers)
-            .set({ editorialScore: prob })
+            .set({ editorialScore: prob, metadata: { ...meta, classifier } })
             .where(eq(researchPapers.id, p.id));
           scored++; consecutiveFailed = 0;
-          console.log(`${prob.toFixed(3)} | ${p.title?.slice(0, 60)} | id=${p.id}`);
+          console.log(`${prob.toFixed(3)} | ${classifier.provider}${classifier.model ? `/${classifier.model}` : ''} | ${p.title?.slice(0, 60)} | id=${p.id}`);
         } catch (e) {
           failed++; consecutiveFailed++;
           console.log('ERR', p.id, String(e).slice(0, 200));
@@ -103,7 +116,7 @@ const run = async () => {
       console.log('No unscored papers to classify.');
     }
   } else {
-    console.log('No JEVSTYLE_API_KEY set — skipping scoring.');
+    console.log('No JEVSTYLE_API_KEY or OPENROUTER_API_KEY set — skipping scoring.');
   }
 
   // Phase 2 — sweep papers below threshold. Never touches a paper linked to a
@@ -127,7 +140,7 @@ const run = async () => {
   }
 
   if (classifierOutage) {
-    console.error('\nERROR: Jev-Style classification failed for every attempted paper (provider outage?). Unscored papers remain queued for the next run.');
+    console.error('\nERROR: classification failed for every attempted paper (Jev-Style outage and OpenRouter fallback unavailable?). Unscored papers remain queued for the next run.');
     process.exit(1);
   }
 };
