@@ -2,7 +2,7 @@ import { db } from '../lib/db/client';
 import { ingestionRuns, sourceCursors, researchPapers, authors, paperAuthors } from '../lib/db/schema';
 import { eq } from 'drizzle-orm';
 import { parseSinceArg } from '../lib/ingestion/crossref-adapter';
-import { classifyDinosaur } from '../lib/ai/jev-style';
+import { classifyDinosaur, extractDinosaurProbability } from '../lib/ai/jev-style';
 import { europePmcAdapter } from '../lib/ingestion/europe-pmc';
 import { arxivAdapter } from '../lib/ingestion/arxiv';
 import { crossrefAdapter } from '../lib/ingestion/crossref-adapter';
@@ -59,7 +59,12 @@ const run = async () => {
       }
       console.log(`${adapter.sourceName}: ${records.length} discovered, ${fresh.length} new (cap=${cap})`);
 
-      // Insert papers — DB unique on DOI prevents duplicates
+      // Insert papers — DB unique on DOI prevents duplicates.
+      // Classification circuit-breaker: after 5 consecutive Jev-Style
+      // failures assume an outage and stop calling it for this adapter run;
+      // the skipped papers stay unscored for editorial:classify / next run.
+      let classifyFailStreak = 0;
+      let classifySkipped = 0;
       for (const r of fresh) {
         const inserted = await db.insert(researchPapers).values({
           title: r.title?.slice(0, 500) || 'Untitled',
@@ -113,12 +118,14 @@ const run = async () => {
         // Enrich a missing abstract — multi-provider resolver; a paywalled
         // publisher refusal (Elsevier 401/403) is recorded as
         // publisher-access-unavailable in metadata, never collapsed to "missing".
+        let abstractText = r.abstract || '';
         if (r.doi && !r.abstract) {
           try {
             const result = await resolveAbstract(r.doi);
             const meta = abstractOutcomeMetadata(r.rawMetadata, result) as any;
             if (result.status === 'found') {
-              await db.update(researchPapers).set({ abstract: stripTags(result.abstract).slice(0, 4000), metadata: meta }).where(eq(researchPapers.doi, r.doi));
+              abstractText = stripTags(result.abstract).slice(0, 4000);
+              await db.update(researchPapers).set({ abstract: abstractText, metadata: meta }).where(eq(researchPapers.doi, r.doi));
               console.log(`  abstract: ${result.source} enriched`);
             } else {
               await db.update(researchPapers).set({ metadata: meta }).where(eq(researchPapers.doi, r.doi));
@@ -130,16 +137,35 @@ const run = async () => {
             console.warn('  WARN abstract enrichment failed for', r.doi ?? r.title?.slice(0, 40) ?? '(untitled)', '—', String(e).slice(0, 160));
           }
         }
-        // Optional Jev-Style classification (Vercel-compatible remote)
+        // Jev-Style classification — PERSISTED to editorial_score. (This used
+        // to only log the probability and discard it, so every fresh paper
+        // needed a second call from editorial:classify to ever get scored.)
+        // Optional path: a provider outage leaves the paper unscored for the
+        // classify step / next run, and the failure stays visible in the log.
         if (process.env.JEVSTYLE_API_KEY && r.title) {
-          try {
-            const cls = await classifyDinosaur(r.title + ' ' + (r.abstract || ''), process.env.JEVSTYLE_API_KEY);
-            console.log('  classified:', r.title?.slice(0, 40), 'dinosaur prob:', cls?.answers?.dinosaur?.noul ?? cls?.questions?.dinosaur?.probability);
-          } catch (e) {
-            // Optional path, but failures must be visible (fail-loud).
-            console.warn('  WARN classification failed for', r.doi ?? r.title?.slice(0, 40) ?? '(untitled)', '—', String(e).slice(0, 160));
+          if (classifyFailStreak >= 5) {
+            classifySkipped++;
+          } else {
+            try {
+              const cls = await classifyDinosaur(r.title + ' ' + abstractText, process.env.JEVSTYLE_API_KEY);
+              const prob = extractDinosaurProbability(cls);
+              if (prob === null) throw new Error('no numeric dinosaur probability in response');
+              if (paperId) {
+                await db.update(researchPapers).set({ editorialScore: prob }).where(eq(researchPapers.id, paperId));
+              }
+              classifyFailStreak = 0;
+              console.log('  classified:', r.title?.slice(0, 40), 'dinosaur prob:', prob.toFixed(3));
+            } catch (e) {
+              classifyFailStreak++;
+              // Optional path, but failures must be visible (fail-loud).
+              console.warn('  WARN classification failed for', r.doi ?? r.title?.slice(0, 40) ?? '(untitled)', '—', String(e).slice(0, 200));
+            }
           }
         }
+      }
+
+      if (classifySkipped) {
+        console.warn(`  WARN Jev-Style classification skipped for ${classifySkipped} paper(s) — provider appears down; papers left unscored for editorial:classify`);
       }
 
       // Update cursor
