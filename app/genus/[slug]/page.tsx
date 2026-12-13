@@ -1,11 +1,17 @@
 import { notFound } from "next/navigation";
 import { getGenusBySlug, getAllGenera, getGenusPeriodLabel } from "@/lib/genus-data";
-import type { FossilLocation } from "@/lib/genus-data";
 import { getModelsForGenus } from "@/lib/fossil-models";
-import { pageTitle, SITE_NAME } from "@/lib/site";
+import {
+  buildGenusIntro,
+  buildGenusMetaDescription,
+  formatAgeRange,
+  summarizeRegions,
+} from "@/lib/genus-summary";
+import { pageTitle, SITE_NAME, SITE_URL } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
 import GenusFossilSection from "@/components/GenusFossilSection";
 import GenusModelViewer from "@/components/GenusModelViewer";
+import JsonLd from "@/components/JsonLd";
 
 export async function generateStaticParams() {
   const genera = getAllGenera();
@@ -20,27 +26,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!genus) {
     return { title: pageTitle("Genus Not Found") };
   }
+  const description = buildGenusMetaDescription(genus);
+  const poster = getModelsForGenus(genus.post_name)[0]?.poster;
   return {
     title: `${genus.post_title} - ${SITE_NAME}`,
-    description: `${genus.post_title} - ${genus.author || "Unknown author"}, ${getGenusPeriodLabel(genus) ?? genus.taxonomy.map((t) => t.name).join(", ")}`,
-  };
-}
-
-const MAX_REGION_ITEMS = 12;
-
-/** Group map bubbles into "State, Country" lines for the readable list. */
-function summarizeRegions(locations: FossilLocation[]) {
-  const counts = new Map<string, number>();
-  for (const loc of locations) {
-    const region = [loc.state, loc.country].filter(Boolean).join(", ");
-    if (!region) continue;
-    counts.set(region, (counts.get(region) ?? 0) + (loc.count ?? 1));
-  }
-  const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  return {
-    shown: ranked.slice(0, MAX_REGION_ITEMS),
-    hiddenRegions: Math.max(0, ranked.length - MAX_REGION_ITEMS),
-    totalOccurrences: locations.reduce((n, loc) => n + (loc.count ?? 1), 0),
+    description,
+    alternates: {
+      canonical: `/genus/${genus.post_name}`,
+    },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title: `${genus.post_title} - ${SITE_NAME}`,
+      description,
+      url: `/genus/${genus.post_name}`,
+      ...(poster ? { images: [{ url: poster, alt: `${genus.post_title} fossil specimen` }] } : {}),
+    },
   };
 }
 
@@ -65,6 +66,28 @@ export default async function GenusPage({
   const fossilLocations = genus.meta?.fossilLocations ?? [];
   const regions = fossilLocations.length ? summarizeRegions(fossilLocations) : null;
   const models = getModelsForGenus(genus.post_name);
+  const intro = buildGenusIntro(genus);
+  const ageRange = formatAgeRange(fossilLocations);
+  const genusUrl = `${SITE_URL}/genus/${genus.post_name}`;
+  const genusJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Taxon",
+        name: genus.post_title,
+        url: genusUrl,
+        description: intro,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Genera", item: `${SITE_URL}/genera` },
+          { "@type": "ListItem", position: 3, name: genus.post_title, item: genusUrl },
+        ],
+      },
+    ],
+  };
 
   // Derive which Mesozoic periods this genus is actually found in.
   // Primary: the `period` field on each bubble. Fallback: infer from maxMa.
@@ -85,6 +108,7 @@ export default async function GenusPage({
 
   return (
     <div className="genus-page">
+      <JsonLd data={genusJsonLd} />
       <PageHeader title={genus.post_title}>
         <p className="genus-subtitle">
           {genus.author || "Unknown author"} &nbsp;|&nbsp;
@@ -96,11 +120,7 @@ export default async function GenusPage({
         {models.length > 0 && <GenusModelViewer models={models} genusName={genus.post_title} />}
 
         <article className="genus-article">
-          <p>
-            {genus.post_content ||
-            genus.post_excerpt ||
-            `No description available for ${genus.post_title}.`}
-          </p>
+          <p>{genus.post_content || genus.post_excerpt || intro}</p>
         </article>
 
         <aside className="genus-meta">
@@ -109,8 +129,12 @@ export default async function GenusPage({
             <dd>{getGenusPeriodLabel(genus) ?? genus.taxonomy.map((t) => t.name).join(", ")}</dd>
             <dt>Authority</dt>
             <dd>{genus.author || "Unknown"}</dd>
-            <dt>Description Date</dt>
-            <dd>{String(genus.post_date || "Unknown")}</dd>
+            {ageRange && (
+              <>
+                <dt>Age range</dt>
+                <dd>{ageRange}</dd>
+              </>
+            )}
           </dl>
         </aside>
 

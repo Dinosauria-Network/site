@@ -1,9 +1,11 @@
-import { getAllPosts, getAllGenera } from "@/lib/genus-data";
+import { getAllPosts, getAllGenera, getGenusPeriodLabel } from "@/lib/genus-data";
+import { buildGenusIntro } from "@/lib/genus-summary";
 import Link from "next/link";
 import { pageTitle } from "@/lib/site";
 
 export const metadata = {
   title: pageTitle("Search"),
+  robots: { index: false, follow: true },
 };
 
 export default async function SearchPage({
@@ -28,7 +30,10 @@ export default async function SearchPage({
     ? genera.filter(
         (g) =>
           (g.post_title || "").toLowerCase().includes(term) ||
-          (g.post_content || "").toLowerCase().includes(term)
+          (g.post_content || "").toLowerCase().includes(term) ||
+          buildGenusIntro(g).toLowerCase().includes(term) ||
+          (g.author || "").toLowerCase().includes(term) ||
+          (getGenusPeriodLabel(g) || "").toLowerCase().includes(term)
       )
     : genera;
   const cappedPostResults = postResults.slice(0, RESULT_CAP);

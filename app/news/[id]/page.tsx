@@ -4,7 +4,8 @@ import { getEnrichedPostById, getSourceFavicon, formatTimeAgo, getAllPosts } fro
 import { notFound } from "next/navigation";
 import { getPublishedStoryByNumericId } from "@/lib/db/stories";
 import { isPreviewEnabled } from "@/lib/preview";
-import { pageTitle, SITE_NAME } from "@/lib/site";
+import { pageTitle, SITE_NAME, SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 
 export const revalidate = 3600;
 
@@ -92,13 +93,23 @@ export async function generateMetadata({
   if (id === null) return { title: pageTitle("Dinosaur News") };
   const post = await getDetailPost(id, isPreviewEnabled(sp));
   if (!post) return { title: pageTitle("Dinosaur News") };
+  const description = post.ogDescription || post.excerpt || "";
+  const canonical = `/news/${post.id}`;
   return {
     title: post.ogTitle || post.title || SITE_NAME,
-    description: post.ogDescription || post.excerpt || "",
+    description,
+    alternates: {
+      canonical,
+    },
     openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
       title: post.ogTitle || post.title || "",
-      description: post.ogDescription || post.excerpt || "",
-      images: post.ogImage ? [{ url: post.ogImage }] : undefined,
+      description,
+      url: canonical,
+      ...(post.date ? { publishedTime: post.date } : {}),
+      images: post.ogImage ? [{ url: post.ogImage, alt: post.title }] : undefined,
+      authors: post.author ? [post.author] : undefined,
     },
   };
 }
@@ -126,8 +137,42 @@ export default async function NewsDetailPage({
 
   const paperUrl = post.url && post.url.startsWith("http") ? post.url : "";
 
+  const canonicalUrl = `${SITE_URL}/news/${post.id}`;
+  const publishedDate = post.date ? new Date(post.date) : null;
+  const imageUrl = post.image
+    ? /^https?:\/\//.test(post.image)
+      ? post.image
+      : `${SITE_URL}${post.image.startsWith("/") ? "" : "/"}${post.image}`
+    : undefined;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        headline: post.title,
+        ...(post.excerpt ? { description: post.excerpt } : {}),
+        ...(imageUrl ? { image: [imageUrl] } : {}),
+        ...(publishedDate && !Number.isNaN(publishedDate.getTime())
+          ? { datePublished: publishedDate.toISOString() }
+          : {}),
+        mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+        author: { "@type": "Organization", name: post.source || post.author || SITE_NAME },
+        publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "News", item: `${SITE_URL}/news` },
+          { "@type": "ListItem", position: 3, name: post.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className="hentry">
+      <JsonLd data={articleJsonLd} />
       <header className="entry-header">
         <h1 className="summary-title">{post.title}</h1>
         <div className="entry-meta">

@@ -26,6 +26,7 @@ export function generateMetadata({
     return {
       title: pageTitle(topic.name),
       description: `${topic.description} - dinosaur and paleontology news from ${SITE_NAME}`,
+      alternates: { canonical: `/topics/${slug}` },
     };
   });
 }

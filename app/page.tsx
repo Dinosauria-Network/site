@@ -5,13 +5,26 @@ import MasonryGrid from "@/components/MasonryGrid";
 import PostsPagination from "@/components/PostsPagination";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
-export const metadata = {
-  title: `${SITE_NAME} – ${SITE_TAGLINE}`,
-  description:
-    `${SITE_TAGLINE} - Latest dinosaur news and paleontology discoveries`,
-};
-
 export const revalidate = 3600;
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const sp = await searchParams;
+  const page = Math.max(1, parseInt(String(sp.page || "1"), 10) || 1);
+  return {
+    title:
+      page === 1
+        ? `${SITE_NAME} – ${SITE_TAGLINE}`
+        : `Page ${page} - ${SITE_NAME} – ${SITE_TAGLINE}`,
+    description: `${SITE_TAGLINE} - Latest dinosaur news and paleontology discoveries`,
+    alternates: {
+      canonical: page === 1 ? "/" : `/?page=${page}`,
+    },
+  };
+}
 
 const PER_PAGE = 10;
 

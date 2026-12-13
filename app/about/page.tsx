@@ -4,6 +4,7 @@ import { pageTitle, SITE_NAME } from "@/lib/site";
 export const metadata = {
   title: pageTitle("About"),
   description: `About the ${SITE_NAME} - Digital portal for dinosaurian paleontology`,
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

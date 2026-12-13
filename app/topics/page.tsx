@@ -6,6 +6,7 @@ import { pageTitle, SITE_NAME } from "@/lib/site";
 export const metadata = {
   title: pageTitle("Topics"),
   description: `Browse dinosaur news by topic - ${SITE_NAME}`,
+  alternates: { canonical: "/topics" },
 };
 
 export const revalidate = 3600;

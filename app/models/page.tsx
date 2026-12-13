@@ -7,6 +7,7 @@ import { pageTitle, SITE_NAME } from "@/lib/site";
 export const metadata = {
   title: pageTitle("3D specimen models"),
   description: `Rotatable 3D scans of dinosaur fossils on ${SITE_NAME}, with the specimen, provenance and licence for each model.`,
+  alternates: { canonical: "/models" },
 };
 
 export const revalidate = 86400;

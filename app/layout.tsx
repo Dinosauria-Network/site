@@ -8,14 +8,47 @@ import "@/app/styles/globals.scss";
 import SkipLink from "@/components/SkipLink";
 import PreviewBanner from "@/components/PreviewBanner";
 import { Suspense } from "react";
-import { SITE_TAGLINE } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 
 const site = getSiteMetadata();
 
+// metadataBase makes every relative canonical/OG URL absolute against the
+// production origin. No global canonical/title template here: pages set
+// their own full titles and self-referencing canonicals.
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: site.name,
   description: SITE_TAGLINE,
-  siteName: site.name,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    title: site.name,
+    description: SITE_TAGLINE,
+  },
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_TAGLINE,
+  publisher: {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
 };
 
 export default function RootLayout({
@@ -80,6 +113,7 @@ export default function RootLayout({
         />
 
         <GoogleAnalytics />
+        <JsonLd data={websiteJsonLd} />
       </body>
     </html>
   );
