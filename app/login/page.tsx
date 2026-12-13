@@ -1,4 +1,10 @@
 import { LoginForm } from "./LoginForm";
+import { pageTitle } from "@/lib/site";
+
+export const metadata = {
+  title: pageTitle("Login"),
+  robots: { index: false, follow: false },
+};
 
 /**
  * /login — the review surface's front door.

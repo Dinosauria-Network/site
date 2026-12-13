@@ -5,6 +5,7 @@ export const metadata = {
   title: pageTitle("Phylogeny"),
   description:
     "Dinosaur phylogeny and taxonomy tree - Saurischia, Theropoda, Sauropodomorpha, Ornithischia",
+  alternates: { canonical: "/phylogeny" },
 };
 
 export default function PhylogenyPage() {

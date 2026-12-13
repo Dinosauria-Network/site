@@ -3,11 +3,25 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { SITE_NAME } from "@/lib/site";
 
-export const metadata = {
-  title: "Dinosaur Genera Database",
-  description:
-    `Browse the complete database of dinosaur genera - ${SITE_NAME}`,
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string }>;
+}) {
+  const sp = await searchParams;
+  const period = getUniquePeriods().find((p) => p.slug === sp.period);
+  return {
+    title: period
+      ? `${period.name} Dinosaurs - ${SITE_NAME}`
+      : "Dinosaur Genera Database",
+    description: period
+      ? `Browse dinosaur genera from the ${period.name} - ${SITE_NAME}`
+      : `Browse the complete database of dinosaur genera - ${SITE_NAME}`,
+    alternates: {
+      canonical: sp.period ? `/genera?period=${sp.period}` : "/genera",
+    },
+  };
+}
 
 export default async function GeneraPage({
   searchParams,

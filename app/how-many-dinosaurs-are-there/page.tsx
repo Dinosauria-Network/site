@@ -6,6 +6,7 @@ import { pageTitle } from "@/lib/site";
 export const metadata = {
   title: pageTitle("How Many Dinosaurs Are There?"),
   description: "A running count of named dinosaur species and genera.",
+  alternates: { canonical: "/how-many-dinosaurs-are-there" },
 };
 
 export default async function HowManyPage() {

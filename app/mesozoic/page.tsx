@@ -7,6 +7,7 @@ export const metadata = {
   title: pageTitle("Mesozoic Era"),
   description:
     "Mesozoic Era chronostratigraphy - Triassic, Jurassic, Cretaceous periods",
+  alternates: { canonical: "/mesozoic" },
 };
 
 
