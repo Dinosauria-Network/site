@@ -14,8 +14,14 @@ import { db } from "@/lib/db/client";
 import { editorialStories, mediaAssets } from "@/lib/db/schema";
 import { normalizeCardImage } from "@/lib/image-derivatives";
 import { requireEditor } from "@/lib/admin/articles";
+import { supabaseConfig } from "@/lib/supabase/config";
 import { MAX_IMAGE_BYTES, extensionForFormat, parseImageUrl } from "@/lib/images/attach-source";
 import sharp from "sharp";
+
+/** Human-readable message from an unknown thrown value. */
+function errMsg(e: unknown): string {
+  return e instanceof Error && e.message ? e.message : String(e);
+}
 
 /** Supabase Storage bucket for story images. */
 const BUCKET = "news-images";
@@ -35,25 +41,24 @@ export async function writeDerivatives(storagePath: string): Promise<string[]> {
  * Uses the request cookies to maintain the user's session.
  */
 async function getSupabaseClient() {
+  if (!supabaseConfig.url || !supabaseConfig.key) {
+    throw new Error("Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)");
+  }
   const cookieStore = await cookies();
-  return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    {
-      cookies: {
-        getAll: () => cookieStore.getAll(),
-        setAll: async (cookiesToSet) => {
-          for (const c of cookiesToSet) {
-            try {
-              await cookieStore.set(c.name, c.value, c.options as never);
-            } catch {
-              // Read-only context
-            }
+  return createServerClient(supabaseConfig.url, supabaseConfig.key, {
+    cookies: {
+      getAll: () => cookieStore.getAll(),
+      setAll: async (cookiesToSet) => {
+        for (const c of cookiesToSet) {
+          try {
+            await cookieStore.set(c.name, c.value, c.options as never);
+          } catch {
+            // Read-only context
           }
-        },
+        }
       },
-    }
-  );
+    },
+  });
 }
 
 /**
@@ -63,7 +68,12 @@ async function getSupabaseClient() {
  * or { ok: false, error: str } on failure.
  */
 async function uploadToSupabase(bytes: Buffer, filename: string, mimeType: string): Promise<{ ok: true; publicUrl: string } | { ok: false; error: string }> {
-  const supabase = await getSupabaseClient();
+  let supabase: Awaited<ReturnType<typeof getSupabaseClient>>;
+  try {
+    supabase = await getSupabaseClient();
+  } catch (e) {
+    return { ok: false, error: `Could not create a Supabase client to store the image: ${errMsg(e)}` };
+  }
 
   // Upload the base image
   const { data: baseData, error: baseErr } = await supabase.storage.from(BUCKET).upload(
@@ -76,21 +86,27 @@ async function uploadToSupabase(bytes: Buffer, filename: string, mimeType: strin
 
   // Get the public URL of the base image
   const { data: basePublic } = supabase.storage.from(BUCKET).getPublicUrl(baseData.path);
-  const basePublicUrl = basePublic?.publicUrl ?? `https://${process.env.NEXT_PUBLIC_SUPABASE_URL?.replace("https://", "")}/storage/v1/object/public/${BUCKET}/${baseData.path}`;
+  const basePublicUrl = basePublic?.publicUrl ?? `${supabaseConfig.url.replace(/\/+$/, "")}/storage/v1/object/public/${BUCKET}/${baseData.path}`;
 
-  // Generate derivatives with sharp and upload each one
+  // Generate derivatives with sharp and upload each one. Names follow
+  // `<stem>-<width>.jpg` (see isNewsStorageUrl) — strip any extension first.
+  const stemBase = filename.replace(/\.[^.]+$/, "");
   const widths = [1024, 640, 480];
 
   for (const width of widths) {
-    const stem = `${filename}-${width}`;
-    const processed = await sharp(bytes).resize({
-      width,
-      height: Math.round(width / CARD_RATIO),
-      fit: "fill",
-    }).toFormat("jpeg", { quality: 80 }).toBuffer();
+    let processed: Buffer;
+    try {
+      processed = await sharp(bytes).resize({
+        width,
+        height: Math.round(width / CARD_RATIO),
+        fit: "fill",
+      }).toFormat("jpeg", { quality: 80 }).toBuffer();
+    } catch (e) {
+      return { ok: false, error: `Could not process the image for the ${width}px derivative: ${errMsg(e)}` };
+    }
 
     const { error: derivErr } = await supabase.storage.from(BUCKET).upload(
-      stem + ".jpg",
+      `${stemBase}-${width}.jpg`,
       processed,
       { contentType: "image/jpeg", upsert: true }
     );
@@ -173,97 +189,116 @@ async function readSource(formData: FormData): Promise<{ bytes: Buffer; source: 
  * match is never a human verification.
  */
 export async function attachStoryImage(formData: FormData): Promise<AttachImageResult> {
-  const editor = await requireEditor();
-  if (!editor) return { ok: false, error: "Not signed in" };
-
-  const story = await loadStory(String(formData.get("storyId") ?? ""));
-  if (!story) return { ok: false, error: "Story not found" };
-
-  // The slug becomes the filename, so it has to be a safe single path segment.
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(story.slug)) {
-    return { ok: false, error: "This story's slug cannot be used as an image filename" };
-  }
-
-  const source = await readSource(formData);
-  if ("error" in source) return { ok: false, error: source.error };
-
-  // Trust the decoded bytes, not the declared type.
-  let format: string | undefined;
   try {
-    format = (await sharp(source.bytes).metadata()).format;
-  } catch {
-    return { ok: false, error: "That file is not a readable image" };
+    const editor = await requireEditor();
+    if (!editor) return { ok: false, error: "Not signed in" };
+
+    const story = await loadStory(String(formData.get("storyId") ?? ""));
+    if (!story) return { ok: false, error: "Story not found" };
+
+    // The slug becomes the filename, so it has to be a safe single path segment.
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(story.slug)) {
+      return { ok: false, error: "This story's slug cannot be used as an image filename" };
+    }
+
+    const source = await readSource(formData);
+    if ("error" in source) return { ok: false, error: source.error };
+
+    // Trust the decoded bytes, not the declared type.
+    let format: string | undefined;
+    try {
+      format = (await sharp(source.bytes).metadata()).format;
+    } catch {
+      return { ok: false, error: "That file is not a readable image" };
+    }
+    const ext = extensionForFormat(format);
+    if (!ext) return { ok: false, error: `Unsupported image format: ${format ?? "unknown"}` };
+
+    const file = `${story.slug}.${ext}`;
+    // extensionForFormat returns the extension WITHOUT a dot ("png", not ".png").
+    const mimeType = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : ext === "avif" ? "image/avif" : "image/jpeg";
+
+    // Process with sharp: crop to card ratio. Guarded — an uncaught throw here
+    // escapes the action and surfaces in the browser as an opaque minified
+    // React error instead of the editor's error message.
+    let baseBuffer: Buffer;
+    try {
+      baseBuffer = await sharp(source.bytes).resize({
+        width: CARD_WIDTH,
+        height: Math.round(CARD_WIDTH / CARD_RATIO),
+        fit: "fill",
+      }).jpeg({ quality: 80 }).toBuffer();
+    } catch (e) {
+      return { ok: false, error: `Could not crop the image to the card ratio (is it too small?): ${errMsg(e)}` };
+    }
+
+    // Upload base + derivatives to Supabase Storage
+    const result = await uploadToSupabase(baseBuffer, file, mimeType);
+    if (!result.ok) return { ok: false, error: result.error };
+
+    const storagePath = result.publicUrl;
+
+    // Point the story at the new file and drop any licence/matching hints that
+    // belonged to the previous image (they are no longer true).
+    const body = { ...((story.body ?? {}) as Record<string, unknown>) };
+    body.image = storagePath;
+    body.imageAttribution = source.source;
+    delete body.imageLicense;
+    delete body.imageAutoMatch;
+    delete body.imageAutoSource;
+
+    try {
+      // Keep one ledger row per (paper, file), like the CLI does.
+      const assetWhere = story.paperId
+        ? and(eq(mediaAssets.paperId, story.paperId), eq(mediaAssets.storagePath, storagePath))
+        : eq(mediaAssets.storagePath, storagePath);
+      await db.delete(mediaAssets).where(assetWhere);
+      await db.insert(mediaAssets).values({
+        paperId: story.paperId,
+        originalUrl: source.source,
+        storagePath,
+        attribution: source.source,
+        copyrightHolder: source.remoteHost,
+        reuseStatus: "pending_verification",
+      });
+      await db
+        .update(editorialStories)
+        .set({ body, updatedAt: new Date() })
+        .where(eq(editorialStories.id, story.id));
+    } catch (e) {
+      return { ok: false, error: `The image was uploaded but could not be recorded: ${errMsg(e)}` };
+    }
+
+    return { ok: true, storagePath, source: source.source };
+  } catch (e) {
+    return { ok: false, error: `Could not attach the image: ${errMsg(e)}` };
   }
-  const ext = extensionForFormat(format);
-  if (!ext) return { ok: false, error: `Unsupported image format: ${format ?? "unknown"}` };
-
-  const file = `${story.slug}.${ext}`;
-  const mimeType = ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : "image/jpeg";
-
-  // Process with sharp: crop to card ratio, generate derivatives
-  const baseBuffer = await sharp(source.bytes).resize({
-    width: CARD_WIDTH,
-    height: Math.round(CARD_WIDTH / CARD_RATIO),
-    fit: "fill",
-  }).jpeg({ quality: 80 }).toBuffer();
-
-  // Upload base + derivatives to Supabase Storage
-  const result = await uploadToSupabase(baseBuffer, file, mimeType);
-  if (!result.ok) return { ok: false, error: result.error };
-
-  const storagePath = result.publicUrl;
-
-  // Keep one ledger row per (paper, file), like the CLI does.
-  const assetWhere = story.paperId
-    ? and(eq(mediaAssets.paperId, story.paperId), eq(mediaAssets.storagePath, storagePath))
-    : eq(mediaAssets.storagePath, storagePath);
-  await db.delete(mediaAssets).where(assetWhere);
-  await db.insert(mediaAssets).values({
-    paperId: story.paperId,
-    originalUrl: source.source,
-    storagePath,
-    attribution: source.source,
-    copyrightHolder: source.remoteHost,
-    reuseStatus: "pending_verification",
-  });
-
-  // Point the story at the new file and drop any licence/matching hints that
-  // belonged to the previous image (they are no longer true).
-  const body = { ...((story.body ?? {}) as Record<string, unknown>) };
-  body.image = storagePath;
-  body.imageAttribution = source.source;
-  delete body.imageLicense;
-  delete body.imageAutoMatch;
-  delete body.imageAutoSource;
-
-  await db
-    .update(editorialStories)
-    .set({ body, updatedAt: new Date() })
-    .where(eq(editorialStories.id, story.id));
-
-  return { ok: true, storagePath, source: source.source };
 }
 
 /** Remove a dead/incorrect image reference from a story (leaves files on Supabase Storage). */
 export async function clearStoryImage(storyId: string) {
-  const editor = await requireEditor();
-  if (!editor) return { ok: false as const, error: "Not signed in" };
+  try {
+    const editor = await requireEditor();
+    if (!editor) return { ok: false as const, error: "Not signed in" };
 
-  const story = await loadStory(storyId);
-  if (!story) return { ok: false as const, error: "Story not found" };
+    const story = await loadStory(storyId);
+    if (!story) return { ok: false as const, error: "Story not found" };
 
-  const body = { ...((story.body ?? {}) as Record<string, unknown>) };
-  const removed = typeof body.image === "string" ? body.image : null;
-  delete body.image;
-  delete body.imageAttribution;
-  delete body.imageLicense;
-  delete body.imageAutoMatch;
-  delete body.imageAutoSource;
+    const body = { ...((story.body ?? {}) as Record<string, unknown>) };
+    const removed = typeof body.image === "string" ? body.image : null;
+    delete body.image;
+    delete body.imageAttribution;
+    delete body.imageLicense;
+    delete body.imageAutoMatch;
+    delete body.imageAutoSource;
 
-  await db
-    .update(editorialStories)
-    .set({ body, updatedAt: new Date() })
-    .where(eq(editorialStories.id, story.id));
+    await db
+      .update(editorialStories)
+      .set({ body, updatedAt: new Date() })
+      .where(eq(editorialStories.id, story.id));
 
-  return { ok: true as const, removed };
+    return { ok: true as const, removed };
+  } catch (e) {
+    return { ok: false as const, error: `Could not clear the image reference: ${errMsg(e)}` };
+  }
 }
