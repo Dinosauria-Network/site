@@ -1,5 +1,6 @@
 import type { FossilLocation, Genus } from "@/lib/genus-data";
 import { getGenusPeriodLabel } from "@/lib/genus-data";
+import { describeGenusGroup } from "@/lib/genus-taxonomy";
 
 /**
  * Data-generated genus summaries.
@@ -74,9 +75,10 @@ export function buildGenusIntro(genus: Genus): string {
   const locations = genus.meta?.fossilLocations ?? [];
   const age = formatAgeRange(locations);
 
-  const lead = `${name}${author ? `, described by ${author},` : ""} was a dinosaur genus${
-    period ? ` from the ${period}` : ""
-  }${age ? `, ${age}` : ""}.`;
+  const group = describeGenusGroup(genus);
+  const lead = `${name}${author ? `, described by ${author},` : ""} was ${
+    group ? `a genus of ${group}` : "a dinosaur genus"
+  }${period ? ` from the ${period}` : ""}${age ? `, ${age}` : ""}.`;
 
   const sentences = [lead];
 

@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { ScrapedMeta, scrapeArticleMeta } from "./article-scraper";
+import { chainNames } from "./genus-taxonomy";
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from "./site";
 
 const faviconCache = new Map<string, string>();
@@ -33,6 +34,11 @@ export interface GenusMeta {
   /** Fossil find bubbles from the Paleobiology Database (see scripts/enrich-genus-locations.ts). */
   fossilLocations?: FossilLocation[];
   fossilSource?: string;
+  /**
+   * Kingdom → genus classification from the PBDB parent chain
+   * (see scripts/enrich-genus-taxonomy.ts and lib/genus-taxonomy.ts).
+   */
+  classification?: import("./genus-taxonomy").GenusClassification;
   [key: string]: unknown;
 }
 
@@ -92,24 +98,50 @@ interface GenusData {
 }
 
 const DATA_PATH = path.join(process.cwd(), "_data", "genus-data.json");
+/** Classification sidecar, keyed by genus slug (see scripts/enrich-genus-taxonomy.ts). */
+const TAXONOMY_PATH = path.join(process.cwd(), "_data", "genus-taxonomy.json");
 
 let cachedData: GenusData | null = null;
-let cachedMtimeMs = 0;
+let cachedKey = "";
+
+function fileMtime(target: string): number {
+  try {
+    return fs.statSync(target).mtimeMs;
+  } catch {
+    return 0;
+  }
+}
+
+/** Read the classification sidecar; tolerate a missing/corrupt file. */
+function loadTaxonomy(): Record<string, import("./genus-taxonomy").GenusClassification> {
+  try {
+    const raw = JSON.parse(fs.readFileSync(TAXONOMY_PATH, "utf-8"));
+    return raw && typeof raw === "object" ? raw : {};
+  } catch {
+    return {};
+  }
+}
 
 function loadData(): GenusData {
-  // In dev the server process outlives `_data/genus-data.json` edits (the
-  // PBDB enrichment rewrites it), so re-read when the file's mtime changes.
-  let mtimeMs = 0;
-  try {
-    mtimeMs = fs.statSync(DATA_PATH).mtimeMs;
-  } catch {
-    // fall through to the read attempt below
-  }
-  if (cachedData && mtimeMs === cachedMtimeMs) return cachedData;
+  // In dev the server process outlives data edits (both the PBDB enrichment
+  // and the taxonomy sidecar rewrite files), so re-read when either mtime
+  // changes.
+  const key = `${fileMtime(DATA_PATH)}:${fileMtime(TAXONOMY_PATH)}`;
+  if (cachedData && key === cachedKey) return cachedData;
   try {
     const raw = fs.readFileSync(DATA_PATH, "utf-8");
-    cachedData = JSON.parse(raw) as GenusData;
-    cachedMtimeMs = mtimeMs;
+    const parsed = JSON.parse(raw) as GenusData;
+    // Merge classification into meta so callers see one `Genus` shape; the
+    // sidecar exists so enrich:taxonomy never rewrites the 2.3 MB genera file.
+    const taxonomy = loadTaxonomy();
+    for (const genus of parsed.postTypes.genus) {
+      const classification = taxonomy[genus.post_name];
+      if (classification) {
+        genus.meta = { ...(genus.meta ?? {}), classification };
+      }
+    }
+    cachedData = parsed;
+    cachedKey = key;
   } catch (e) {
     console.error("Failed to load data file:", DATA_PATH, e);
     cachedData = { site: { name: SITE_NAME, title: SITE_NAME, url: SITE_URL, description: SITE_DESCRIPTION, generatedAt: new Date().toISOString() }, postTypes: { genus: [] } } as unknown as GenusData;
@@ -190,6 +222,19 @@ export function getUniquePeriods(): TaxonomyTerm[] {
     }
   }
   return terms;
+}
+
+/**
+ * Genera whose PBDB classification chain contains `clade` (case-insensitive).
+ * Empty string / unknown clade returns an empty list so the page can show a
+ * "no genera" state instead of silently listing everything.
+ */
+export function getGeneraByClade(clade: string): Genus[] {
+  const wanted = clade.trim().toLowerCase();
+  if (!wanted) return [];
+  return getAllGenera().filter((genus) =>
+    chainNames(genus).some((name) => name.toLowerCase() === wanted),
+  );
 }
 
 /**

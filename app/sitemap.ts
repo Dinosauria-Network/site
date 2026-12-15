@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getAllGenera, getAllPosts } from "@/lib/genus-data";
+import { countGeneraByClade } from "@/lib/genus-taxonomy";
 import type { NewsPost } from "@/lib/genus-data";
 import { getPublishedStories } from "@/lib/db/stories";
 import { TOPICS } from "@/lib/topics";
@@ -60,6 +61,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   for (const g of genera) {
     urls.push({ url: `${base}/genus/${g.post_name}`, priority: 0.6 });
+  }
+  // Clade browse pages (`/genera?clade=…`) are real landing pages with their
+  // own title/description/canonical, so list the curated majors only — the
+  // per-genus chains mention dozens of unhelpful intermediate nodes.
+  for (const { name } of countGeneraByClade(genera)) {
+    urls.push({ url: `${base}/genera?clade=${encodeURIComponent(name)}`, priority: 0.5 });
   }
   for (const t of TOPICS) {
     urls.push({ url: `${base}/topics/${t.slug}`, priority: 0.7 });
