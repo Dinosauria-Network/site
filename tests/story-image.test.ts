@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import path from "node:path";
 import { readStoryImage, isNewsStorageUrl } from "../lib/admin/story-image";
+import { storyImageVariantUrl } from "../lib/storage-url";
 
 // A file that is guaranteed to exist in the repo's public/ tree.
 const EXISTING = "/images/news/cortical-bone-geometry-and-static-gravitational-loads-in-neosauropod-d.jpg";
@@ -82,5 +83,41 @@ describe("lib/admin/story-image", () => {
     expect(r.status).toBe("missing");
     // Sanity: the resolver never hands back a path outside public/.
     expect(r.src ?? "").not.toContain(path.sep + "..");
+  });
+});
+
+describe("storyImageVariantUrl", () => {
+  const origUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const origPlainUrl = process.env.SUPABASE_URL;
+  beforeEach(() => { process.env.NEXT_PUBLIC_SUPABASE_URL = SUPABASE_BASE; });
+  afterEach(() => {
+    if (origUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = origUrl;
+    if (origPlainUrl === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = origPlainUrl;
+  });
+
+  it("derives Storage derivatives from the stem, stripping any base extension", () => {
+    const base = `${SUPABASE_BASE}/storage/v1/object/public/news-images/my-story.jpg`;
+    expect(storyImageVariantUrl(base, 1024, "avif"))
+      .toBe(`${SUPABASE_BASE}/storage/v1/object/public/news-images/my-story-1024.avif`);
+    expect(storyImageVariantUrl(base, 640, "webp"))
+      .toBe(`${SUPABASE_BASE}/storage/v1/object/public/news-images/my-story-640.webp`);
+    expect(storyImageVariantUrl(base, 480, "jpg"))
+      .toBe(`${SUPABASE_BASE}/storage/v1/object/public/news-images/my-story-480.jpg`);
+    // Legacy bases keep their source extension; derivatives still key off the stem.
+    const legacy = `${SUPABASE_BASE}/storage/v1/object/public/news-images/my-story.png`;
+    expect(storyImageVariantUrl(legacy, 1024, "jpg"))
+      .toBe(`${SUPABASE_BASE}/storage/v1/object/public/news-images/my-story-1024.jpg`);
+  });
+
+  it("derives local derivatives under /images/news/", () => {
+    expect(storyImageVariantUrl("/images/news/my-story.jpg", 1024, "webp"))
+      .toBe("/images/news/my-story-1024.webp");
+    expect(storyImageVariantUrl("/images/news/my-story.png", 640, "avif"))
+      .toBe("/images/news/my-story-640.avif");
+    // Bare filenames (legacy JSON fallback) map to the same local form.
+    expect(storyImageVariantUrl("my-story.jpg", 480, "jpg"))
+      .toBe("/images/news/my-story-480.jpg");
   });
 });

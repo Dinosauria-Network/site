@@ -1,5 +1,5 @@
 import { NewsPost } from "@/lib/genus-data";
-import { isNewsStorageUrl } from "@/lib/storage-url";
+import { isNewsStorageUrl, storyImageVariantUrl, type StoryImageFormat } from "@/lib/storage-url";
 import EntryMeta from "./EntryMeta";
 
 interface ArticleCardProps {
@@ -43,15 +43,15 @@ export default function ArticleCard({ post, index, preview }: ArticleCardProps) 
   const hasImage = Boolean(rawImage);
   // Admin-attached images live in Supabase Storage (absolute public URLs) —
   // render them directly; rewriting them to /images/news/ would break them.
-  // Their derivatives are uploaded as <filename>-<width>.jpg alongside.
+  // Derivatives (jpg/webp/avif per width) sit alongside the base as
+  // <stem>-<width>.<fmt> — storyImageVariantUrl knows both URL forms.
   const storageImage = hasImage && isNewsStorageUrl(rawImage);
   const basename = hasImage
     ? rawImage.replace('/images/news/', '').replace(/\.(jpg|jpeg|png|gif|webp|avif)$/i, '')
     : '';
   const ext = hasImage ? (rawImage.match(/\.([^.\/]+)$/)?.[1] || 'jpg') : 'jpg';
   const imgSrc = storageImage ? rawImage : hasImage ? `/images/news/${basename}.${ext}` : '';
-  const derivativeSrc = (w: number) =>
-    storageImage ? `${rawImage}-${w}.jpg` : `/images/news/${basename}-${w}.jpg`;
+  const variantSrc = (w: number, fmt: StoryImageFormat) => storyImageVariantUrl(rawImage, w, fmt);
   // CC BY/BY-SA images legally require attribution — it travels with the
   // image everywhere the card renders (homepage masonry, /news archive).
   const credit = (() => {
@@ -74,9 +74,15 @@ export default function ArticleCard({ post, index, preview }: ArticleCardProps) 
         <div className="post-image">
           <a className="responsive-image" href={postHref} title={post.title}>
             <picture>
-              <source srcSet={derivativeSrc(1024)} media="(min-width: 1024px)" />
-              <source srcSet={derivativeSrc(640)} media="(min-width: 640px)" />
-              <source srcSet={derivativeSrc(480)} media="(min-width: 480px)" />
+              <source type="image/avif" srcSet={variantSrc(1024, "avif")} media="(min-width: 1024px)" />
+              <source type="image/avif" srcSet={variantSrc(640, "avif")} media="(min-width: 640px)" />
+              <source type="image/avif" srcSet={variantSrc(480, "avif")} media="(min-width: 480px)" />
+              <source type="image/webp" srcSet={variantSrc(1024, "webp")} media="(min-width: 1024px)" />
+              <source type="image/webp" srcSet={variantSrc(640, "webp")} media="(min-width: 640px)" />
+              <source type="image/webp" srcSet={variantSrc(480, "webp")} media="(min-width: 480px)" />
+              <source srcSet={variantSrc(1024, "jpg")} media="(min-width: 1024px)" />
+              <source srcSet={variantSrc(640, "jpg")} media="(min-width: 640px)" />
+              <source srcSet={variantSrc(480, "jpg")} media="(min-width: 480px)" />
               <img
                 className="wp-post-image"
                 src={imgSrc}

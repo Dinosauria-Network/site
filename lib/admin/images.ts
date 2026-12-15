@@ -62,12 +62,19 @@ async function getSupabaseClient() {
 }
 
 /**
- * Upload a buffer to Supabase Storage and make it public.
+ * Upload the (already JPEG-encoded, card-ratio) base image to Supabase
+ * Storage as `<stem>.jpg` (e.g. `ontogen-a1b2c3.jpg` — first 8 chars of the
+ * slug + 6-char hex for uniqueness), plus `<stem>-<width>.<fmt>` derivatives
+ * for widths 1024/640/480 in jpg/webp/avif (see storyImageVariantUrl).
  *
- * Returns { ok: true, publicUrl } where publicUrl is the storage object's public URL,
- * or { ok: false, error: str } on failure.
+ * JPEG base + derivatives are required; WebP/AVIF are best-effort — a
+ * variant that fails to encode/upload is skipped (rendering falls through
+ * <picture> to the next format) rather than failing the whole attach.
+ *
+ * Returns { ok: true, publicUrl } where publicUrl is the base object's
+ * public URL, or { ok: false, error } on failure.
  */
-async function uploadToSupabase(bytes: Buffer, filename: string, mimeType: string): Promise<{ ok: true; publicUrl: string } | { ok: false; error: string }> {
+async function uploadToSupabase(baseBuffer: Buffer, stem: string): Promise<{ ok: true; publicUrl: string } | { ok: false; error: string }> {
   let supabase: Awaited<ReturnType<typeof getSupabaseClient>>;
   try {
     supabase = await getSupabaseClient();
@@ -75,11 +82,12 @@ async function uploadToSupabase(bytes: Buffer, filename: string, mimeType: strin
     return { ok: false, error: `Could not create a Supabase client to store the image: ${errMsg(e)}` };
   }
 
-  // Upload the base image
+  // Upload the base image (always JPEG — the source format only gates the
+  // allowlist; bytes are normalized before they reach here).
   const { data: baseData, error: baseErr } = await supabase.storage.from(BUCKET).upload(
-    filename,
-    bytes,
-    { contentType: mimeType, upsert: true }
+    `${stem}.jpg`,
+    baseBuffer,
+    { contentType: "image/jpeg", upsert: true }
   );
 
   if (baseErr) return { ok: false, error: baseErr.message };
@@ -88,30 +96,39 @@ async function uploadToSupabase(bytes: Buffer, filename: string, mimeType: strin
   const { data: basePublic } = supabase.storage.from(BUCKET).getPublicUrl(baseData.path);
   const basePublicUrl = basePublic?.publicUrl ?? `${supabaseConfig.url.replace(/\/+$/, "")}/storage/v1/object/public/${BUCKET}/${baseData.path}`;
 
-  // Generate derivatives with sharp and upload each one. Names follow
-  // `<stem>-<width>.jpg` (see isNewsStorageUrl) — strip any extension first.
-  const stemBase = filename.replace(/\.[^.]+$/, "");
   const widths = [1024, 640, 480];
+  const formats = [
+    { ext: "jpg", mime: "image/jpeg", required: true, encode: (p: ReturnType<typeof sharp>) => p.jpeg({ quality: 80 }) },
+    { ext: "webp", mime: "image/webp", required: false, encode: (p: ReturnType<typeof sharp>) => p.webp({ quality: 80, effort: 6 }) },
+    { ext: "avif", mime: "image/avif", required: false, encode: (p: ReturnType<typeof sharp>) => p.avif({ quality: 50 }) },
+  ] as const;
 
   for (const width of widths) {
-    let processed: Buffer;
-    try {
-      processed = await sharp(bytes).resize({
-        width,
-        height: Math.round(width / CARD_RATIO),
-        fit: "fill",
-      }).toFormat("jpeg", { quality: 80 }).toBuffer();
-    } catch (e) {
-      return { ok: false, error: `Could not process the image for the ${width}px derivative: ${errMsg(e)}` };
+    for (const fmt of formats) {
+      let processed: Buffer;
+      try {
+        processed = await fmt.encode(
+          sharp(baseBuffer).resize({ width, height: Math.round(width / CARD_RATIO), fit: "cover" })
+        ).toBuffer();
+      } catch (e) {
+        if (fmt.required) {
+          return { ok: false, error: `Could not process the image for the ${width}px derivative: ${errMsg(e)}` };
+        }
+        console.warn(`attachStoryImage: skipping ${fmt.ext} derivative at ${width}px: ${errMsg(e)}`);
+        continue;
+      }
+
+      const { error: derivErr } = await supabase.storage.from(BUCKET).upload(
+        `${stem}-${width}.${fmt.ext}`,
+        processed,
+        { contentType: fmt.mime, upsert: true }
+      );
+
+      if (derivErr) {
+        if (fmt.required) return { ok: false, error: derivErr.message };
+        console.warn(`attachStoryImage: skipping ${fmt.ext} derivative at ${width}px: ${derivErr.message}`);
+      }
     }
-
-    const { error: derivErr } = await supabase.storage.from(BUCKET).upload(
-      `${stemBase}-${width}.jpg`,
-      processed,
-      { contentType: "image/jpeg", upsert: true }
-    );
-
-    if (derivErr) return { ok: false, error: derivErr.message };
   }
 
   return { ok: true, publicUrl: basePublicUrl };
@@ -214,26 +231,34 @@ export async function attachStoryImage(formData: FormData): Promise<AttachImageR
     const ext = extensionForFormat(format);
     if (!ext) return { ok: false, error: `Unsupported image format: ${format ?? "unknown"}` };
 
-    const file = `${story.slug}.${ext}`;
-    // extensionForFormat returns the extension WITHOUT a dot ("png", not ".png").
-    const mimeType = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : ext === "avif" ? "image/avif" : "image/jpeg";
-
-    // Process with sharp: crop to card ratio. Guarded — an uncaught throw here
-    // escapes the action and surfaces in the browser as an opaque minified
-    // React error instead of the editor's error message.
+    // Process with sharp: center-crop to card ratio, re-encode as JPEG.
+    // The source format only gates the allowlist above — stored bytes are
+    // always JPEG (`<slug-prefix>-<hash>.jpg` + jpg/webp/avif derivatives,
+    // see uploadToSupabase). Guarded: an uncaught throw here escapes the action
+    // and surfaces in the browser as an opaque minified React error instead
+    // of the editor's error message.
     let baseBuffer: Buffer;
     try {
       baseBuffer = await sharp(source.bytes).resize({
         width: CARD_WIDTH,
         height: Math.round(CARD_WIDTH / CARD_RATIO),
-        fit: "fill",
+        fit: "cover",
       }).jpeg({ quality: 80 }).toBuffer();
     } catch (e) {
       return { ok: false, error: `Could not crop the image to the card ratio (is it too small?): ${errMsg(e)}` };
     }
 
+    // Generate a unique base filename: first 8 chars of slug + 6-char hex.
+    // This prevents silent overwrites when the same slug is re-uploaded or
+    // when multiple stories accidentally share a slug.
+    const slugPrefix = story.slug.length > 8 ? story.slug.slice(0, 8) : story.slug;
+    const randomHex = Math.floor(Math.random() * 0x1000000)
+      .toString(16)
+      .padStart(6, "0");
+    const uniqueBase = `${slugPrefix}-${randomHex}`;
+
     // Upload base + derivatives to Supabase Storage
-    const result = await uploadToSupabase(baseBuffer, file, mimeType);
+    const result = await uploadToSupabase(baseBuffer, uniqueBase);
     if (!result.ok) return { ok: false, error: result.error };
 
     const storagePath = result.publicUrl;
