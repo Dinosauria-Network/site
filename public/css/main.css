@@ -1647,299 +1647,6 @@ picture {
   font-style: italic;
 }
 
-.genus-page {
-  padding: 1rem 0;
-}
-
-.genus-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .genus-content {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 2rem;
-  }
-}
-
-.genus-meta dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.5rem;
-}
-
-.genus-meta dt {
-  font-weight: 700;
-}
-
-.genus-meta dd {
-  margin: 0;
-}
-
-.genus-classification {
-  grid-column: 1 / -1;
-  padding-top: 1.5rem;
-  border-top: 1px solid #d8d5ce;
-}
-
-.genus-classification h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.25rem;
-}
-
-/* The lineage the genus is actually known for (Dinosauria → … → family).
-   Kingdom/phylum/class are deliberately not rendered: identical on every
-   page, and they only pushed the dinosaur clades down the block. */
-.genus-classification-chain {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.genus-classification-chain > li {
-  min-width: 0;
-}
-
-.genus-classification-chain a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid #d8d5ce;
-  border-radius: 6px;
-  background: #faf9f6;
-  font-size: 0.95rem;
-  line-height: 1.2;
-  text-decoration: none;
-  color: inherit;
-}
-
-.genus-classification-chain a:hover,
-.genus-classification-chain a:focus-visible {
-  border-color: #8a877f;
-  background: #f2f0ea;
-  outline: 2px solid #8a877f;
-  outline-offset: 2px;
-}
-
-/* Immediate parent — the most specific classification. */
-.genus-classification-chain-item--final a {
-  border-color: #b8b6ad;
-  font-weight: 600;
-  background: #f5f4f0;
-}
-
-.genus-rank {
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #8a877f;
-  white-space: nowrap;
-}
-
-.genus-classification-status {
-  margin: 0.5rem 0 0.25rem;
-  color: #b3261e;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-.genus-classification-source {
-  margin: 0;
-  color: #8a877f;
-  font-size: 0.8rem;
-}
-
-.genus-subtitle {
-  color: #666;
-  font-size: 0.9rem;
-}
-
-.genus-fossil-section {
-  grid-column: 1 / -1;
-  padding-top: 1.5rem;
-  border-top: 1px solid #d8d5ce;
-}
-
-.genus-fossil-section h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.25rem;
-}
-
-.genus-fossil-note {
-  margin: 0 0 0.9rem;
-  color: #666;
-  font-size: 0.9rem;
-}
-
-.genus-fossil-map {
-  position: relative;
-  width: 100%;
-  height: 380px;
-  border: 1px solid #c9c6bd;
-  background: #e9e6de;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.genus-fossil-map-controls {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  z-index: 1;
-}
-
-.genus-fossil-map-btn {
-  width: 32px;
-  height: 32px;
-  border: 1px solid #808080;
-  background: #f4f1e8;
-  color: #2f271d;
-  font-size: 1.1rem;
-  line-height: 1;
-  cursor: pointer;
-  border-radius: 4px;
-}
-
-.genus-fossil-map-btn:hover:not(:disabled) {
-  background: #e9e6de;
-}
-
-.genus-fossil-map-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.genus-fossil-map svg:focus {
-  outline: 2px solid #2f271d;
-  outline-offset: -2px;
-}
-
-.genus-fossil-map-loading,
-.genus-fossil-map-error {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  margin: 0;
-  color: #555;
-  font-size: 0.9rem;
-}
-
-.genus-fossil-map-tooltip {
-  position: absolute;
-  pointer-events: none;
-  z-index: 5;
-  background: #ffffff;
-  border: 1px solid #2f271d;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border-radius: 4px;
-  padding: 6px 10px;
-  font-size: 0.8rem;
-  line-height: 1.35;
-  color: #2f271d;
-  max-width: 240px;
-  text-align: center;
-}
-
-.genus-fossil-map-tooltip-place {
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: #111;
-}
-
-.genus-fossil-map-tooltip-count {
-  color: #666;
-  font-size: 0.75rem;
-}
-
-.genus-fossil-map-tooltip-time {
-  margin-top: 3px;
-  font-size: 0.75rem;
-  color: #444;
-  border-top: 1px solid #eee;
-  padding-top: 2px;
-}
-
-.genus-fossil-map-scroll-hint {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(47, 39, 29, 0.92);
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  pointer-events: none;
-  z-index: 10;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  animation: fadeIn 0.15s ease-out;
-}
-
-.genus-fossil-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.25rem;
-  margin: 0.9rem 0 0;
-  padding-left: 1.1rem;
-  font-size: 0.9rem;
-  color: #444;
-}
-
-.genus-fossil-summary {
-  margin: 0.9rem 0 0;
-  color: #444;
-  font-size: 0.9rem;
-}
-
-.genus-geotime {
-  padding-top: 1rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Match the map: fill the content column, scale height by aspect ratio. */
-.genus-geotime-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-width: 480px;
-}
-
-@media (min-width: 520px) {
-  .genus-geotime-svg {
-    min-width: unset;
-  }
-}
-
-.genus-geotime-title {
-  margin: 0 0 0.5rem;
-  font-size: 1.05rem;
-}
-
-.genus-geotime-note {
-  margin: 0.4rem 0 0;
-  color: #555;
-  font-size: 0.85rem;
-}
-
-@media (max-width: 700px) {
-  .genus-fossil-map {
-    height: 300px;
-  }
-}
-
 .genus-not-found {
   text-align: center;
   padding: 2rem 0;
@@ -2288,4 +1995,746 @@ picture {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+}
+
+/* ===========================================================================
+   Genus page — editorial template
+   A natural-history museum / scientific-publication treatment for every genus
+   page. Warm parchment canvas, Vollkorn display headings, obsidian ink, gold
+   and terracotta accents, geological period colour used sparingly (hero top
+   rule + period dot). Scoped under .genus-page so the rest of the site keeps
+   its own legacy styling untouched.
+   =========================================================================== */
+
+.genus-page {
+  --genus-canvas: #f7f5f0;
+  --genus-paper: #fffefb;
+  --genus-ink: #120f0d;
+  --genus-text: #2f271d;
+  --genus-muted: #706c65;
+  --genus-faint: #8a877f;
+  --genus-rule: #d8d5ce;
+  --genus-rule-soft: #e8e5df;
+  --genus-accent: #a17f42;
+  --genus-accent-deep: #4f362a;
+
+  margin: 0 auto;
+  padding: 0 0 2rem;
+  max-width: 1120px;
+  color: var(--genus-text);
+  text-shadow: none;
+}
+
+.genus-page a {
+  text-underline-offset: 2px;
+}
+
+.genus-page :focus-visible {
+  outline: 2px solid var(--genus-accent);
+  outline-offset: 2px;
+}
+
+/* --- Shared section furniture --------------------------------------------- */
+
+.genus-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--genus-accent);
+}
+
+.genus-section-head {
+  margin: 0 0 1.1rem;
+}
+
+.genus-section-head h2 {
+  margin: 0;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--genus-ink);
+}
+
+.genus-row--full {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* --- Hero ------------------------------------------------------------------ */
+
+.genus-hero {
+  margin-bottom: 2.5rem;
+  padding: 2.75rem 1.25rem 2.5rem;
+  border: 1px solid var(--genus-rule);
+  border-top: 3px solid var(--period-color, #b8b6ad);
+  background:
+    radial-gradient(120% 90% at 0% 0%, #fcfaf5 0%, rgba(252, 250, 245, 0) 58%),
+    linear-gradient(180deg, #f4f1ea 0%, var(--genus-canvas) 100%);
+}
+
+.genus-hero-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.genus-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--genus-muted);
+}
+
+.genus-hero-rule {
+  display: inline-block;
+  width: 2.25rem;
+  height: 1px;
+  background: var(--genus-accent);
+}
+
+.genus-hero-title {
+  margin: 0 0 1rem;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5vw + 0.5rem, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--genus-ink);
+  overflow-wrap: anywhere;
+}
+
+.genus-hero-authority {
+  margin: 0 0 1.15rem;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--genus-muted);
+}
+
+.genus-hero-authority-label {
+  display: block;
+  margin-bottom: 0.18rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--genus-faint);
+}
+
+.genus-hero-authority-name {
+  font-style: italic;
+  color: var(--genus-text);
+}
+
+.genus-hero-standfirst {
+  margin: 0 0 1.4rem;
+  max-width: 42ch;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.12rem, 1.4vw, 1.32rem);
+  line-height: 1.5;
+  color: #3b342c;
+}
+
+.genus-hero-standfirst em {
+  font-style: italic;
+  color: var(--genus-ink);
+}
+
+.genus-hero-period,
+.genus-meta-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.85rem 0.38rem 0.65rem;
+  border: 1px solid var(--genus-rule);
+  border-radius: 999px;
+  background: var(--genus-paper);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--genus-text);
+}
+
+.genus-meta-period {
+  padding: 0.3rem 0.7rem 0.3rem 0.55rem;
+  font-size: 0.66rem;
+}
+
+.genus-period-dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(18, 15, 13, 0.06);
+}
+
+.genus-hero-figure {
+  margin: 0;
+  border: 1px solid var(--genus-rule);
+  background: var(--genus-paper);
+  box-shadow: 0 22px 44px -34px rgba(61, 43, 32, 0.55);
+}
+
+.genus-hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.genus-hero-figcaption {
+  padding: 0.65rem 0.8rem;
+  border-top: 1px solid var(--genus-rule-soft);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--genus-muted);
+}
+
+.genus-figcaption-label {
+  display: block;
+  margin-bottom: 0.12rem;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--genus-faint);
+}
+
+@media (min-width: 900px) {
+  .genus-hero {
+    padding: 3.75rem 3rem 3.5rem;
+  }
+
+  .genus-hero:not(.genus-hero--no-image) .genus-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .genus-hero--no-image .genus-hero-text {
+    max-width: 56ch;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .genus-hero--no-image .genus-hero-kicker {
+    justify-content: center;
+  }
+
+  .genus-hero--no-image .genus-hero-standfirst {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* --- Body layout ----------------------------------------------------------- */
+
+.genus-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .genus-body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 3.5rem;
+    row-gap: 2.75rem;
+    padding: 0 3rem;
+  }
+
+  .genus-intro {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .genus-meta-panel {
+    grid-column: 2;
+    align-self: start;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .genus-row--full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --- Overview -------------------------------------------------------------- */
+
+.genus-intro {
+  min-width: 0;
+}
+
+.genus-lead {
+  margin: 0;
+  max-width: 62ch;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.15rem, 1.3vw, 1.3rem);
+  line-height: 1.68;
+  color: var(--genus-text);
+}
+
+/* --- At-a-glance panel ----------------------------------------------------- */
+
+.genus-meta-panel {
+  padding: 1.35rem 1.35rem 1.2rem;
+  border: 1px solid var(--genus-rule);
+  background: linear-gradient(180deg, #fbfaf7 0%, #f5f2ec 100%);
+}
+
+.genus-panel-title {
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--genus-rule);
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--genus-ink);
+}
+
+.genus-meta-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+}
+
+.genus-meta-item {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--genus-rule-soft);
+}
+
+.genus-meta-item:first-child {
+  padding-top: 0;
+}
+
+.genus-meta-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.genus-meta-item dt {
+  margin: 0;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--genus-faint);
+}
+
+.genus-meta-item dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--genus-text);
+}
+
+/* --- Full-width content sections ------------------------------------------- */
+
+.genus-model-row,
+.genus-classification,
+.genus-fossil-section {
+  padding-top: 2.1rem;
+  border-top: 1px solid var(--genus-rule);
+}
+
+/* --- Classification -------------------------------------------------------- */
+
+.genus-classification {
+  min-width: 0;
+}
+
+.genus-classification-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.genus-classification-chain > li {
+  min-width: 0;
+}
+
+.genus-classification-chain a,
+.genus-classification-chain-current {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--genus-rule);
+  border-radius: 3px;
+  background: #fbfaf7;
+  color: var(--genus-text);
+  font-size: 0.92rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.genus-classification-chain a:hover {
+  border-color: var(--genus-accent);
+  background: var(--genus-paper);
+}
+
+.genus-classification-chain a:focus-visible {
+  outline: 2px solid var(--genus-accent);
+  outline-offset: 2px;
+}
+
+/* Immediate parent — the most specific clade before the genus itself. */
+.genus-classification-chain-item--final a {
+  border-color: #b8b6ad;
+  background: #f2efe8;
+  font-weight: 600;
+}
+
+/* The current genus closes the hierarchy. */
+.genus-classification-chain-current {
+  border-color: var(--genus-accent-deep);
+  background: var(--genus-accent-deep);
+  color: #fffefb;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.genus-classification-chain-current .genus-rank {
+  font-style: normal;
+  color: rgba(255, 254, 251, 0.68);
+}
+
+.genus-rank {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--genus-faint);
+  white-space: nowrap;
+}
+
+.genus-classification-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0.4rem;
+  padding: 0.55rem 0.8rem;
+  border-left: 2px solid #92644d;
+  background: #f7ede6;
+  font-size: 0.86rem;
+  color: #5b3a2a;
+}
+
+.genus-status-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a5a3f;
+}
+
+.genus-classification-source {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--genus-faint);
+}
+
+/* --- Fossil distribution section ------------------------------------------- */
+
+.genus-fossil-section {
+  min-width: 0;
+}
+
+.genus-fossil-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  color: var(--genus-muted);
+}
+
+.genus-fossil-note a {
+  color: var(--genus-accent-deep);
+  text-decoration-color: rgba(79, 54, 42, 0.35);
+}
+
+/* Editorial stat strip: occurrences, mapped clusters, regions, age span. */
+.genus-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  border: 1px solid var(--genus-rule);
+  background: var(--genus-rule-soft);
+}
+
+.genus-stat {
+  padding: 0.9rem 1.05rem;
+  background: #fbfaf7;
+}
+
+.genus-stat dt {
+  margin: 0 0 0.28rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--genus-faint);
+}
+
+.genus-stat dd {
+  margin: 0;
+}
+
+.genus-stat-value {
+  display: block;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--genus-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Fossil map ------------------------------------------------------------ */
+
+.genus-fossil-map {
+  position: relative;
+  width: 100%;
+  height: min(56vw, 480px);
+  min-height: 320px;
+  border: 1px solid var(--genus-rule);
+  background: #ebe7dd;
+  z-index: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .genus-fossil-map {
+    height: 320px;
+  }
+}
+
+.genus-fossil-map-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1;
+}
+
+.genus-fossil-map-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(47, 39, 29, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 254, 251, 0.92);
+  backdrop-filter: blur(6px);
+  color: var(--genus-text);
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px -4px rgba(61, 43, 32, 0.35);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.genus-fossil-map-btn:hover:not(:disabled) {
+  background: var(--genus-paper);
+  border-color: rgba(47, 39, 29, 0.4);
+}
+
+.genus-fossil-map-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.genus-fossil-map svg:focus {
+  outline: 2px solid var(--genus-accent);
+  outline-offset: -2px;
+}
+
+.genus-fossil-map-loading,
+.genus-fossil-map-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  color: var(--genus-muted);
+  font-size: 0.9rem;
+}
+
+.genus-fossil-map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  max-width: 240px;
+  padding: 8px 11px;
+  border: 1px solid #cfc9bd;
+  border-radius: 3px;
+  background: var(--genus-paper);
+  box-shadow: 0 12px 30px -12px rgba(61, 43, 32, 0.45);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--genus-text);
+  text-align: center;
+}
+
+.genus-fossil-map-tooltip-place {
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--genus-ink);
+}
+
+.genus-fossil-map-tooltip-count {
+  font-size: 0.72rem;
+  color: var(--genus-muted);
+}
+
+.genus-fossil-map-tooltip-time {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--genus-rule-soft);
+  font-size: 0.72rem;
+  color: var(--genus-text);
+}
+
+.genus-fossil-map-scroll-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 3px;
+  background: rgba(47, 39, 29, 0.92);
+  color: #fffefb;
+  font-size: 0.85rem;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.15s ease-out;
+}
+
+/* --- Geologic time scale --------------------------------------------------- */
+
+.genus-geotime {
+  margin-top: 1.6rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--genus-rule-soft);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.genus-geotime-title {
+  margin: 0 0 0.7rem;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--genus-ink);
+}
+
+.genus-geotime-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 520px;
+}
+
+@media (min-width: 560px) {
+  .genus-geotime-svg {
+    min-width: unset;
+  }
+}
+
+.genus-geotime-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--genus-muted);
+}
+
+/* --- Most reported regions ------------------------------------------------- */
+
+.genus-regions {
+  margin-top: 1.5rem;
+}
+
+.genus-regions-title {
+  margin: 0 0 0.65rem;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--genus-ink);
+}
+
+.genus-fossil-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genus-fossil-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.38rem 0.65rem;
+  border: 1px solid var(--genus-rule);
+  border-radius: 3px;
+  background: #fbfaf7;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--genus-text);
+}
+
+.genus-region-count {
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #f0e7d6;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--genus-accent-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.genus-fossil-list li.genus-fossil-more {
+  border-style: dashed;
+  background: transparent;
+  color: var(--genus-muted);
+  font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genus-page * {
+    transition: none !important;
+  }
 }

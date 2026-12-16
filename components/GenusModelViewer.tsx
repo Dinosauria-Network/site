@@ -99,39 +99,47 @@ export default function GenusModelViewer({ models, genusName }: GenusModelViewer
 
   const modelAlt = `Interactive 3D scan of the ${model.label.toLowerCase()} of ${genusName} (${model.specimen}). Drag to orbit, or focus the viewer and use the arrow keys.`;
 
-  const meta = [
-    model.specimen,
-    model.triangles ? `${model.triangles.toLocaleString()} triangles` : null,
+  const technical = [
+    model.triangles ? `${model.triangles.toLocaleString("en-US")} triangles` : null,
     model.scanMethod && model.scanMethod !== "unknown" ? `${model.scanMethod.toUpperCase()} scan` : null,
-  ].filter(Boolean);
+    model.realLengthMm ? `${model.realLengthMm.toLocaleString("en-US")} mm long` : null,
+  ].filter(Boolean) as string[];
 
   return (
     <section className={styles.section} aria-labelledby="genus-model-heading">
-      {/* Screen-reader-only heading: keeps the landmark named and the heading
-          outline intact without visible text above the model. */}
-      <h2 id="genus-model-heading" className={styles.visuallyHidden}>
-        3D model of {genusName}
-      </h2>
-
-      {models.length > 1 && (
-        <div className={styles.tabs} role="tablist" aria-label="Specimens" onKeyDown={onTabKeyDown}>
-          {models.map((m, i) => (
-            <button
-              key={m.id}
-              id={`genus-model-tab-${m.id}`}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              aria-controls="genus-model-panel"
-              tabIndex={i === active ? 0 : -1}
-              className={i === active ? styles.tabActive : styles.tab}
-              onClick={() => setActive(i)}
-            >
-              {m.label}
-            </button>
-          ))}
+      <div className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>Interactive</p>
+          <h2 id="genus-model-heading" className={styles.heading}>
+            3D specimen
+          </h2>
         </div>
-      )}
+
+        {models.length > 1 && (
+          <div
+            className={styles.tabs}
+            role="tablist"
+            aria-label="Specimens"
+            onKeyDown={onTabKeyDown}
+          >
+            {models.map((m, i) => (
+              <button
+                key={m.id}
+                id={`genus-model-tab-${m.id}`}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                aria-controls="genus-model-panel"
+                tabIndex={i === active ? 0 : -1}
+                className={i === active ? styles.tabActive : styles.tab}
+                onClick={() => setActive(i)}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
       <figure
         className={styles.figure}
@@ -169,6 +177,10 @@ export default function GenusModelViewer({ models, genusName }: GenusModelViewer
             <img src={model.poster} alt={modelAlt} width={1200} height={800} />
           )}
 
+          <span className={styles.hint} aria-hidden="true">
+            Drag to orbit · Scroll to zoom
+          </span>
+
           <div className={styles.controls}>
             <button
               type="button"
@@ -185,36 +197,51 @@ export default function GenusModelViewer({ models, genusName }: GenusModelViewer
         </div>
 
         <figcaption className={styles.caption}>
-          <p className={styles.note}>
-            A rotatable scan of {models.length === 1 ? "a specimen" : "specimens"} referred to{" "}
-            <em>{genusName}</em>. Drag to orbit, scroll or pinch to zoom — keyboard users can focus
-            the viewer and use the arrow keys.{" "}
-            <Link href="/models">How these models are sourced</Link>.
-          </p>
-
-          <p className={styles.meta}>
-            {meta.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </p>
-
-          {model.notes?.map((note) => (
-            <p key={note} className={styles.note}>
-              {note}
+          <div className={styles.captionMain}>
+            <p className={styles.note}>
+              A rotatable scan of {models.length === 1 ? "a specimen" : "specimens"} referred to{" "}
+              <em>{genusName}</em>. Drag to orbit, scroll or pinch to zoom — keyboard users can
+              focus the viewer and use the arrow keys.{" "}
+              <Link href="/models">How these models are sourced</Link>.
             </p>
-          ))}
 
-          <p className={styles.credit}>
-            {model.credit}.{" "}
-            <a href={model.licence.url} rel="license noopener noreferrer" target="_blank">
-              {model.licence.name}
-            </a>
-            . Source:{" "}
-            <a href={model.source.url} rel="noopener noreferrer" target="_blank">
-              {model.source.name}
-            </a>
-            .
-          </p>
+            {model.notes?.map((note) => (
+              <p key={note} className={styles.note}>
+                {note}
+              </p>
+            ))}
+          </div>
+
+          <dl className={styles.facts}>
+            <div className={styles.fact}>
+              <dt>Specimen</dt>
+              <dd>{model.specimen}</dd>
+            </div>
+            {technical.length > 0 && (
+              <div className={styles.fact}>
+                <dt>Model</dt>
+                <dd>{technical.join(" · ")}</dd>
+              </div>
+            )}
+            <div className={styles.fact}>
+              <dt>Credit</dt>
+              <dd>
+                {model.credit}.{" "}
+                <a href={model.licence.url} rel="license noopener noreferrer" target="_blank">
+                  {model.licence.name}
+                </a>
+                .
+              </dd>
+            </div>
+            <div className={styles.fact}>
+              <dt>Source</dt>
+              <dd>
+                <a href={model.source.url} rel="noopener noreferrer" target="_blank">
+                  {model.source.name}
+                </a>
+              </dd>
+            </div>
+          </dl>
 
           {/* Announce specimen changes when switching tabs. */}
           <span role="status" className={styles.visuallyHidden}>
