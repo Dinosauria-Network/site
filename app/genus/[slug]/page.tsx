@@ -155,9 +155,12 @@ export default async function GenusPage({
         {classification && (
           <section className="genus-classification">
             <h2>Classification</h2>
-            <ol className="genus-classification-chain">
-              {lineage.map((node) => (
-                <li key={`${node.rank}-${node.name}`}>
+            <ol className="genus-classification-chain" aria-label="Classification hierarchy">
+              {lineage.map((node, i) => (
+                <li
+                  key={`${node.rank}-${node.name}`}
+                  className={i === lineage.length - 1 ? "genus-classification-chain-item--final" : undefined}
+                >
                   <Link href={`/genera?clade=${encodeURIComponent(node.name)}`}>
                     <span className="genus-rank">{rankLabel(node.rank)}</span>
                     {node.name}
@@ -165,9 +168,13 @@ export default async function GenusPage({
                 </li>
               ))}
             </ol>
+            {classification.status && (
+              <p className="genus-classification-status">
+                Taxonomic note: {classification.status}
+              </p>
+            )}
             <p className="genus-classification-source">
               Source: {classification.source}
-              {classification.status ? ` (${classification.status})` : ""}
             </p>
           </section>
         )}
