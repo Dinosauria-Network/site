@@ -8,6 +8,7 @@ import {
   getImmediateParent,
   isPlausibleClassification,
   rankLabel,
+  splitClassification,
   type PbdbTaxonRecord,
 } from "../lib/genus-taxonomy";
 import type { Genus } from "../lib/genus-data";
@@ -221,6 +222,48 @@ describe("getClassification / getImmediateParent", () => {
   it("ignores malformed metadata", () => {
     const g = { post_title: "X", taxonomy: [], meta: { classification: { chain: [] } } } as unknown as Genus;
     expect(getClassification(g)).toBeUndefined();
+  });
+});
+
+describe("splitClassification", () => {
+  it("leads with Dinosauria and demotes the vertebrate preamble", () => {
+    const { above, main } = splitClassification(buildClassificationChain(T_REX_CHAIN));
+    expect(above.map((n) => n.name)).toEqual(["Animalia", "Chordata", "Reptilia"]);
+    expect(main[0].name).toBe("Dinosauria");
+    expect(main.map((n) => n.name)).toContain("Tyrannosauridae");
+    expect(main.map((n) => n.name)).not.toContain("Chordata");
+  });
+
+  it("uses the non-dinosaur group as the headline group too", () => {
+    const { above, main } = splitClassification(
+      buildClassificationChain([
+        rec("Animalia", 23),
+        rec("Chordata", 20),
+        rec("Reptilia", 17),
+        rec("Crocodylomorpha", 25),
+        rec("Crocodyliformes", 25),
+        rec("Macelognathus", 5),
+      ]),
+    );
+    expect(above.map((n) => n.name)).toEqual(["Animalia", "Chordata", "Reptilia"]);
+    expect(main[0].name).toBe("Crocodylomorpha");
+  });
+
+  it("falls back to just after the class when no major group is recognised", () => {
+    const { above, main } = splitClassification(buildClassificationChain([
+      rec("Animalia", 23),
+      rec("Chordata", 20),
+      rec("Reptilia", 17),
+      rec("Archosauromorpha", 25),
+      rec("Crocopoda", 25),
+      rec("Zanclodon", 5),
+    ]));
+    expect(above.map((n) => n.name)).toEqual(["Animalia", "Chordata", "Reptilia"]);
+    expect(main.map((n) => n.name)).toEqual(["Archosauromorpha", "Crocopoda"]);
+  });
+
+  it("keeps everything visible for an empty chain", () => {
+    expect(splitClassification([])).toEqual({ above: [], main: [] });
   });
 });
 
