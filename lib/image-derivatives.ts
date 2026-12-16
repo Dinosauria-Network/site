@@ -48,6 +48,7 @@ export async function normalizeCardImage(storagePath: string): Promise<{
     let pipe = sharp(base).extract({ left, top, width: cropW, height: cropH });
     if (cropW > CARD_WIDTH) pipe = pipe.resize({ width: CARD_WIDTH });
     if (ext === '.webp') await pipe.webp({ quality: 82 }).toFile(tmp);
+    else if (ext === '.avif') await pipe.avif({ quality: 50 }).toFile(tmp);
     else if (ext === '.png') await pipe.png({ quality: 80, compressionLevel: 9 }).toFile(tmp);
     else await pipe.jpeg({ quality: 80 }).toFile(tmp);
     fs.renameSync(tmp, base);
@@ -56,12 +57,28 @@ export async function normalizeCardImage(storagePath: string): Promise<{
 
   const created: string[] = [];
   for (const width of [1024, 640, 480]) {
-    const out = `${stem}-${width}.jpg`;
+    const height = Math.round(width / CARD_RATIO);
+    const outJpg = `${stem}-${width}.jpg`;
     await sharp(base)
-      .resize({ width, height: Math.round(width / CARD_RATIO), fit: 'fill' })
+      .resize({ width, height, fit: 'cover' })
       .jpeg({ quality: 80 })
-      .toFile(out);
-    created.push(path.relative(process.cwd(), out));
+      .toFile(outJpg);
+    created.push(path.relative(process.cwd(), outJpg));
+    // WebP/AVIF variants (same naming as the admin pipeline,
+    // `<stem>-<width>.<fmt>`) — best-effort: a variant that fails to
+    // encode is skipped and rendering falls through to the JPEG.
+    for (const [fmtExt, encode] of [
+      ['webp', (p: ReturnType<typeof sharp>) => p.webp({ quality: 80, effort: 6 })],
+      ['avif', (p: ReturnType<typeof sharp>) => p.avif({ quality: 50 })],
+    ] as const) {
+      const out = `${stem}-${width}.${fmtExt}`;
+      try {
+        await encode(sharp(base).resize({ width, height, fit: 'cover' })).toFile(out);
+        created.push(path.relative(process.cwd(), out));
+      } catch (e) {
+        console.warn(`normalizeCardImage: skipping ${fmtExt} derivative at ${width}px for ${base}: ${(e as Error).message}`);
+      }
+    }
   }
   return { croppedBase, derivatives: created };
 }

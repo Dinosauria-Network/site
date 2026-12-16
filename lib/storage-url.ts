@@ -7,7 +7,8 @@
  * need to tell the two forms apart (admin preview, ArticleCard, publish
  * gates) share this check. Arbitrary remote URLs (publisher og:images etc.)
  * are deliberately NOT accepted — only our bucket, with a single-segment
- * object name (`<slug>.<ext>` and `<slug>.<ext>-<width>.jpg` derivatives).
+ * object name (`<slug>.jpg` base and `<slug>-<width>.<fmt>` derivatives;
+ * fmt ∈ jpg|webp|avif).
  * When no Supabase URL env is configured (tests), any supabase.co/in host
  * with the same bucket path is accepted.
  */
@@ -25,4 +26,28 @@ export function isNewsStorageUrl(image: string): boolean {
   }
   const m = new RegExp(`^https://[a-z0-9-]+\\.supabase\\.(?:co|in)/storage/v1/object/public/${NEWS_BUCKET}/([^/?#\\\\]+)$`).exec(image);
   return Boolean(m && remainderOk(m[1]));
+}
+
+/** Derivative formats generated alongside every story image. */
+export type StoryImageFormat = "avif" | "webp" | "jpg";
+
+/**
+ * URL of a width/format derivative of a story image, by naming convention:
+ * `<stem>-<width>.<fmt>` next to the base, for both Storage URLs and local
+ * `/images/news/` paths. Derivatives are best-effort at generation time, so
+ * a missing variant simply 404s and `<picture>` falls through to the next
+ * source — old stories without variants keep working via their JPEGs.
+ *
+ * Local images: any `/images/news/<file>` path (or bare filename) maps to
+ * `/images/news/<stem>-<width>.<fmt>`, mirroring ArticleCard's historic
+ * derivation.
+ */
+export function storyImageVariantUrl(image: string, width: number, format: StoryImageFormat): string {
+  if (isNewsStorageUrl(image)) {
+    const stem = image.replace(/\.[^.]+$/, "");
+    return `${stem}-${width}.${format}`;
+  }
+  const filename = image.split("/").pop() ?? image;
+  const stem = filename.replace(/\.[^.]+$/, "");
+  return `/images/news/${stem}-${width}.${format}`;
 }

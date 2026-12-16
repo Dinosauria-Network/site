@@ -50,7 +50,8 @@ interface CacheEntry {
 }
 
 /** 1 = taxon_name; 2 = base_name; 3 = + geologic period/age per bubble. */
-const CACHE_VERSION = 4;
+/** 5 = drop Cenozoic-only bubbles (PBDB homonym contamination); see fetchLocations. */
+const CACHE_VERSION = 5;
 
 type Cache = Record<string, CacheEntry>;
 
@@ -254,6 +255,11 @@ async function fetchLocations(taxon: string): Promise<Bubble[]> {
       delete (b as any)._periodCounts;
       return b;
     })
+    // This dataset is Mesozoic reptiles. A bubble dated entirely after the
+    // K–Pg boundary (66 Ma) is a PBDB homonym's occurrence (e.g. the rodent
+    // Cardiodon, the bivalve Craspedodon) or a reworked fossil — not this
+    // genus. See enrich-genus-taxonomy.ts for the matching name-level guard.
+    .filter((b) => (b.maxMa ?? Infinity) >= 66)
     .sort((a, b) => b.count - a.count)
     .slice(0, MAX_POINTS);
   return result;

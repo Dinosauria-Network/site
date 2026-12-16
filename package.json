@@ -38,6 +38,7 @@
     "source:health": "NODE_OPTIONS=\"-r dotenv/config\" npx tsx scripts/test-jev-style.ts",
     "retraction:check": "NODE_OPTIONS=\"-r dotenv/config\" npx tsx scripts/test-jev-style.ts",
     "enrich:locations": "npx tsx scripts/enrich-genus-locations.ts",
+    "enrich:taxonomy": "npx tsx scripts/enrich-genus-taxonomy.ts",
     "models:import": "npx tsx scripts/import-fossil-model.ts",
     "models:verify": "npx tsx scripts/verify-fossil-model.ts",
     "models:pending": "npx tsx scripts/pending-models.ts",

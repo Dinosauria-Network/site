@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { getGenusBySlug, getAllGenera, getGenusPeriodLabel } from "@/lib/genus-data";
 import { getModelsForGenus } from "@/lib/fossil-models";
 import {
@@ -7,6 +8,11 @@ import {
   formatAgeRange,
   summarizeRegions,
 } from "@/lib/genus-summary";
+import {
+  getClassification,
+  getImmediateParent,
+  rankLabel,
+} from "@/lib/genus-taxonomy";
 import { pageTitle, SITE_NAME, SITE_URL } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
 import GenusFossilSection from "@/components/GenusFossilSection";
@@ -68,6 +74,8 @@ export default async function GenusPage({
   const models = getModelsForGenus(genus.post_name);
   const intro = buildGenusIntro(genus);
   const ageRange = formatAgeRange(fossilLocations);
+  const classification = getClassification(genus);
+  const parentTaxon = getImmediateParent(classification);
   const genusUrl = `${SITE_URL}/genus/${genus.post_name}`;
   const genusJsonLd = {
     "@context": "https://schema.org",
@@ -77,6 +85,10 @@ export default async function GenusPage({
         name: genus.post_title,
         url: genusUrl,
         description: intro,
+        taxonRank: "genus",
+        ...(parentTaxon
+          ? { parentTaxon: { "@type": "Taxon", name: parentTaxon.name } }
+          : {}),
       },
       {
         "@type": "BreadcrumbList",
@@ -137,6 +149,28 @@ export default async function GenusPage({
             )}
           </dl>
         </aside>
+
+        {classification && (
+          <section className="genus-classification">
+            <h2>Classification</h2>
+            <dl>
+              {classification.chain.map((node) => (
+                <div key={`${node.rank}-${node.name}`}>
+                  <dt>{rankLabel(node.rank)}</dt>
+                  <dd>
+                    <Link href={`/genera?clade=${encodeURIComponent(node.name)}`}>
+                      {node.name}
+                    </Link>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="genus-classification-source">
+              Source: {classification.source}
+              {classification.status ? ` (${classification.status})` : ""}
+            </p>
+          </section>
+        )}
 
         {fossilLocations.length > 0 && (
           <GenusFossilSection

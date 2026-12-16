@@ -1679,6 +1679,50 @@ picture {
   margin: 0;
 }
 
+.genus-classification {
+  grid-column: 1 / -1;
+  padding-top: 1.5rem;
+  border-top: 1px solid #d8d5ce;
+}
+
+.genus-classification h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.genus-classification dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.4rem 1.5rem;
+  margin: 0;
+}
+
+.genus-classification dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.genus-classification dt {
+  flex: 0 0 auto;
+  color: #777;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.genus-classification dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.genus-classification-source {
+  margin: 0.9rem 0 0;
+  color: #666;
+  font-size: 0.85rem;
+}
+
 .genus-subtitle {
   color: #666;
   font-size: 0.9rem;
