@@ -102,6 +102,24 @@ export function buildGenusIntro(genus: Genus): string {
   return sentences.join(" ");
 }
 
+/**
+ * Overview paragraph shown on the genus page body.
+ *
+ * Kept deliberately free of facts printed elsewhere on the page: the hero
+ * carries the authority and period, and the distribution section lists
+ * occurrences and top regions. This adds only the clade ("dinosaur genus",
+ * "pterosaur") and the age range derived from the fossil localities.
+ */
+export function buildGenusOverview(genus: Genus): string {
+  const name = genus.post_title;
+  const locations = genus.meta?.fossilLocations ?? [];
+  const age = formatAgeRange(locations);
+  const group = describeGenusGroup(genus);
+
+  const subject = group ? `a ${group}` : "a dinosaur genus";
+  return `${name} was ${subject}${age ? `, ${age}` : ""}.`;
+}
+
 /** Meta description: the intro truncated to a complete-word 160 characters. */
 export function buildGenusMetaDescription(genus: Genus): string {
   const intro = buildGenusIntro(genus);

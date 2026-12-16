@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   buildGenusIntro,
+  buildGenusOverview,
   buildGenusMetaDescription,
   formatAgeRange,
   summarizeRegions,
@@ -129,6 +130,32 @@ describe("buildGenusIntro", () => {
       }),
     );
     expect(intro).not.toContain("recorded fossil occurrences");
+  });
+});
+
+describe("buildGenusOverview", () => {
+  it("uses the age range and omits facts repeated elsewhere on the page", () => {
+    const overview = buildGenusOverview(
+      genus({
+        meta: {
+          fossilLocations: [
+            loc({ country: "USA", state: "Montana", count: 120, minMa: 66.0, maxMa: 68.0 }),
+            loc({ country: "Canada", state: "Alberta", count: 10, minMa: 66.5, maxMa: 67.5 }),
+          ],
+        },
+      }),
+    );
+    expect(overview).toBe("Tyrannosaurus was a dinosaur genus, roughly 68–66 million years ago.");
+    expect(overview).not.toContain("Osborn");
+    expect(overview).not.toContain("Late Cretaceous");
+    expect(overview).not.toContain("Montana");
+  });
+
+  it("falls back to the clade alone when no age range exists", () => {
+    const overview = buildGenusOverview(
+      genus({ post_title: "Megalosaurus", taxonomy: [{ name: "Middle Jurassic" }], meta: {} }),
+    );
+    expect(overview).toBe("Megalosaurus was a dinosaur genus.");
   });
 });
 

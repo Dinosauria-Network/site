@@ -20,75 +20,69 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding-bottom: 0.65rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid #d8d5ce;
-}
-
-.eyebrow {
-  margin: 0 0 0.2rem;
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #a17f42;
+  gap: var(--space-3, 0.75rem) var(--space-5, 1.5rem);
+  margin: 0 0 var(--space-4, 1rem);
+  padding-bottom: var(--space-2, 0.5rem);
+  border-bottom: 1px solid var(--rule, #d5cfc0);
 }
 
 .heading {
   margin: 0;
   font-family: "Vollkorn", Georgia, "Times New Roman", serif;
-  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+  font-size: var(--step-2, 1.5rem);
   font-weight: 600;
-  line-height: 1.1;
-  color: #120f0d;
+  line-height: 1.15;
+  color: var(--ink, #1a1612);
 }
 
-/* Specimen switch — a quiet segmented control, not a toolbar. */
+/* Specimen switch — a flat rectangular tab strip, like a ledger index. */
 .tabs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid #d5d0c5;
-  border-radius: 999px;
-  background: #f0ede5;
+  border: 1px solid var(--rule-strong, #b8b0a0);
+  background: var(--paper, #f8f5ec);
 }
 
 .tab,
 .tabActive {
-  min-height: 36px;
-  padding: 0.4rem 0.95rem;
+  min-height: 40px;
+  margin: 0;
+  padding: 0.4rem 0.85rem;
   border: 0;
-  border-radius: 999px;
+  border-right: 1px solid var(--rule-strong, #b8b0a0);
+  border-radius: 0;
   background: transparent;
-  color: #55504a;
+  color: var(--ink-muted, #6b6257);
   font: inherit;
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: var(--step--1, 0.84rem);
   line-height: 1.2;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab:last-child,
+.tabActive:last-child {
+  border-right: 0;
 }
 
 .tab:hover {
-  color: #120f0d;
-  background: rgba(255, 254, 251, 0.75);
+  color: var(--ink, #1a1612);
+  background: var(--paper-deep, #f1ecdf);
 }
 
 .tabActive {
-  background: #4f362a;
-  color: #fffefb;
+  background: var(--ink, #1a1612);
+  color: var(--paper, #f8f5ec);
 }
 
 .tabActive:hover {
-  color: #fffefb;
+  background: var(--ink, #1a1612);
+  color: var(--paper, #f8f5ec);
 }
 
 .tab:focus-visible,
 .tabActive:focus-visible {
-  outline: 2px solid #a17f42;
-  outline-offset: 2px;
+  outline: 2px solid var(--accent, #8f3f2a);
+  outline-offset: -2px;
 }
 
 .figure {
@@ -100,7 +94,7 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   max-height: 640px;
-  border: 1px solid #cfc9bd;
+  border: 1px solid var(--rule-strong, #b8b0a0);
   /* Matches the poster JPEGs, which are rasterised against this exact tone. */
   background: #e9e6dd;
   overflow: hidden;
@@ -120,77 +114,53 @@
   }
 
   :global(model-viewer:focus-visible) {
-    outline: 2px solid #a17f42;
+    outline: 2px solid var(--accent, #8f3f2a);
     outline-offset: -2px;
-  }
-}
-
-.hint {
-  position: absolute;
-  left: 14px;
-  bottom: 16px;
-  z-index: 1;
-  padding: 0.35rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(255, 254, 251, 0.72);
-  color: #706c65;
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  pointer-events: none;
-}
-
-@media (max-width: 640px) {
-  .hint {
-    display: none;
   }
 }
 
 .controls {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 10px;
+  bottom: 10px;
   z-index: 1;
   display: flex;
-  gap: 6px;
+  gap: 4px;
 }
 
 .control {
   min-height: 44px;
-  padding: 0.55rem 0.95rem;
-  border: 1px solid rgba(47, 39, 29, 0.18);
-  border-radius: 999px;
-  background: rgba(255, 254, 251, 0.88);
-  backdrop-filter: blur(6px);
-  color: #2f271d;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--rule-strong, #b8b0a0);
+  border-radius: 0;
+  background: var(--paper, #f8f5ec);
+  color: var(--ink, #1a1612);
   font: inherit;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--step--1, 0.84rem);
+  line-height: 1.2;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .control:hover {
-  background: #fffefb;
-  border-color: rgba(47, 39, 29, 0.4);
+  background: var(--paper-deep, #f1ecdf);
+  border-color: var(--ink-muted, #6b6257);
 }
 
 .control:focus-visible {
-  outline: 2px solid #a17f42;
+  outline: 2px solid var(--accent, #8f3f2a);
   outline-offset: 2px;
 }
 
 .caption {
   display: grid;
-  gap: 1rem 2.5rem;
+  gap: var(--space-4, 1rem) var(--space-6, 2rem);
   margin: 0;
-  padding: 1.1rem 0.15rem 0;
-  font-size: 0.86rem;
-  line-height: 1.55;
-  color: #55504a;
+  padding: var(--space-4, 1rem) 0 0;
+  border-top: 1px solid var(--rule, #d5cfc0);
+  margin-top: var(--space-4, 1rem);
+  font-size: var(--step--1, 0.84rem);
+  line-height: 1.6;
+  color: var(--ink-soft, #3a322a);
 }
 
 @media (min-width: 800px) {
@@ -204,47 +174,43 @@
 }
 
 .note {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-2, 0.5rem);
 
   &:last-child {
     margin-bottom: 0;
   }
 
   a {
-    color: #4f362a;
+    color: var(--accent, #8f3f2a);
   }
 }
 
 /* Structured provenance: specimen, model, credit, source. */
 .facts {
   margin: 0;
-  border-top: 1px solid #e4e0d7;
+  border-top: 1px solid var(--rule, #d5cfc0);
 }
 
 .fact {
   display: grid;
-  grid-template-columns: 78px 1fr;
-  gap: 0.35rem 0.75rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid #e4e0d7;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  padding: var(--space-2, 0.5rem) 0;
+  border-bottom: 1px solid var(--rule-soft, #e8e5df);
 
   dt {
     margin: 0;
-    font-size: 0.64rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #8a877f;
-    padding-top: 0.12rem;
+    font-style: italic;
+    color: var(--ink-muted, #6b6257);
   }
 
   dd {
     margin: 0;
-    color: #2f271d;
+    color: var(--ink-soft, #3a322a);
     overflow-wrap: anywhere;
   }
 
   a {
-    color: #4f362a;
+    color: var(--accent, #8f3f2a);
   }
 }

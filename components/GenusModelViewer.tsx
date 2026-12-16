@@ -108,12 +108,9 @@ export default function GenusModelViewer({ models, genusName }: GenusModelViewer
   return (
     <section className={styles.section} aria-labelledby="genus-model-heading">
       <div className={styles.header}>
-        <div>
-          <p className={styles.eyebrow}>Interactive</p>
-          <h2 id="genus-model-heading" className={styles.heading}>
-            3D specimen
-          </h2>
-        </div>
+        <h2 id="genus-model-heading" className={styles.heading}>
+          3D specimen
+        </h2>
 
         {models.length > 1 && (
           <div
@@ -176,10 +173,6 @@ export default function GenusModelViewer({ models, genusName }: GenusModelViewer
             // eslint-disable-next-line @next/next/no-img-element
             <img src={model.poster} alt={modelAlt} width={1200} height={800} />
           )}
-
-          <span className={styles.hint} aria-hidden="true">
-            Drag to orbit · Scroll to zoom
-          </span>
 
           <div className={styles.controls}>
             <button
