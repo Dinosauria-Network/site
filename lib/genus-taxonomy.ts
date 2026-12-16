@@ -311,6 +311,70 @@ export function describeGenusGroup(genus: Genus): string | undefined {
 }
 
 /**
+ * Groups that name "what kind of animal this is" for display purposes. The
+ * split takes the *deepest* one present in the chain, so a tyrannosaur
+ * headlines at `Dinosauria` (families are more specific but still inside it),
+ * a crocodylomorph at `Crocodylomorpha`, a lagerpetid at `Pterosauromorpha`.
+ */
+const HEADLINE_GROUPS = new Set([
+  "Dinosauria",
+  "Pterosauria",
+  "Pterosauromorpha",
+  "Crocodylomorpha",
+  "Squamata",
+  "Testudines",
+  "Ichthyosauria",
+  "Plesiosauria",
+  "Synapsida",
+  "Mammaliaformes",
+  "Dinosauriformes",
+  "Dinosauromorpha",
+  "Herrerasauria",
+  "Archosauriformes",
+  "Archosauria",
+]);
+
+/**
+ * Split a classification chain into the broad preamble (kingdom/phylum/class)
+ * and the lineage that actually identifies the genus.
+ *
+ * This is a dinosaur site: `Dinosauria → Theropoda → … → Tyrannosauridae` is
+ * the part a reader came for, while `Animalia › Chordata › Reptilia` is
+ * context — and the half-dozen nodes in between (Eureptilia, Diapsida,
+ * Archosauromorpha, Crocopoda, Archosauriformes, Archosauria) are noise.
+ * Presenting the chain as one flat list buries the interesting half.
+ */
+export function splitClassification(chain: ClassificationNode[]): {
+  /** Broad ranks, shown small and unlinked. */
+  above: ClassificationNode[];
+  /** The lineage from the headline group to the immediate parent. */
+  main: ClassificationNode[];
+} {
+  if (chain.length === 0) return { above: [], main: [] };
+
+  // Deepest known group wins: `Dinosauria` for dinosaurs (including birds),
+  // the closest named non-dinosaur group for everything else.
+  let split = -1;
+  for (let i = chain.length - 1; i >= 0; i--) {
+    if (HEADLINE_GROUPS.has(chain[i].name)) {
+      split = i;
+      break;
+    }
+  }
+  if (split < 0) {
+    // No recognised group: keep the broad ranks as context and lead with
+    // whatever follows the class (e.g. a lone "Pseudosuchia › Suchia › …").
+    const classIndex = chain.findIndex((n) => n.rank === "class");
+    split = classIndex >= 0 ? classIndex + 1 : 0;
+  }
+
+  const above = chain
+    .slice(0, split)
+    .filter((n) => n.rank === "kingdom" || n.rank === "phylum" || n.rank === "class");
+  return { above, main: chain.slice(split) };
+}
+
+/**
  * Major clades worth offering as browse filters, in display order. Only
  * groups present in the data are returned, with the number of genera under
  * each (including nested clades).
