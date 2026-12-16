@@ -8,7 +8,7 @@ import {
   getImmediateParent,
   isPlausibleClassification,
   rankLabel,
-  splitClassification,
+  classificationLineage,
   type PbdbTaxonRecord,
 } from "../lib/genus-taxonomy";
 import type { Genus } from "../lib/genus-data";
@@ -225,17 +225,18 @@ describe("getClassification / getImmediateParent", () => {
   });
 });
 
-describe("splitClassification", () => {
-  it("leads with Dinosauria and demotes the vertebrate preamble", () => {
-    const { above, main } = splitClassification(buildClassificationChain(T_REX_CHAIN));
-    expect(above.map((n) => n.name)).toEqual(["Animalia", "Chordata", "Reptilia"]);
-    expect(main[0].name).toBe("Dinosauria");
-    expect(main.map((n) => n.name)).toContain("Tyrannosauridae");
-    expect(main.map((n) => n.name)).not.toContain("Chordata");
+describe("classificationLineage", () => {
+  it("starts at Dinosauria and drops the vertebrate preamble", () => {
+    const lineage = classificationLineage(buildClassificationChain(T_REX_CHAIN));
+    expect(lineage[0].name).toBe("Dinosauria");
+    expect(lineage.map((n) => n.name)).toContain("Tyrannosauridae");
+    for (const dropped of ["Animalia", "Chordata", "Reptilia", "Diapsida", "Archosauria"]) {
+      expect(lineage.map((n) => n.name)).not.toContain(dropped);
+    }
   });
 
-  it("uses the non-dinosaur group as the headline group too", () => {
-    const { above, main } = splitClassification(
+  it("uses the deepest known group for non-dinosaurs", () => {
+    const croc = classificationLineage(
       buildClassificationChain([
         rec("Animalia", 23),
         rec("Chordata", 20),
@@ -245,25 +246,40 @@ describe("splitClassification", () => {
         rec("Macelognathus", 5),
       ]),
     );
-    expect(above.map((n) => n.name)).toEqual(["Animalia", "Chordata", "Reptilia"]);
-    expect(main[0].name).toBe("Crocodylomorpha");
+    expect(croc.map((n) => n.name)).toEqual(["Crocodylomorpha", "Crocodyliformes"]);
   });
 
-  it("falls back to just after the class when no major group is recognised", () => {
-    const { above, main } = splitClassification(buildClassificationChain([
+  it("does not let a bird collapse to Aves alone", () => {
+    const bird = classificationLineage(
+      buildClassificationChain([
+        rec("Animalia", 23),
+        rec("Chordata", 20),
+        rec("Reptilia", 17),
+        rec("Dinosauria", 25),
+        rec("Theropoda", 25),
+        rec("Paraves", 25),
+        rec("Aves", 17),
+        rec("Jeholornis", 5),
+      ]),
+    );
+    expect(bird[0].name).toBe("Dinosauria");
+    expect(bird.map((n) => n.name)).toContain("Aves");
+  });
+
+  it("falls back to everything after the class when no group is recognised", () => {
+    const lineage = classificationLineage(buildClassificationChain([
       rec("Animalia", 23),
       rec("Chordata", 20),
       rec("Reptilia", 17),
-      rec("Archosauromorpha", 25),
-      rec("Crocopoda", 25),
-      rec("Zanclodon", 5),
+      rec("Pseudosuchia", 25),
+      rec("Suchia", 25),
+      rec("Zatomus", 5),
     ]));
-    expect(above.map((n) => n.name)).toEqual(["Animalia", "Chordata", "Reptilia"]);
-    expect(main.map((n) => n.name)).toEqual(["Archosauromorpha", "Crocopoda"]);
+    expect(lineage.map((n) => n.name)).toEqual(["Pseudosuchia", "Suchia"]);
   });
 
-  it("keeps everything visible for an empty chain", () => {
-    expect(splitClassification([])).toEqual({ above: [], main: [] });
+  it("returns nothing for an empty chain", () => {
+    expect(classificationLineage([])).toEqual([]);
   });
 });
 

@@ -1690,21 +1690,9 @@ picture {
   font-size: 1.25rem;
 }
 
-/* Kingdom/phylum/class preamble — context, not the headline. Deliberately
-   unlinked: the site-wide link belongs on Dinosauria etc., not on a page that
-   lists every genus in the database. */
-.genus-classification-broad {
-  margin: 0 0 0.7rem;
-  color: #8a877f;
-  font-size: 0.82rem;
-}
-
-.genus-classification-broad-label {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 0.72rem;
-}
-
+/* The lineage the genus is actually known for (Dinosauria → … → family).
+   Kingdom/phylum/class are deliberately not rendered: identical on every
+   page, and they only pushed the dinosaur clades down the block. */
 .genus-classification-chain {
   display: flex;
   flex-wrap: wrap;

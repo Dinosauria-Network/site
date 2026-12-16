@@ -335,43 +335,31 @@ const HEADLINE_GROUPS = new Set([
 ]);
 
 /**
- * Split a classification chain into the broad preamble (kingdom/phylum/class)
- * and the lineage that actually identifies the genus.
+ * The lineage worth showing on a genus page, from the group that identifies
+ * the animal down to its immediate parent.
  *
  * This is a dinosaur site: `Dinosauria → Theropoda → … → Tyrannosauridae` is
- * the part a reader came for, while `Animalia › Chordata › Reptilia` is
- * context — and the half-dozen nodes in between (Eureptilia, Diapsida,
- * Archosauromorpha, Crocopoda, Archosauriformes, Archosauria) are noise.
- * Presenting the chain as one flat list buries the interesting half.
+ * the part a reader came for. Kingdom/phylum/class ("Animalia › Chordata ›
+ * Reptilia") and the half-dozen nodes in between (Eureptilia, Diapsida,
+ * Archosauromorpha, Crocopoda, Archosauriformes, Archosauria) are dropped:
+ * they are identical on every page, add no ranking value, and bury the
+ * interesting half of the chain. The full chain stays in
+ * `meta.classification` (and JSON-LD carries `parentTaxon`), so nothing is
+ * lost — only the display is narrowed.
  */
-export function splitClassification(chain: ClassificationNode[]): {
-  /** Broad ranks, shown small and unlinked. */
-  above: ClassificationNode[];
-  /** The lineage from the headline group to the immediate parent. */
-  main: ClassificationNode[];
-} {
-  if (chain.length === 0) return { above: [], main: [] };
+export function classificationLineage(chain: ClassificationNode[]): ClassificationNode[] {
+  if (chain.length === 0) return [];
 
   // Deepest known group wins: `Dinosauria` for dinosaurs (including birds),
   // the closest named non-dinosaur group for everything else.
-  let split = -1;
   for (let i = chain.length - 1; i >= 0; i--) {
-    if (HEADLINE_GROUPS.has(chain[i].name)) {
-      split = i;
-      break;
-    }
-  }
-  if (split < 0) {
-    // No recognised group: keep the broad ranks as context and lead with
-    // whatever follows the class (e.g. a lone "Pseudosuchia › Suchia › …").
-    const classIndex = chain.findIndex((n) => n.rank === "class");
-    split = classIndex >= 0 ? classIndex + 1 : 0;
+    if (HEADLINE_GROUPS.has(chain[i].name)) return chain.slice(i);
   }
 
-  const above = chain
-    .slice(0, split)
-    .filter((n) => n.rank === "kingdom" || n.rank === "phylum" || n.rank === "class");
-  return { above, main: chain.slice(split) };
+  // No recognised group: lead with whatever follows the class (e.g. a lone
+  // "Pseudosuchia › Suchia › Teratosauridae").
+  const classIndex = chain.findIndex((n) => n.rank === "class");
+  return classIndex >= 0 ? chain.slice(classIndex + 1) : chain;
 }
 
 /**

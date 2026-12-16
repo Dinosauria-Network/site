@@ -11,8 +11,8 @@ import {
 import {
   getClassification,
   getImmediateParent,
+  classificationLineage,
   rankLabel,
-  splitClassification,
 } from "@/lib/genus-taxonomy";
 import { pageTitle, SITE_NAME, SITE_URL } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
@@ -76,9 +76,7 @@ export default async function GenusPage({
   const intro = buildGenusIntro(genus);
   const ageRange = formatAgeRange(fossilLocations);
   const classification = getClassification(genus);
-  const { above: classificationAbove, main: classificationMain } = splitClassification(
-    classification?.chain ?? [],
-  );
+  const lineage = classificationLineage(classification?.chain ?? []);
   const parentTaxon = getImmediateParent(classification);
   const genusUrl = `${SITE_URL}/genus/${genus.post_name}`;
   const genusJsonLd = {
@@ -157,19 +155,8 @@ export default async function GenusPage({
         {classification && (
           <section className="genus-classification">
             <h2>Classification</h2>
-            {classificationAbove.length > 0 && (
-              <p className="genus-classification-broad">
-                <span className="genus-classification-broad-label">Broader classification:</span>{" "}
-                {classificationAbove.map((node, i) => (
-                  <span key={`${node.rank}-${node.name}`}>
-                    {i > 0 && <span aria-hidden="true"> › </span>}
-                    {node.name}
-                  </span>
-                ))}
-              </p>
-            )}
             <ol className="genus-classification-chain">
-              {classificationMain.map((node) => (
+              {lineage.map((node) => (
                 <li key={`${node.rank}-${node.name}`}>
                   <Link href={`/genera?clade=${encodeURIComponent(node.name)}`}>
                     <span className="genus-rank">{rankLabel(node.rank)}</span>
