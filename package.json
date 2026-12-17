@@ -35,6 +35,7 @@
     "editorial:unpublish": "NODE_OPTIONS=\"-r dotenv/config\" npx tsx scripts/unpublish.ts",
     "editorial:reject": "NODE_OPTIONS=\"-r dotenv/config\" npx tsx scripts/reject.ts",
     "editorial:attach-image": "NODE_OPTIONS=\"-r dotenv/config\" npx tsx scripts/attach-image.ts",
+  "media:status": "NODE_OPTIONS=\"-r dotenv/config\" npx tsx scripts/media-assets.ts",
     "source:health": "NODE_OPTIONS=\"-r dotenv/config\" npx tsx scripts/test-jev-style.ts",
     "retraction:check": "NODE_OPTIONS=\"-r dotenv/config\" npx tsx scripts/test-jev-style.ts",
     "enrich:locations": "npx tsx scripts/enrich-genus-locations.ts",
