@@ -2000,8 +2000,8 @@ picture {
 /* ===========================================================================
    Genus page — natural-history plate template
    A flat, print-inspired treatment (not a card dashboard): Vollkorn
-   everywhere, single hairline rules, square edges, italic catalog labels,
-   dotted leaders. One type scale and one spacing scale for the whole
+   everywhere, 2px groove rules matching the home page, square edges, italic
+   catalog labels, dotted leaders. One type scale and one spacing scale for the whole
    template. Scoped under .genus-page.
    =========================================================================== */
 
@@ -2015,6 +2015,7 @@ picture {
   --rule: #d5cfc0;
   --rule-soft: #e7e1d4;
   --rule-strong: #b8b0a0;
+  --groove: #e7e6e3;
   --accent: #8f3f2a;
 
   /* Type scale */
@@ -2069,7 +2070,7 @@ picture {
 .genus-heading {
   margin: 0 0 var(--space-4);
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 2px groove var(--groove);
   font-family: "Vollkorn", Georgia, "Times New Roman", serif;
   font-size: var(--step-2);
   font-weight: 600;
@@ -2088,14 +2089,14 @@ picture {
 
 .genus-section {
   padding-top: var(--space-5);
-  border-top: 1px solid var(--rule);
+  border-top: 2px groove var(--groove);
 }
 
 /* --- Hero ------------------------------------------------------------------ */
 
 .genus-hero {
   padding: var(--space-7) var(--space-4) var(--space-6);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 2px groove var(--groove);
   text-align: center;
 }
 
@@ -2203,7 +2204,7 @@ picture {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--rule);
+  border-top: 2px groove var(--groove);
 }
 
 .genus-taxonomy-row {
@@ -2212,7 +2213,7 @@ picture {
   gap: var(--space-4);
   align-items: baseline;
   padding: var(--space-2) var(--space-1);
-  border-bottom: 1px solid var(--rule-soft);
+  border-bottom: 2px groove var(--groove);
 }
 
 .genus-taxonomy-rank {
@@ -2295,7 +2296,7 @@ a.genus-taxonomy-name:hover {
   width: 100%;
   height: min(54vw, 460px);
   min-height: 300px;
-  border: 1px solid var(--rule-strong);
+  border: 2px groove var(--groove);
   z-index: 0;
   overflow: hidden;
 }
@@ -2319,7 +2320,7 @@ a.genus-taxonomy-name:hover {
 .genus-fossil-map-btn {
   width: 44px;
   height: 44px;
-  border: 1px solid var(--rule-strong);
+  border: 2px groove var(--groove);
   border-radius: 0;
   background: var(--paper);
   color: var(--ink);
@@ -2366,7 +2367,7 @@ a.genus-taxonomy-name:hover {
   z-index: 5;
   max-width: 240px;
   padding: 6px 9px;
-  border: 1px solid var(--rule-strong);
+  border: 2px groove var(--groove);
   border-radius: 0;
   background: var(--paper);
   font-size: var(--step--2);
@@ -2412,7 +2413,7 @@ a.genus-taxonomy-name:hover {
 .genus-geotime {
   margin-top: var(--space-5);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
+  border-top: 2px groove var(--groove);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -2450,7 +2451,7 @@ a.genus-taxonomy-name:hover {
 .genus-regions {
   margin-top: var(--space-5);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
+  border-top: 2px groove var(--groove);
 }
 
 .genus-regions-summary {
