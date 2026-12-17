@@ -14991,19 +14991,33 @@
         }
       },
       {
-        "post_name": "geminirapter",
-        "post_title": "Geminirapter",
+        "post_name": "geminiraptor",
+        "post_title": "Geminiraptor",
         "post_date": "2010",
         "author": "Senter et al.",
         "taxonomy": [
           {
-            "name": "Late Cretaceous",
-            "slug": "late-cretaceous",
+            "name": "Early Cretaceous",
+            "slug": "early-cretaceous",
             "taxonomy": "geological_time"
           }
         ],
         "post_type": "genus",
-        "meta": {}
+        "meta": {
+          "fossilLocations": [
+            {
+              "lat": 38.91,
+              "lng": -110.11,
+              "country": "United States",
+              "state": "Utah",
+              "count": 1,
+              "period": "Cretaceous",
+              "minMa": 132.6,
+              "maxMa": 137.05
+            }
+          ],
+          "fossilSource": "Paleobiology Database"
+        }
       },
       {
         "post_name": "glishades",
@@ -49038,8 +49052,8 @@
               "state": "Gansu",
               "count": 2,
               "period": "Cretaceous",
-              "minMa": 74.8,
-              "maxMa": 119.485
+              "minMa": 66,
+              "maxMa": 125.77
             },
             {
               "lat": 39.12,
@@ -49048,8 +49062,8 @@
               "state": "Nei Mongol",
               "count": 1,
               "period": "Cretaceous",
-              "minMa": 118.775,
-              "maxMa": 118.775
+              "minMa": 100.5,
+              "maxMa": 137.05
             },
             {
               "lat": 43.03,
@@ -49058,8 +49072,8 @@
               "state": "Xinjiang",
               "count": 1,
               "period": "Jurassic",
-              "minMa": 146.14999999999998,
-              "maxMa": 146.14999999999998
+              "minMa": 143.1,
+              "maxMa": 149.2
             }
           ],
           "fossilSource": "Paleobiology Database"
@@ -49124,8 +49138,8 @@
         }
       },
       {
-        "post_name": "sauoplites",
-        "post_title": "Sauoplites",
+        "post_name": "sauroplites",
+        "post_title": "Sauroplites",
         "post_date": "1953",
         "author": "Bohlin",
         "taxonomy": [
@@ -49136,7 +49150,21 @@
           }
         ],
         "post_type": "genus",
-        "meta": {}
+        "meta": {
+          "fossilLocations": [
+            {
+              "lat": 41.5,
+              "lng": 106.98,
+              "country": "China",
+              "state": "Nei Mongol",
+              "count": 1,
+              "period": "Cretaceous",
+              "minMa": 113.2,
+              "maxMa": 121.4
+            }
+          ],
+          "fossilSource": "Paleobiology Database"
+        }
       },
       {
         "post_name": "stegosaurides",
@@ -84963,6 +84991,324 @@
               "period": "Cretaceous",
               "minMa": 77.9,
               "maxMa": 77.9
+            }
+          ],
+          "fossilSource": "Paleobiology Database"
+        }
+      },
+      {
+        "post_name": "jiangzhousaurus",
+        "post_title": "Jiangzhousaurus",
+        "post_date": "2026",
+        "author": "Dai et al.",
+        "taxonomy": [
+          {
+            "name": "Middle Jurassic",
+            "slug": "middle-jurassic",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {}
+      },
+      {
+        "post_name": "lagerpeton",
+        "post_title": "Lagerpeton",
+        "post_date": "1971",
+        "author": "Romer",
+        "taxonomy": [
+          {
+            "name": "Middle Triassic",
+            "slug": "middle-triassic",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {
+          "fossilLocations": [
+            {
+              "lat": -29.82,
+              "lng": -67.82,
+              "country": "Argentina",
+              "state": "La Rioja",
+              "count": 3,
+              "period": "Triassic",
+              "minMa": 237,
+              "maxMa": 241.464
+            }
+          ],
+          "fossilSource": "Paleobiology Database"
+        }
+      },
+      {
+        "post_name": "nyana",
+        "post_title": "Nyana",
+        "post_date": "2026",
+        "author": "Moopen et al.",
+        "taxonomy": [
+          {
+            "name": "Late Triassic",
+            "slug": "late-triassic",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {
+          "fossilLocations": [
+            {
+              "lat": -30.39,
+              "lng": 27.5,
+              "country": "South Africa",
+              "state": "Eastern Cape",
+              "count": 1,
+              "period": "Triassic",
+              "minMa": 201.4,
+              "maxMa": 227.3
+            }
+          ],
+          "fossilSource": "Paleobiology Database"
+        }
+      },
+      {
+        "post_name": "otogosaurus",
+        "post_title": "Otogosaurus",
+        "post_date": "2004",
+        "author": "Zhao & Tan",
+        "taxonomy": [
+          {
+            "name": "Late Cretaceous",
+            "slug": "late-cretaceous",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {}
+      },
+      {
+        "post_name": "podischion",
+        "post_title": "Podischion",
+        "post_date": "1911",
+        "author": "Brown & Kaisen",
+        "taxonomy": [
+          {
+            "name": "Late Cretaceous",
+            "slug": "late-cretaceous",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {}
+      },
+      {
+        "post_name": "pterolestes",
+        "post_title": "Pterolestes",
+        "post_date": "2026",
+        "author": "Napoli et al.",
+        "taxonomy": [
+          {
+            "name": "Late Cretaceous",
+            "slug": "late-cretaceous",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {}
+      },
+      {
+        "post_name": "vividavenatrix",
+        "post_title": "Vividavenatrix",
+        "post_date": "2026",
+        "author": "Fabbri et al.",
+        "taxonomy": [
+          {
+            "name": "Late Cretaceous",
+            "slug": "late-cretaceous",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {}
+      },
+      {
+        "post_name": "acanthopholis",
+        "post_title": "Acanthopholis",
+        "post_date": "1867",
+        "author": "Huxley",
+        "taxonomy": [
+          {
+            "name": "Late Cretaceous",
+            "slug": "late-cretaceous",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {
+          "fossilLocations": [
+            {
+              "lat": 51.08,
+              "lng": 1.18,
+              "country": "UK",
+              "state": "England",
+              "count": 1,
+              "period": "Cretaceous",
+              "minMa": 93.9,
+              "maxMa": 100.5
+            },
+            {
+              "lat": 52.2,
+              "lng": 0.13,
+              "country": "UK",
+              "state": "England",
+              "count": 1,
+              "period": "Cretaceous",
+              "minMa": 93.9,
+              "maxMa": 100.5
+            }
+          ],
+          "fossilSource": "Paleobiology Database"
+        }
+      },
+      {
+        "post_name": "aepisaurus",
+        "post_title": "Aepisaurus",
+        "post_date": "1852",
+        "author": "Gervais",
+        "taxonomy": [
+          {
+            "name": "Early Cretaceous",
+            "slug": "early-cretaceous",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {
+          "fossilLocations": [
+            {
+              "lat": 44.12,
+              "lng": 5.17,
+              "country": "France",
+              "state": "Provence-Alpes-Côte-d'Azur",
+              "count": 1,
+              "period": "Cretaceous",
+              "minMa": 100.5,
+              "maxMa": 113.2
+            }
+          ],
+          "fossilSource": "Paleobiology Database"
+        }
+      },
+      {
+        "post_name": "algoasaurus",
+        "post_title": "Algoasaurus",
+        "post_date": "1904",
+        "author": "Broom",
+        "taxonomy": [
+          {
+            "name": "Early Cretaceous",
+            "slug": "early-cretaceous",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {}
+      },
+      {
+        "post_name": "avipes",
+        "post_title": "Avipes",
+        "post_date": "1932",
+        "author": "von Huene",
+        "taxonomy": [
+          {
+            "name": "Middle Triassic",
+            "slug": "middle-triassic",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {
+          "fossilLocations": [
+            {
+              "lat": 50.59,
+              "lng": 10.53,
+              "country": "Germany",
+              "state": "Thuringia",
+              "count": 1,
+              "period": "Triassic",
+              "minMa": 227.3,
+              "maxMa": 241.464
+            }
+          ],
+          "fossilSource": "Paleobiology Database"
+        }
+      },
+      {
+        "post_name": "maleevus",
+        "post_title": "Maleevus",
+        "post_date": "1987",
+        "author": "Tumanova",
+        "taxonomy": [
+          {
+            "name": "Late Cretaceous",
+            "slug": "late-cretaceous",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {
+          "fossilLocations": [
+            {
+              "lat": 43.94,
+              "lng": 101.33,
+              "country": "Mongolia",
+              "state": "Omnogov",
+              "count": 2,
+              "period": "Cretaceous",
+              "minMa": 83.6,
+              "maxMa": 100.5
+            }
+          ],
+          "fossilSource": "Paleobiology Database"
+        }
+      },
+      {
+        "post_name": "rileyasuchus",
+        "post_title": "Rileyasuchus",
+        "post_date": "1961",
+        "author": "Kuhn",
+        "taxonomy": [
+          {
+            "name": "Late Triassic",
+            "slug": "late-triassic",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {}
+      },
+      {
+        "post_name": "teihivenator",
+        "post_title": "Teihivenator",
+        "post_date": "2017",
+        "author": "Yun",
+        "taxonomy": [
+          {
+            "name": "Late Cretaceous",
+            "slug": "late-cretaceous",
+            "taxonomy": "geological_time"
+          }
+        ],
+        "post_type": "genus",
+        "meta": {
+          "fossilLocations": [
+            {
+              "lat": 40.29,
+              "lng": -74.17,
+              "country": "United States",
+              "state": "New Jersey",
+              "count": 1,
+              "period": "Cretaceous",
+              "minMa": 66,
+              "maxMa": 72.2
             }
           ],
           "fossilSource": "Paleobiology Database"

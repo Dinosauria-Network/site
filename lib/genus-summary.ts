@@ -116,7 +116,9 @@ export function buildGenusOverview(genus: Genus): string {
   const age = formatAgeRange(locations);
   const group = describeGenusGroup(genus);
 
-  const subject = group ? `a ${group}` : "a dinosaur genus";
+  const subject = group
+    ? `${/^[aeiou]/i.test(group) ? "an" : "a"} ${group}`
+    : "a dinosaur genus";
   return `${name} was ${subject}${age ? `, ${age}` : ""}.`;
 }
 

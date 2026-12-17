@@ -157,6 +157,25 @@ describe("buildGenusOverview", () => {
     );
     expect(overview).toBe("Megalosaurus was a dinosaur genus.");
   });
+
+  it("uses 'an' before a vowel-initial animal group", () => {
+    const overview = buildGenusOverview(
+      genus({
+        post_title: "Avipes",
+        meta: {
+          classification: {
+            source: "Paleobiology Database",
+            chain: [
+              { name: "Reptilia", rank: "class" },
+              { name: "Archosauria", rank: "clade" },
+              { name: "Archosauriformes", rank: "clade" },
+            ],
+          },
+        },
+      }),
+    );
+    expect(overview).toBe("Avipes was an archosauriform reptile.");
+  });
 });
 
 describe("buildGenusMetaDescription", () => {

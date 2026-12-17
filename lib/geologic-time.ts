@@ -255,10 +255,10 @@ export function colorForAgeRange(minMa?: number, maxMa?: number): string | undef
 /** Period name from a Ma value (coarse classification). */
 export function periodFromMa(ma: number | null | undefined): string {
   if (ma === null || ma === undefined || !Number.isFinite(ma)) return "Unknown";
+  if (ma > 252.17) return "Permian";
   if (ma >= 201.4) return "Triassic";
   if (ma >= 143.1) return "Jurassic";
   if (ma >= 66.0) return "Cretaceous";
-  if (ma >= 252.0) return "Permian";
   return "Cenozoic";
 }
 

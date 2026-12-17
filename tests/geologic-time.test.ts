@@ -110,6 +110,7 @@ describe("lib/geologic-time — period classification helpers", () => {
     expect(periodFromMa(252.17)).toBe("Triassic");
     expect(periodFromMa(150)).toBe("Jurassic");
     expect(periodFromMa(80)).toBe("Cretaceous");
+    expect(periodFromMa(300)).toBe("Permian");
     expect(periodFromMa(null)).toBe("Unknown");
     expect(periodFromMa(undefined)).toBe("Unknown");
   });

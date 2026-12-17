@@ -51,7 +51,8 @@ interface CacheEntry {
 
 /** 1 = taxon_name; 2 = base_name; 3 = + geologic period/age per bubble. */
 /** 5 = drop Cenozoic-only bubbles (PBDB homonym contamination); see fetchLocations. */
-const CACHE_VERSION = 5;
+/** 6 = drop occurrences spanning two periods (PBDB interval errors) and pre-Mesozoic bubbles. */
+const CACHE_VERSION = 6;
 
 type Cache = Record<string, CacheEntry>;
 
@@ -215,9 +216,16 @@ async function fetchLocations(taxon: string): Promise<Bubble[]> {
     const lng = Number(r.lng);
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
     const key = `${lat.toFixed(1)},${lng.toFixed(1)}`;
+    const rng = recordAgeRange(r);
+    // One occurrence whose early and late intervals land in different geologic
+    // periods is a PBDB interval-assignment error, not a real range: e.g. a
+    // Ladinian collection (241 Ma) carrying a stray Judithian late interval
+    // (72 Ma) stretched Lagerpeton's bubble across the whole Mesozoic. Drop the
+    // record rather than smear the bubble's age; legitimate broad ranges
+    // (Valanginian–Albian) stay inside one period and survive.
+    if (rng && rng.lo < rng.hi && periodFromMa(rng.lo) !== periodFromMa(rng.hi)) continue;
     const ma = recordMa(r);
     const period = ma !== null ? periodFromMa(ma) : (r.oei ? periodFromInterval(r.oei) : undefined);
-    const rng = recordAgeRange(r);
     const existing = buckets.get(key);
     if (existing) {
       existing.count += 1;
@@ -258,8 +266,10 @@ async function fetchLocations(taxon: string): Promise<Bubble[]> {
     // This dataset is Mesozoic reptiles. A bubble dated entirely after the
     // K–Pg boundary (66 Ma) is a PBDB homonym's occurrence (e.g. the rodent
     // Cardiodon, the bivalve Craspedodon) or a reworked fossil — not this
-    // genus. See enrich-genus-taxonomy.ts for the matching name-level guard.
-    .filter((b) => (b.maxMa ?? Infinity) >= 66)
+    // genus. One older than the Triassic is the same problem at the other end
+    // (the "dinosaur" Macrodontophion is a Devonian shell). See
+    // enrich-genus-taxonomy.ts for the matching name-level guard.
+    .filter((b) => (b.maxMa ?? Infinity) >= 66 && (b.minMa ?? -Infinity) <= 252.17)
     .sort((a, b) => b.count - a.count)
     .slice(0, MAX_POINTS);
   return result;
