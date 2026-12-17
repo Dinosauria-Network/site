@@ -302,6 +302,32 @@ describe("countGeneraByClade", () => {
     expect(byName.Ornithopoda).toBe(1);
     expect(byName.Pterosauria).toBeUndefined();
   });
+
+  it("never offers non-dinosaur clades as filters", () => {
+    const counts = countGeneraByClade([
+      genusWith([
+        rec("Animalia", 23),
+        rec("Reptilia", 17),
+        rec("Archosauria", 25),
+        rec("Pseudosuchia", 25),
+        rec("Crocodylomorpha", 25),
+        rec("Kemkemia", 5),
+      ]),
+      genusWith([
+        rec("Animalia", 23),
+        rec("Reptilia", 17),
+        rec("Pterosauria", 25),
+        rec("Pteranodon", 5),
+      ]),
+      genusWith([
+        rec("Animalia", 23),
+        rec("Reptilia", 17),
+        rec("Squamata", 25),
+        rec("Mosasaurus", 5),
+      ]),
+    ]);
+    expect(counts).toEqual([]);
+  });
 });
 
 describe("rankLabel", () => {

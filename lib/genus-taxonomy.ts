@@ -363,9 +363,11 @@ export function classificationLineage(chain: ClassificationNode[]): Classificati
 }
 
 /**
- * Major clades worth offering as browse filters, in display order. Only
- * groups present in the data are returned, with the number of genera under
- * each (including nested clades).
+ * Major dinosaur clades worth offering as browse filters, in display order.
+ * Only groups present in the data are returned, with the number of genera
+ * under each (including nested clades). Non-dinosaur groups in the wider
+ * reptile dataset (pterosaurs, crocodylomorphs, squamates) are deliberately
+ * excluded: `/genera` is the dinosaur browse.
  */
 export const MAJOR_CLADES = [
   "Dinosauria",
@@ -381,9 +383,6 @@ export const MAJOR_CLADES = [
   "Marginocephalia",
   "Ceratopsia",
   "Pachycephalosauria",
-  "Pterosauria",
-  "Crocodylomorpha",
-  "Squamata",
 ] as const;
 
 /** Count genera per major clade (only clades with at least one genus). */
