@@ -67,9 +67,10 @@ async function getSupabaseClient() {
  * slug + 6-char hex for uniqueness), plus `<stem>-<width>.<fmt>` derivatives
  * for widths 1024/640/480 in jpg/webp/avif (see storyImageVariantUrl).
  *
- * JPEG base + derivatives are required; WebP/AVIF are best-effort — a
- * variant that fails to encode/upload is skipped (rendering falls through
- * <picture> to the next format) rather than failing the whole attach.
+ * JPEG base + derivatives are required; WebP/AVIF are best-effort — a variant
+ * that fails to encode/upload is skipped rather than failing the whole attach.
+ * (Rendering only emits variants verified to exist; a Storage image with no
+ * verified derivatives falls back to its base URL.)
  *
  * Returns { ok: true, publicUrl } where publicUrl is the base object's
  * public URL, or { ok: false, error } on failure.

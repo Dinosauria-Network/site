@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { getPublishedStoryByNumericId } from "@/lib/db/stories";
 import { isPreviewEnabled } from "@/lib/preview";
 import { pageTitle, SITE_NAME, SITE_URL } from "@/lib/site";
-import { storyImageVariantUrl } from "@/lib/storage-url";
+import { getStoryImageVariants, storyImageMimeType } from "@/lib/story-image-variants";
 import JsonLd from "@/components/JsonLd";
 
 export const revalidate = 3600;
@@ -213,10 +213,15 @@ export default async function NewsDetailPage({
       {post.image && (
         <div className="post-image alignleft">
           <picture className="responsive-image">
-            {/* Pipeline images have 1024w derivatives in avif/webp/jpg; legacy
-                images 404 on the variants and fall through to the base <img>. */}
-            <source type="image/avif" srcSet={storyImageVariantUrl(post.image, 1024, "avif")} />
-            <source type="image/webp" srcSet={storyImageVariantUrl(post.image, 1024, "webp")} />
+            {/* Only reference 1024w derivatives that exist on disk — <picture>
+                does not fall back on a 404. Legacy images / Storage URLs may
+                have none and render the base <img> alone. */}
+            {post.image &&
+              getStoryImageVariants(post.image)
+                .filter((v) => v.width === 1024)
+                .map((v) => (
+                  <source key={v.format} type={storyImageMimeType(v.format)} srcSet={v.url} />
+                ))}
             {/* Legacy JSON images may be any ratio — no fixed width/height to avoid distortion. */}
             <img className="wp-post-image" src={post.image} alt={post.title} decoding="async" />
           </picture>
