@@ -385,6 +385,44 @@ export const MAJOR_CLADES = [
   "Pachycephalosauria",
 ] as const;
 
+/**
+ * Groups whose presence puts a genus in the dinosaur lineage: Dinosauromorpha
+ * and everything more derived (Dinosauriformes, Dinosauria), plus groups
+ * PBDB splits off differently but that are still dinosaurian or classic
+ * dinosauromorphs.
+ */
+const DINOSAUR_LINEAGE_GROUPS = new Set([
+  "Dinosauria",
+  "Dinosauromorpha",
+  "Dinosauriformes",
+  // Some theropodomorph dinosaurs have no Dinosauria node in their PBDB chain.
+  "Herrerasauria",
+  // Traditionally dinosauromorphs; PBDB now places them under Pterosauromorpha.
+  "Lagerpetidae",
+]);
+
+/**
+ * Out-of-lineage names whose affinities are genuinely contested and could
+ * still turn out to be dinosaurian/dinosauromorph (not just a crocodylomorph
+ * or other clearly non-dinosaur archosaur).
+ */
+const POSSIBLY_DINOSAURIAN = new Set([
+  "lukousaurus", // disputed theropod dinosaur vs. crocodylomorph
+]);
+
+/**
+ * True for the genera the site treats as dinosaurs: Dinosauromorpha and
+ * everything beyond it, plus possible dinosaurimorphs. Unclassified genera
+ * are kept because there is no evidence placing them outside the lineage and
+ * they are unresolved names from the dinosaur source list.
+ */
+export function isDinosaurLineage(genus: Genus): boolean {
+  const names = chainNames(genus);
+  if (names.length === 0) return true;
+  if (names.some((name) => DINOSAUR_LINEAGE_GROUPS.has(name))) return true;
+  return POSSIBLY_DINOSAURIAN.has(genus.post_name);
+}
+
 /** Count genera per major clade (only clades with at least one genus). */
 export function countGeneraByClade(genera: Genus[]): { name: string; count: number }[] {
   const counts = new Map<string, number>();

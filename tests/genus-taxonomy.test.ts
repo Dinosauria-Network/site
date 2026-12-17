@@ -7,6 +7,7 @@ import {
   getClassification,
   getImmediateParent,
   isPlausibleClassification,
+  isDinosaurLineage,
   rankLabel,
   classificationLineage,
   type PbdbTaxonRecord,
@@ -335,5 +336,89 @@ describe("rankLabel", () => {
     expect(rankLabel("kingdom")).toBe("Kingdom");
     expect(rankLabel("subfamily")).toBe("Subfamily");
     expect(rankLabel("clade")).toBe("Clade");
+  });
+});
+
+describe("isDinosaurLineage", () => {
+  const withChain = (chain: PbdbTaxonRecord[], post_name = "testgenus") =>
+    genusWith(chain, { post_name });
+
+  it("includes Dinosauromorpha and everything beyond it", () => {
+    expect(isDinosaurLineage(withChain(T_REX_CHAIN))).toBe(true);
+    expect(
+      isDinosaurLineage(
+        withChain([
+          rec("Animalia", 23),
+          rec("Reptilia", 17),
+          rec("Archosauria", 25),
+          rec("Ornithodira", 25),
+          rec("Dinosauromorpha", 25),
+          rec("Dinosauriformes", 25),
+          rec("Marasuchus", 5),
+        ]),
+      ),
+    ).toBe(true);
+  });
+
+  it("includes close dinosaurian groups PBDB files elsewhere", () => {
+    expect(
+      isDinosaurLineage(
+        withChain([
+          rec("Animalia", 23),
+          rec("Reptilia", 17),
+          rec("Archosauria", 25),
+          rec("Theropodomorpha", 25),
+          rec("Herrerasauria", 25),
+          rec("Caseosaurus", 5),
+        ]),
+      ),
+    ).toBe(true);
+    expect(
+      isDinosaurLineage(
+        withChain([
+          rec("Animalia", 23),
+          rec("Reptilia", 17),
+          rec("Archosauria", 25),
+          rec("Ornithodira", 25),
+          rec("Pterosauromorpha", 25),
+          rec("Lagerpetidae", 25),
+          rec("Dromomeron", 5),
+        ]),
+      ),
+    ).toBe(true);
+  });
+
+  it("excludes definite non-dinosaurs outside the lineage", () => {
+    expect(
+      isDinosaurLineage(
+        withChain([
+          rec("Animalia", 23),
+          rec("Reptilia", 17),
+          rec("Archosauria", 25),
+          rec("Pseudosuchia", 25),
+          rec("Crocodylomorpha", 25),
+          rec("Macelognathus", 5),
+        ]),
+      ),
+    ).toBe(false);
+  });
+
+  it("keeps contested possible dinosaurimorphs and unclassified names", () => {
+    expect(
+      isDinosaurLineage(
+        withChain(
+          [
+            rec("Animalia", 23),
+            rec("Reptilia", 17),
+            rec("Archosauria", 25),
+            rec("Pseudosuchia", 25),
+            rec("Crocodylomorpha", 25),
+            rec("Lukousaurus", 5),
+          ],
+          "lukousaurus",
+        ),
+      ),
+    ).toBe(true);
+    expect(isDinosaurLineage(genusWith(null, { post_name: "newgenus" }))).toBe(true);
   });
 });

@@ -1,7 +1,7 @@
 import {
-  getAllGenera,
   getGenusPeriodLabel,
   getGeneraByPeriod,
+  getBrowseGenera,
   getGeneraByClade,
   getUniquePeriods,
 } from "@/lib/genus-data";
@@ -54,9 +54,9 @@ export default async function GeneraPage({
   // Both filters may be combined; either one alone narrows the list.
   const genera = byPeriod && byClade
     ? byClade.filter((g) => byPeriod.some((p) => p.post_name === g.post_name))
-    : (byClade ?? byPeriod ?? getAllGenera());
+    : (byClade ?? byPeriod ?? getBrowseGenera());
 
-  const majorClades = countGeneraByClade(getAllGenera());
+  const majorClades = countGeneraByClade(getBrowseGenera());
 
   return (
     <div className="genera-page">
