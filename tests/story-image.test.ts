@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import path from "node:path";
 import { readStoryImage, isNewsStorageUrl } from "../lib/admin/story-image";
 import { storyImageVariantUrl } from "../lib/storage-url";
+import { getStoryImageVariants } from "../lib/story-image-variants";
 
 // A file that is guaranteed to exist in the repo's public/ tree.
 const EXISTING = "/images/news/cortical-bone-geometry-and-static-gravitational-loads-in-neosauropod-d.jpg";
@@ -119,5 +120,34 @@ describe("storyImageVariantUrl", () => {
     // Bare filenames (legacy JSON fallback) map to the same local form.
     expect(storyImageVariantUrl("my-story.jpg", 480, "jpg"))
       .toBe("/images/news/my-story-480.jpg");
+  });
+});
+
+describe("getStoryImageVariants", () => {
+  it("returns all existing avif/webp/jpg widths for a fully derived image", () => {
+    const image = "/images/news/early-evolution-of-dinosaur-traits-elucidated-by-a-near-complete-dinos.png";
+    const variants = getStoryImageVariants(image);
+    expect(variants).toHaveLength(9);
+    expect(variants.map((v) => `${v.format}-${v.width}`)).toEqual([
+      "avif-1024", "avif-640", "avif-480",
+      "webp-1024", "webp-640", "webp-480",
+      "jpg-1024", "jpg-640", "jpg-480",
+    ]);
+    expect(variants[0].url).toBe(storyImageVariantUrl(image, 1024, "avif"));
+  });
+
+  it("returns only the JPEG widths for a legacy image with no avif/webp files", () => {
+    const image = "/images/news/getting-to-grips-with-the-shunosaurus-tail-club.jpg";
+    const variants = getStoryImageVariants(image);
+    expect(variants.map((v) => `${v.format}-${v.width}`)).toEqual([
+      "jpg-1024", "jpg-640", "jpg-480",
+    ]);
+  });
+
+  it("returns no variants for Storage URLs or missing local files", () => {
+    expect(getStoryImageVariants(STORAGE_URL)).toEqual([]);
+    expect(getStoryImageVariants("/images/news/definitely-not-real.png")).toEqual([]);
+    expect(getStoryImageVariants("https://media.springernature.com/m685/foo.png")).toEqual([]);
+    expect(getStoryImageVariants("/images/../../etc/passwd")).toEqual([]);
   });
 });

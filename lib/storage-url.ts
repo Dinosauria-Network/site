@@ -34,9 +34,10 @@ export type StoryImageFormat = "avif" | "webp" | "jpg";
 /**
  * URL of a width/format derivative of a story image, by naming convention:
  * `<stem>-<width>.<fmt>` next to the base, for both Storage URLs and local
- * `/images/news/` paths. Derivatives are best-effort at generation time, so
- * a missing variant simply 404s and `<picture>` falls through to the next
- * source — old stories without variants keep working via their JPEGs.
+ * `/images/news/` paths. Derivatives are best-effort at generation time and
+ * `<picture>` does NOT fall through on a 404, so only render URLs that are
+ * known to exist — use getStoryImageVariants() (lib/story-image-variants.ts)
+ * before emitting <source> tags.
  *
  * Local images: any `/images/news/<file>` path (or bare filename) maps to
  * `/images/news/<stem>-<width>.<fmt>`, mirroring ArticleCard's historic

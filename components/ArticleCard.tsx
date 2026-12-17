@@ -1,5 +1,6 @@
 import { NewsPost } from "@/lib/genus-data";
-import { isNewsStorageUrl, storyImageVariantUrl, type StoryImageFormat } from "@/lib/storage-url";
+import { isNewsStorageUrl } from "@/lib/storage-url";
+import { getStoryImageVariants, storyImageMimeType } from "@/lib/story-image-variants";
 import EntryMeta from "./EntryMeta";
 
 interface ArticleCardProps {
@@ -51,7 +52,11 @@ export default function ArticleCard({ post, index, preview }: ArticleCardProps) 
     : '';
   const ext = hasImage ? (rawImage.match(/\.([^.\/]+)$/)?.[1] || 'jpg') : 'jpg';
   const imgSrc = storageImage ? rawImage : hasImage ? `/images/news/${basename}.${ext}` : '';
-  const variantSrc = (w: number, fmt: StoryImageFormat) => storyImageVariantUrl(rawImage, w, fmt);
+  // Only reference derivatives that actually exist on disk. <picture> does
+  // not fall through on a 404, so emitting missing AVIF/WebP sources would
+  // break legacy images that only have JPEG derivatives (and Storage images,
+  // whose derivatives can't be verified here).
+  const variants = hasImage ? getStoryImageVariants(rawImage) : [];
   // CC BY/BY-SA images legally require attribution — it travels with the
   // image everywhere the card renders (homepage masonry, /news archive).
   const credit = (() => {
@@ -74,15 +79,14 @@ export default function ArticleCard({ post, index, preview }: ArticleCardProps) 
         <div className="post-image">
           <a className="responsive-image" href={postHref} title={post.title}>
             <picture>
-              <source type="image/avif" srcSet={variantSrc(1024, "avif")} media="(min-width: 1024px)" />
-              <source type="image/avif" srcSet={variantSrc(640, "avif")} media="(min-width: 640px)" />
-              <source type="image/avif" srcSet={variantSrc(480, "avif")} media="(min-width: 480px)" />
-              <source type="image/webp" srcSet={variantSrc(1024, "webp")} media="(min-width: 1024px)" />
-              <source type="image/webp" srcSet={variantSrc(640, "webp")} media="(min-width: 640px)" />
-              <source type="image/webp" srcSet={variantSrc(480, "webp")} media="(min-width: 480px)" />
-              <source srcSet={variantSrc(1024, "jpg")} media="(min-width: 1024px)" />
-              <source srcSet={variantSrc(640, "jpg")} media="(min-width: 640px)" />
-              <source srcSet={variantSrc(480, "jpg")} media="(min-width: 480px)" />
+              {variants.map((v) => (
+                <source
+                  key={`${v.format}-${v.width}`}
+                  type={storyImageMimeType(v.format)}
+                  srcSet={v.url}
+                  media={`(min-width: ${v.width}px)`}
+                />
+              ))}
               <img
                 className="wp-post-image"
                 src={imgSrc}
