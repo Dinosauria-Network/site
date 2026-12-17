@@ -1,21 +1,26 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getGenusBySlug, getAllGenera, getGenusPeriodLabel } from "@/lib/genus-data";
+import type { CSSProperties } from "react";
+import {
+  getGenusBySlug,
+  getAllGenera,
+  getGenusPeriodLabel,
+} from "@/lib/genus-data";
 import { getModelsForGenus } from "@/lib/fossil-models";
 import {
   buildGenusIntro,
+  buildGenusOverview,
   buildGenusMetaDescription,
-  formatAgeRange,
   summarizeRegions,
 } from "@/lib/genus-summary";
 import {
   getClassification,
   getImmediateParent,
+  classificationLineage,
   rankLabel,
-  splitClassification,
 } from "@/lib/genus-taxonomy";
+import { PERIODS } from "@/lib/geologic-time";
 import { pageTitle, SITE_NAME, SITE_URL } from "@/lib/site";
-import PageHeader from "@/components/PageHeader";
 import GenusFossilSection from "@/components/GenusFossilSection";
 import GenusModelViewer from "@/components/GenusModelViewer";
 import JsonLd from "@/components/JsonLd";
@@ -74,13 +79,13 @@ export default async function GenusPage({
   const regions = fossilLocations.length ? summarizeRegions(fossilLocations) : null;
   const models = getModelsForGenus(genus.post_name);
   const intro = buildGenusIntro(genus);
-  const ageRange = formatAgeRange(fossilLocations);
+  const overview = buildGenusOverview(genus);
   const classification = getClassification(genus);
-  const { above: classificationAbove, main: classificationMain } = splitClassification(
-    classification?.chain ?? [],
-  );
+  const lineage = classificationLineage(classification?.chain ?? []);
   const parentTaxon = getImmediateParent(classification);
   const genusUrl = `${SITE_URL}/genus/${genus.post_name}`;
+  const period = getGenusPeriodLabel(genus) ?? genus.taxonomy.map((t) => t.name).join(", ");
+
   const genusJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -105,96 +110,99 @@ export default async function GenusPage({
     ],
   };
 
-  // Derive which Mesozoic periods this genus is actually found in.
-  // Primary: the `period` field on each bubble. Fallback: infer from maxMa.
-  const activePeriods = fossilLocations.length
-    ? Array.from(
-        new Set(
-          fossilLocations.map((loc) => {
-            if (loc.period) return loc.period;
-            const ma = loc.maxMa ?? loc.minMa;
-            if (ma == null) return null;
-            if (ma >= 201.4) return "Triassic";
-            if (ma >= 143.1) return "Jurassic";
-            return "Cretaceous";
-          }).filter((p): p is string => p !== null)
-        )
-      )
-    : undefined;
+  const periodColor = (label?: string | null): string => {
+    if (!label) return "#8a877f";
+    const match = PERIODS.find((p) => label.toLowerCase().includes(p.name.toLowerCase()));
+    return match ? match.color : "#8a877f";
+  };
+
+  const pc = periodColor(period);
 
   return (
-    <div className="genus-page">
+    <div className="genus-page" style={{ "--period-color": pc } as CSSProperties}>
       <JsonLd data={genusJsonLd} />
-      <PageHeader title={genus.post_title}>
-        <p className="genus-subtitle">
-          {genus.author || "Unknown author"} &nbsp;|&nbsp;
-          {getGenusPeriodLabel(genus) ?? genus.taxonomy.map((t) => t.name).join(", ")}
-        </p>
-      </PageHeader>
 
-      <main className="genus-content">
-        {models.length > 0 && <GenusModelViewer models={models} genusName={genus.post_title} />}
-
-        <article className="genus-article">
-          <p>{genus.post_content || genus.post_excerpt || intro}</p>
-        </article>
-
-        <aside className="genus-meta">
-          <dl>
-            <dt>Period</dt>
-            <dd>{getGenusPeriodLabel(genus) ?? genus.taxonomy.map((t) => t.name).join(", ")}</dd>
-            <dt>Authority</dt>
-            <dd>{genus.author || "Unknown"}</dd>
-            {ageRange && (
-              <>
-                <dt>Age range</dt>
-                <dd>{ageRange}</dd>
-              </>
+      {/* Hero: a title-page masthead. The 3D viewer below owns the imagery and
+          provenance, so the hero stays purely typographic. */}
+      <header className="genus-hero">
+        <div className="genus-hero-inner">
+          <h1 className="genus-hero-title">{genus.post_title}</h1>
+          <dl className="genus-hero-meta">
+            <div className="genus-hero-fact">
+              <dt className="genus-meta-label">Authority</dt>
+              <dd className="genus-hero-authority">{genus.author || "not recorded"}</dd>
+            </div>
+            {period && (
+              <div className="genus-hero-fact">
+                <dt className="genus-meta-label">Period</dt>
+                <dd className="genus-hero-period">
+                  <span className="genus-period-mark" aria-hidden="true" />
+                  {period}
+                </dd>
+              </div>
             )}
           </dl>
-        </aside>
+        </div>
+      </header>
+
+      <div className="genus-body">
+        <section className="genus-overview" aria-labelledby="overview-heading">
+          <h2 id="overview-heading" className="genus-heading">
+            Overview
+          </h2>
+          <p className="genus-lead">{genus.post_content || genus.post_excerpt || overview}</p>
+        </section>
+
+        {models.length > 0 && (
+          <section className="genus-section" aria-labelledby="genus-model-heading">
+            <GenusModelViewer models={models} genusName={genus.post_title} />
+          </section>
+        )}
 
         {classification && (
-          <section className="genus-classification">
-            <h2>Classification</h2>
-            {classificationAbove.length > 0 && (
-              <p className="genus-classification-broad">
-                <span className="genus-classification-broad-label">Broader classification:</span>{" "}
-                {classificationAbove.map((node, i) => (
-                  <span key={`${node.rank}-${node.name}`}>
-                    {i > 0 && <span aria-hidden="true"> › </span>}
-                    {node.name}
-                  </span>
-                ))}
-              </p>
-            )}
-            <ol className="genus-classification-chain">
-              {classificationMain.map((node) => (
-                <li key={`${node.rank}-${node.name}`}>
-                  <Link href={`/genera?clade=${encodeURIComponent(node.name)}`}>
-                    <span className="genus-rank">{rankLabel(node.rank)}</span>
+          <section className="genus-section" aria-labelledby="classification-heading">
+            <h2 id="classification-heading" className="genus-heading">
+              Classification
+            </h2>
+            <ol className="genus-taxonomy" aria-label="Classification hierarchy">
+              {lineage.map((node) => (
+                <li key={`${node.rank}-${node.name}`} className="genus-taxonomy-row">
+                  <span className="genus-taxonomy-rank">{rankLabel(node.rank)}</span>
+                  <Link
+                    className="genus-taxonomy-name"
+                    href={`/genera?clade=${encodeURIComponent(node.name)}`}
+                  >
                     {node.name}
                   </Link>
                 </li>
               ))}
+              <li className="genus-taxonomy-row genus-taxonomy-row--current" aria-current="true">
+                <span className="genus-taxonomy-rank">Genus</span>
+                <span className="genus-taxonomy-name">{genus.post_title}</span>
+              </li>
             </ol>
-            <p className="genus-classification-source">
-              Source: {classification.source}
-              {classification.status ? ` (${classification.status})` : ""}
-            </p>
+            {classification.status && (
+              <p className="genus-taxonomic-note">
+                <span className="genus-taxonomic-note-label">Taxonomic note</span>
+                {classification.status}
+              </p>
+            )}
+            <p className="genus-source">Source: {classification.source}</p>
           </section>
         )}
 
         {fossilLocations.length > 0 && (
-          <GenusFossilSection
-            locations={fossilLocations}
-            genusName={genus.post_title}
-            activePeriods={activePeriods}
-            regions={regions}
-            initialHighlightMa={initialMa}
-          />
+          <section className="genus-section" aria-labelledby="fossil-heading">
+            <GenusFossilSection
+              locations={fossilLocations}
+              genusName={genus.post_title}
+              activePeriods={undefined}
+              regions={regions}
+              initialHighlightMa={initialMa}
+            />
+          </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }

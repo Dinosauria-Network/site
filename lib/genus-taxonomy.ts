@@ -335,49 +335,39 @@ const HEADLINE_GROUPS = new Set([
 ]);
 
 /**
- * Split a classification chain into the broad preamble (kingdom/phylum/class)
- * and the lineage that actually identifies the genus.
+ * The lineage worth showing on a genus page, from the group that identifies
+ * the animal down to its immediate parent.
  *
  * This is a dinosaur site: `Dinosauria → Theropoda → … → Tyrannosauridae` is
- * the part a reader came for, while `Animalia › Chordata › Reptilia` is
- * context — and the half-dozen nodes in between (Eureptilia, Diapsida,
- * Archosauromorpha, Crocopoda, Archosauriformes, Archosauria) are noise.
- * Presenting the chain as one flat list buries the interesting half.
+ * the part a reader came for. Kingdom/phylum/class ("Animalia › Chordata ›
+ * Reptilia") and the half-dozen nodes in between (Eureptilia, Diapsida,
+ * Archosauromorpha, Crocopoda, Archosauriformes, Archosauria) are dropped:
+ * they are identical on every page, add no ranking value, and bury the
+ * interesting half of the chain. The full chain stays in
+ * `meta.classification` (and JSON-LD carries `parentTaxon`), so nothing is
+ * lost — only the display is narrowed.
  */
-export function splitClassification(chain: ClassificationNode[]): {
-  /** Broad ranks, shown small and unlinked. */
-  above: ClassificationNode[];
-  /** The lineage from the headline group to the immediate parent. */
-  main: ClassificationNode[];
-} {
-  if (chain.length === 0) return { above: [], main: [] };
+export function classificationLineage(chain: ClassificationNode[]): ClassificationNode[] {
+  if (chain.length === 0) return [];
 
   // Deepest known group wins: `Dinosauria` for dinosaurs (including birds),
   // the closest named non-dinosaur group for everything else.
-  let split = -1;
   for (let i = chain.length - 1; i >= 0; i--) {
-    if (HEADLINE_GROUPS.has(chain[i].name)) {
-      split = i;
-      break;
-    }
-  }
-  if (split < 0) {
-    // No recognised group: keep the broad ranks as context and lead with
-    // whatever follows the class (e.g. a lone "Pseudosuchia › Suchia › …").
-    const classIndex = chain.findIndex((n) => n.rank === "class");
-    split = classIndex >= 0 ? classIndex + 1 : 0;
+    if (HEADLINE_GROUPS.has(chain[i].name)) return chain.slice(i);
   }
 
-  const above = chain
-    .slice(0, split)
-    .filter((n) => n.rank === "kingdom" || n.rank === "phylum" || n.rank === "class");
-  return { above, main: chain.slice(split) };
+  // No recognised group: lead with whatever follows the class (e.g. a lone
+  // "Pseudosuchia › Suchia › Teratosauridae").
+  const classIndex = chain.findIndex((n) => n.rank === "class");
+  return classIndex >= 0 ? chain.slice(classIndex + 1) : chain;
 }
 
 /**
- * Major clades worth offering as browse filters, in display order. Only
- * groups present in the data are returned, with the number of genera under
- * each (including nested clades).
+ * Major dinosaur clades worth offering as browse filters, in display order.
+ * Only groups present in the data are returned, with the number of genera
+ * under each (including nested clades). Non-dinosaur groups in the wider
+ * reptile dataset (pterosaurs, crocodylomorphs, squamates) are deliberately
+ * excluded: `/genera` is the dinosaur browse.
  */
 export const MAJOR_CLADES = [
   "Dinosauria",
@@ -393,10 +383,45 @@ export const MAJOR_CLADES = [
   "Marginocephalia",
   "Ceratopsia",
   "Pachycephalosauria",
-  "Pterosauria",
-  "Crocodylomorpha",
-  "Squamata",
 ] as const;
+
+/**
+ * Groups whose presence puts a genus in the dinosaur lineage: Dinosauromorpha
+ * and everything more derived (Dinosauriformes, Dinosauria), plus groups
+ * PBDB splits off differently but that are still dinosaurian or classic
+ * dinosauromorphs.
+ */
+const DINOSAUR_LINEAGE_GROUPS = new Set([
+  "Dinosauria",
+  "Dinosauromorpha",
+  "Dinosauriformes",
+  // Some theropodomorph dinosaurs have no Dinosauria node in their PBDB chain.
+  "Herrerasauria",
+  // Traditionally dinosauromorphs; PBDB now places them under Pterosauromorpha.
+  "Lagerpetidae",
+]);
+
+/**
+ * Out-of-lineage names whose affinities are genuinely contested and could
+ * still turn out to be dinosaurian/dinosauromorph (not just a crocodylomorph
+ * or other clearly non-dinosaur archosaur).
+ */
+const POSSIBLY_DINOSAURIAN = new Set([
+  "lukousaurus", // disputed theropod dinosaur vs. crocodylomorph
+]);
+
+/**
+ * True for the genera the site treats as dinosaurs: Dinosauromorpha and
+ * everything beyond it, plus possible dinosaurimorphs. Unclassified genera
+ * are kept because there is no evidence placing them outside the lineage and
+ * they are unresolved names from the dinosaur source list.
+ */
+export function isDinosaurLineage(genus: Genus): boolean {
+  const names = chainNames(genus);
+  if (names.length === 0) return true;
+  if (names.some((name) => DINOSAUR_LINEAGE_GROUPS.has(name))) return true;
+  return POSSIBLY_DINOSAURIAN.has(genus.post_name);
+}
 
 /** Count genera per major clade (only clades with at least one genus). */
 export function countGeneraByClade(genera: Genus[]): { name: string; count: number }[] {

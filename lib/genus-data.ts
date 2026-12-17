@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { ScrapedMeta, scrapeArticleMeta } from "./article-scraper";
-import { chainNames } from "./genus-taxonomy";
+import { chainNames, isDinosaurLineage } from "./genus-taxonomy";
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from "./site";
 
 const faviconCache = new Map<string, string>();
@@ -166,9 +166,18 @@ export function getGenusBySlug(slug: string): Genus | null {
   return genera.find((g) => g.post_name === slug) ?? null;
 }
 
+/**
+ * Genera offered by the /genera browse: Dinosauromorpha and beyond, plus
+ * plausible dinosaurimorphs (see isDinosaurLineage). Genus detail pages,
+ * search and the API still read getAllGenera().
+ */
+export function getBrowseGenera(): Genus[] {
+  return getAllGenera().filter(isDinosaurLineage);
+}
+
 export function getGeneraByPeriod(periodSlug: string): Genus[] {
   const label = slugToPeriodName(periodSlug).toLowerCase();
-  const all = getAllGenera();
+  const all = getBrowseGenera();
   const withLocations = all.filter((g) => (g.meta?.fossilLocations?.length ?? 0) > 0);
   const byLabel = withLocations.filter((g) => (getGenusPeriodLabel(g) ?? "").toLowerCase() === label);
   if (byLabel.length > 0) return byLabel;
@@ -210,7 +219,7 @@ function slugToPeriodName(slug: string): string {
 }
 
 export function getUniquePeriods(): TaxonomyTerm[] {
-  const genera = getAllGenera();
+  const genera = getBrowseGenera();
   const seen = new Set<string>();
   const terms: TaxonomyTerm[] = [];
   for (const genus of genera) {
@@ -232,7 +241,7 @@ export function getUniquePeriods(): TaxonomyTerm[] {
 export function getGeneraByClade(clade: string): Genus[] {
   const wanted = clade.trim().toLowerCase();
   if (!wanted) return [];
-  return getAllGenera().filter((genus) =>
+  return getBrowseGenera().filter((genus) =>
     chainNames(genus).some((name) => name.toLowerCase() === wanted),
   );
 }

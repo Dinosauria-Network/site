@@ -58,9 +58,14 @@ export default function GenusFossilSection({
     setHighlightMa(range ? (range[0] + range[1]) / 2 : undefined);
   }, []);
 
+  const totalOccurrences =
+    regions?.totalOccurrences ?? locations.reduce((n, loc) => n + (loc.count ?? 1), 0);
+
   return (
-    <section className="genus-fossil-section" aria-labelledby="fossil-heading">
-      <h2 id="fossil-heading">Where fossils have been found</h2>
+    <div className="genus-fossil-section">
+      <h2 id="fossil-heading" className="genus-heading">
+        Where fossils have been found
+      </h2>
       <p className="genus-fossil-note">
         Occurrence localities from the{" "}
         <a
@@ -90,29 +95,36 @@ export default function GenusFossilSection({
         onHighlightAge={handleHighlightAge}
       />
 
-      {regions && (
-        <>
-          <p className="genus-fossil-summary">
-            {regions.totalOccurrences.toLocaleString("en-US")}{" "}
-            {regions.totalOccurrences === 1 ? "occurrence" : "occurrences"} in the database, most
-            reported from:
+      {regions && regions.shown.length > 0 && (
+        <div className="genus-regions">
+          <h3 className="genus-subheading">Most reported regions</h3>
+          <p className="genus-regions-summary">
+            {totalOccurrences.toLocaleString("en-US")}{" "}
+            {totalOccurrences === 1 ? "occurrence" : "occurrences"} in the database, most reported
+            from:
           </p>
-          <ul className="genus-fossil-list">
+          <ul className="genus-region-list">
             {regions.shown.map(([region, count]) => (
               <li key={region}>
-                {region}
-                {count > 1 ? ` (${count} occurrences)` : ""}
+                <span className="genus-region-name">{region}</span>
+                <span className="genus-region-leader" aria-hidden="true" />
+                <span
+                  className="genus-region-count"
+                  aria-label={`${count} ${count === 1 ? "occurrence" : "occurrences"}`}
+                >
+                  {count.toLocaleString("en-US")}
+                </span>
               </li>
             ))}
-            {regions.hiddenRegions > 0 && (
-              <li className="genus-fossil-more">
-                +{regions.hiddenRegions} more{" "}
-                {regions.hiddenRegions === 1 ? "region" : "regions"} on the map
-              </li>
-            )}
           </ul>
-        </>
+          {regions.hiddenRegions > 0 && (
+            <p className="genus-regions-more">
+              +{regions.hiddenRegions} more {regions.hiddenRegions === 1 ? "region" : "regions"} on
+              the map
+            </p>
+          )}
+        </div>
       )}
-    </section>
+    </div>
   );
 }

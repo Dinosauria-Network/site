@@ -7,8 +7,9 @@ import {
   getClassification,
   getImmediateParent,
   isPlausibleClassification,
+  isDinosaurLineage,
   rankLabel,
-  splitClassification,
+  classificationLineage,
   type PbdbTaxonRecord,
 } from "../lib/genus-taxonomy";
 import type { Genus } from "../lib/genus-data";
@@ -225,17 +226,18 @@ describe("getClassification / getImmediateParent", () => {
   });
 });
 
-describe("splitClassification", () => {
-  it("leads with Dinosauria and demotes the vertebrate preamble", () => {
-    const { above, main } = splitClassification(buildClassificationChain(T_REX_CHAIN));
-    expect(above.map((n) => n.name)).toEqual(["Animalia", "Chordata", "Reptilia"]);
-    expect(main[0].name).toBe("Dinosauria");
-    expect(main.map((n) => n.name)).toContain("Tyrannosauridae");
-    expect(main.map((n) => n.name)).not.toContain("Chordata");
+describe("classificationLineage", () => {
+  it("starts at Dinosauria and drops the vertebrate preamble", () => {
+    const lineage = classificationLineage(buildClassificationChain(T_REX_CHAIN));
+    expect(lineage[0].name).toBe("Dinosauria");
+    expect(lineage.map((n) => n.name)).toContain("Tyrannosauridae");
+    for (const dropped of ["Animalia", "Chordata", "Reptilia", "Diapsida", "Archosauria"]) {
+      expect(lineage.map((n) => n.name)).not.toContain(dropped);
+    }
   });
 
-  it("uses the non-dinosaur group as the headline group too", () => {
-    const { above, main } = splitClassification(
+  it("uses the deepest known group for non-dinosaurs", () => {
+    const croc = classificationLineage(
       buildClassificationChain([
         rec("Animalia", 23),
         rec("Chordata", 20),
@@ -245,25 +247,40 @@ describe("splitClassification", () => {
         rec("Macelognathus", 5),
       ]),
     );
-    expect(above.map((n) => n.name)).toEqual(["Animalia", "Chordata", "Reptilia"]);
-    expect(main[0].name).toBe("Crocodylomorpha");
+    expect(croc.map((n) => n.name)).toEqual(["Crocodylomorpha", "Crocodyliformes"]);
   });
 
-  it("falls back to just after the class when no major group is recognised", () => {
-    const { above, main } = splitClassification(buildClassificationChain([
+  it("does not let a bird collapse to Aves alone", () => {
+    const bird = classificationLineage(
+      buildClassificationChain([
+        rec("Animalia", 23),
+        rec("Chordata", 20),
+        rec("Reptilia", 17),
+        rec("Dinosauria", 25),
+        rec("Theropoda", 25),
+        rec("Paraves", 25),
+        rec("Aves", 17),
+        rec("Jeholornis", 5),
+      ]),
+    );
+    expect(bird[0].name).toBe("Dinosauria");
+    expect(bird.map((n) => n.name)).toContain("Aves");
+  });
+
+  it("falls back to everything after the class when no group is recognised", () => {
+    const lineage = classificationLineage(buildClassificationChain([
       rec("Animalia", 23),
       rec("Chordata", 20),
       rec("Reptilia", 17),
-      rec("Archosauromorpha", 25),
-      rec("Crocopoda", 25),
-      rec("Zanclodon", 5),
+      rec("Pseudosuchia", 25),
+      rec("Suchia", 25),
+      rec("Zatomus", 5),
     ]));
-    expect(above.map((n) => n.name)).toEqual(["Animalia", "Chordata", "Reptilia"]);
-    expect(main.map((n) => n.name)).toEqual(["Archosauromorpha", "Crocopoda"]);
+    expect(lineage.map((n) => n.name)).toEqual(["Pseudosuchia", "Suchia"]);
   });
 
-  it("keeps everything visible for an empty chain", () => {
-    expect(splitClassification([])).toEqual({ above: [], main: [] });
+  it("returns nothing for an empty chain", () => {
+    expect(classificationLineage([])).toEqual([]);
   });
 });
 
@@ -286,6 +303,32 @@ describe("countGeneraByClade", () => {
     expect(byName.Ornithopoda).toBe(1);
     expect(byName.Pterosauria).toBeUndefined();
   });
+
+  it("never offers non-dinosaur clades as filters", () => {
+    const counts = countGeneraByClade([
+      genusWith([
+        rec("Animalia", 23),
+        rec("Reptilia", 17),
+        rec("Archosauria", 25),
+        rec("Pseudosuchia", 25),
+        rec("Crocodylomorpha", 25),
+        rec("Kemkemia", 5),
+      ]),
+      genusWith([
+        rec("Animalia", 23),
+        rec("Reptilia", 17),
+        rec("Pterosauria", 25),
+        rec("Pteranodon", 5),
+      ]),
+      genusWith([
+        rec("Animalia", 23),
+        rec("Reptilia", 17),
+        rec("Squamata", 25),
+        rec("Mosasaurus", 5),
+      ]),
+    ]);
+    expect(counts).toEqual([]);
+  });
 });
 
 describe("rankLabel", () => {
@@ -293,5 +336,89 @@ describe("rankLabel", () => {
     expect(rankLabel("kingdom")).toBe("Kingdom");
     expect(rankLabel("subfamily")).toBe("Subfamily");
     expect(rankLabel("clade")).toBe("Clade");
+  });
+});
+
+describe("isDinosaurLineage", () => {
+  const withChain = (chain: PbdbTaxonRecord[], post_name = "testgenus") =>
+    genusWith(chain, { post_name });
+
+  it("includes Dinosauromorpha and everything beyond it", () => {
+    expect(isDinosaurLineage(withChain(T_REX_CHAIN))).toBe(true);
+    expect(
+      isDinosaurLineage(
+        withChain([
+          rec("Animalia", 23),
+          rec("Reptilia", 17),
+          rec("Archosauria", 25),
+          rec("Ornithodira", 25),
+          rec("Dinosauromorpha", 25),
+          rec("Dinosauriformes", 25),
+          rec("Marasuchus", 5),
+        ]),
+      ),
+    ).toBe(true);
+  });
+
+  it("includes close dinosaurian groups PBDB files elsewhere", () => {
+    expect(
+      isDinosaurLineage(
+        withChain([
+          rec("Animalia", 23),
+          rec("Reptilia", 17),
+          rec("Archosauria", 25),
+          rec("Theropodomorpha", 25),
+          rec("Herrerasauria", 25),
+          rec("Caseosaurus", 5),
+        ]),
+      ),
+    ).toBe(true);
+    expect(
+      isDinosaurLineage(
+        withChain([
+          rec("Animalia", 23),
+          rec("Reptilia", 17),
+          rec("Archosauria", 25),
+          rec("Ornithodira", 25),
+          rec("Pterosauromorpha", 25),
+          rec("Lagerpetidae", 25),
+          rec("Dromomeron", 5),
+        ]),
+      ),
+    ).toBe(true);
+  });
+
+  it("excludes definite non-dinosaurs outside the lineage", () => {
+    expect(
+      isDinosaurLineage(
+        withChain([
+          rec("Animalia", 23),
+          rec("Reptilia", 17),
+          rec("Archosauria", 25),
+          rec("Pseudosuchia", 25),
+          rec("Crocodylomorpha", 25),
+          rec("Macelognathus", 5),
+        ]),
+      ),
+    ).toBe(false);
+  });
+
+  it("keeps contested possible dinosaurimorphs and unclassified names", () => {
+    expect(
+      isDinosaurLineage(
+        withChain(
+          [
+            rec("Animalia", 23),
+            rec("Reptilia", 17),
+            rec("Archosauria", 25),
+            rec("Pseudosuchia", 25),
+            rec("Crocodylomorpha", 25),
+            rec("Lukousaurus", 5),
+          ],
+          "lukousaurus",
+        ),
+      ),
+    ).toBe(true);
+    expect(isDinosaurLineage(genusWith(null, { post_name: "newgenus" }))).toBe(true);
   });
 });

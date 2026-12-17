@@ -1647,307 +1647,6 @@ picture {
   font-style: italic;
 }
 
-.genus-page {
-  padding: 1rem 0;
-}
-
-.genus-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .genus-content {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 2rem;
-  }
-}
-
-.genus-meta dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.5rem;
-}
-
-.genus-meta dt {
-  font-weight: 700;
-}
-
-.genus-meta dd {
-  margin: 0;
-}
-
-.genus-classification {
-  grid-column: 1 / -1;
-  padding-top: 1.5rem;
-  border-top: 1px solid #d8d5ce;
-}
-
-.genus-classification h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.25rem;
-}
-
-/* Kingdom/phylum/class preamble — context, not the headline. Deliberately
-   unlinked: the site-wide link belongs on Dinosauria etc., not on a page that
-   lists every genus in the database. */
-.genus-classification-broad {
-  margin: 0 0 0.7rem;
-  color: #8a877f;
-  font-size: 0.82rem;
-}
-
-.genus-classification-broad-label {
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 0.72rem;
-}
-
-.genus-classification-chain {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0.3rem 0.35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.genus-classification-chain > li {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
-.genus-classification-chain > li + li::before {
-  content: "›";
-  color: #b0aca3;
-}
-
-.genus-classification-chain a {
-  display: inline-flex;
-  flex-direction: column;
-  padding: 0.25rem 0.5rem;
-  border: 1px solid #d8d5ce;
-  border-radius: 4px;
-  background: #faf9f6;
-  line-height: 1.15;
-  text-decoration: none;
-}
-
-.genus-classification-chain a:hover,
-.genus-classification-chain a:focus-visible {
-  border-color: #8a877f;
-  background: #f2f0ea;
-}
-
-/* The first chip is the group the genus is actually known for on this site
-   (Dinosauria, or Pterosauria / Crocodylomorpha for the non-dinosaurs). */
-.genus-classification-chain > li:first-child a {
-  border-color: #b8b6ad;
-  font-weight: 700;
-}
-
-.genus-rank {
-  color: #8a877f;
-  font-size: 0.62rem;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.genus-classification-source {
-  margin: 0.9rem 0 0;
-  color: #666;
-  font-size: 0.85rem;
-}
-
-.genus-subtitle {
-  color: #666;
-  font-size: 0.9rem;
-}
-
-.genus-fossil-section {
-  grid-column: 1 / -1;
-  padding-top: 1.5rem;
-  border-top: 1px solid #d8d5ce;
-}
-
-.genus-fossil-section h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.25rem;
-}
-
-.genus-fossil-note {
-  margin: 0 0 0.9rem;
-  color: #666;
-  font-size: 0.9rem;
-}
-
-.genus-fossil-map {
-  position: relative;
-  width: 100%;
-  height: 380px;
-  border: 1px solid #c9c6bd;
-  background: #e9e6de;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.genus-fossil-map-controls {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  z-index: 1;
-}
-
-.genus-fossil-map-btn {
-  width: 32px;
-  height: 32px;
-  border: 1px solid #808080;
-  background: #f4f1e8;
-  color: #2f271d;
-  font-size: 1.1rem;
-  line-height: 1;
-  cursor: pointer;
-  border-radius: 4px;
-}
-
-.genus-fossil-map-btn:hover:not(:disabled) {
-  background: #e9e6de;
-}
-
-.genus-fossil-map-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.genus-fossil-map svg:focus {
-  outline: 2px solid #2f271d;
-  outline-offset: -2px;
-}
-
-.genus-fossil-map-loading,
-.genus-fossil-map-error {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  margin: 0;
-  color: #555;
-  font-size: 0.9rem;
-}
-
-.genus-fossil-map-tooltip {
-  position: absolute;
-  pointer-events: none;
-  z-index: 5;
-  background: #ffffff;
-  border: 1px solid #2f271d;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border-radius: 4px;
-  padding: 6px 10px;
-  font-size: 0.8rem;
-  line-height: 1.35;
-  color: #2f271d;
-  max-width: 240px;
-  text-align: center;
-}
-
-.genus-fossil-map-tooltip-place {
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: #111;
-}
-
-.genus-fossil-map-tooltip-count {
-  color: #666;
-  font-size: 0.75rem;
-}
-
-.genus-fossil-map-tooltip-time {
-  margin-top: 3px;
-  font-size: 0.75rem;
-  color: #444;
-  border-top: 1px solid #eee;
-  padding-top: 2px;
-}
-
-.genus-fossil-map-scroll-hint {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(47, 39, 29, 0.92);
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  pointer-events: none;
-  z-index: 10;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  animation: fadeIn 0.15s ease-out;
-}
-
-.genus-fossil-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.25rem;
-  margin: 0.9rem 0 0;
-  padding-left: 1.1rem;
-  font-size: 0.9rem;
-  color: #444;
-}
-
-.genus-fossil-summary {
-  margin: 0.9rem 0 0;
-  color: #444;
-  font-size: 0.9rem;
-}
-
-.genus-geotime {
-  padding-top: 1rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Match the map: fill the content column, scale height by aspect ratio. */
-.genus-geotime-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-width: 480px;
-}
-
-@media (min-width: 520px) {
-  .genus-geotime-svg {
-    min-width: unset;
-  }
-}
-
-.genus-geotime-title {
-  margin: 0 0 0.5rem;
-  font-size: 1.05rem;
-}
-
-.genus-geotime-note {
-  margin: 0.4rem 0 0;
-  color: #555;
-  font-size: 0.85rem;
-}
-
-@media (max-width: 700px) {
-  .genus-fossil-map {
-    height: 300px;
-  }
-}
-
 .genus-not-found {
   text-align: center;
   padding: 2rem 0;
@@ -2296,4 +1995,519 @@ picture {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+}
+
+/* ===========================================================================
+   Genus page — natural-history plate template
+   A flat, print-inspired treatment (not a card dashboard): Vollkorn
+   everywhere, 2px groove rules matching the home page, square edges, italic
+   catalog labels, dotted leaders. One type scale and one spacing scale for the whole
+   template. Scoped under .genus-page.
+   =========================================================================== */
+
+.genus-page {
+  /* Palette */
+  --paper: #f8f5ec;
+  --paper-deep: #f1ecdf;
+  --ink: #1a1612;
+  --ink-soft: #3a322a;
+  --ink-muted: #6b6257;
+  --rule: #d5cfc0;
+  --rule-soft: #e7e1d4;
+  --rule-strong: #b8b0a0;
+  --groove: #e7e6e3;
+  --accent: #8f3f2a;
+
+  /* Type scale */
+  --step--2: 0.74rem;
+  --step--1: 0.86rem;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-hero: clamp(2.3rem, 5vw + 0.5rem, 4.25rem);
+
+  /* Spacing scale (0.25rem base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.75rem;
+  --space-8: 3.5rem;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  text-shadow: none;
+}
+
+.genus-page *,
+.genus-page *::before,
+.genus-page *::after {
+  box-sizing: border-box;
+}
+
+.genus-page a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+.genus-page :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Shared headings ------------------------------------------------------- */
+
+.genus-heading {
+  margin: 0 0 var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px groove var(--groove);
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.genus-subheading {
+  margin: 0 0 var(--space-1);
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.genus-section {
+  padding-top: var(--space-5);
+  border-top: 2px groove var(--groove);
+}
+
+/* --- Hero ------------------------------------------------------------------ */
+
+.genus-hero {
+  padding: var(--space-7) var(--space-4) var(--space-6);
+  border-bottom: 2px groove var(--groove);
+  text-align: center;
+}
+
+.genus-hero-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.genus-hero-title {
+  margin: 0;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: var(--step-hero);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.genus-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0 0;
+}
+
+.genus-hero-fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.genus-hero-fact dd {
+  margin: 0;
+}
+
+.genus-meta-label {
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.genus-hero-authority {
+  font-style: italic;
+  color: var(--ink);
+}
+
+.genus-hero-period {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+}
+
+.genus-period-mark {
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1px solid rgba(26, 22, 18, 0.35);
+  background: var(--period-color, #8a877f);
+}
+
+@media (min-width: 900px) {
+  .genus-hero {
+    padding: var(--space-8) var(--space-6) var(--space-7);
+  }
+}
+
+/* --- Body ------------------------------------------------------------------ */
+
+.genus-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+
+@media (min-width: 900px) {
+  .genus-body {
+    gap: var(--space-7);
+    padding: var(--space-7) var(--space-7) var(--space-8);
+  }
+}
+
+/* --- Overview -------------------------------------------------------------- */
+
+.genus-overview {
+  min-width: 0;
+}
+
+.genus-lead {
+  max-width: 68ch;
+  margin: 0;
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: var(--step-1);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* --- Classification ledger ------------------------------------------------- */
+
+.genus-taxonomy {
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px groove var(--groove);
+}
+
+.genus-taxonomy-row {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 2px groove var(--groove);
+}
+
+.genus-taxonomy-rank {
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.genus-taxonomy-name {
+  justify-self: start;
+  font-size: var(--step-0);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.genus-taxonomy-name {
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+a.genus-taxonomy-name:hover {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.genus-taxonomy-row--current {
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--accent);
+}
+
+.genus-taxonomy-row--current .genus-taxonomy-name {
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: var(--step-0);
+}
+
+.genus-taxonomic-note {
+  max-width: 720px;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--accent);
+  font-size: var(--step--1);
+  color: #5a3224;
+}
+
+.genus-taxonomic-note-label {
+  margin-right: 0.45rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.genus-source {
+  margin: var(--space-3) 0 0;
+  font-size: var(--step--2);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 520px) {
+  .genus-taxonomy-row {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+/* --- Fossil distribution --------------------------------------------------- */
+
+.genus-fossil-section .genus-heading {
+  margin-bottom: var(--space-2);
+}
+
+.genus-fossil-note {
+  margin: 0 0 var(--space-4);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+.genus-fossil-map {
+  position: relative;
+  width: 100%;
+  height: min(54vw, 460px);
+  min-height: 300px;
+  border: 2px groove var(--groove);
+  z-index: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .genus-fossil-map {
+    height: 320px;
+  }
+}
+
+.genus-fossil-map-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1;
+}
+
+.genus-fossil-map-btn {
+  width: 44px;
+  height: 44px;
+  border: 2px groove var(--groove);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.genus-fossil-map-btn:hover:not(:disabled) {
+  background: var(--paper-deep);
+  border-color: var(--ink-muted);
+}
+
+.genus-fossil-map-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.genus-fossil-map-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.genus-fossil-map svg:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.genus-fossil-map-loading,
+.genus-fossil-map-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.genus-fossil-map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  max-width: 240px;
+  padding: 6px 9px;
+  border: 2px groove var(--groove);
+  border-radius: 0;
+  background: var(--paper);
+  font-size: var(--step--2);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.genus-fossil-map-tooltip-place {
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: var(--step--1);
+  color: var(--ink);
+}
+
+.genus-fossil-map-tooltip-count {
+  color: var(--ink-muted);
+}
+
+.genus-fossil-map-tooltip-time {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.genus-fossil-map-scroll-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  padding: 6px 12px;
+  border-radius: 0;
+  background: rgba(26, 22, 18, 0.92);
+  color: var(--paper);
+  font-size: var(--step--1);
+  pointer-events: none;
+  animation: fadeIn 0.15s ease-out;
+}
+
+/* --- Geologic time scale --------------------------------------------------- */
+
+.genus-geotime {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 2px groove var(--groove);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.genus-geotime-title {
+  margin: 0 0 var(--space-3);
+  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.genus-geotime-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 520px;
+}
+
+@media (min-width: 560px) {
+  .genus-geotime-svg {
+    min-width: unset;
+  }
+}
+
+.genus-geotime-note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+/* --- Most reported regions (dotted-leader ledger) -------------------------- */
+
+.genus-regions {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 2px groove var(--groove);
+}
+
+.genus-regions-summary {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+.genus-region-list {
+  max-width: 780px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .genus-region-list {
+    column-count: 2;
+    column-gap: var(--space-6);
+  }
+}
+
+.genus-region-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  font-size: var(--step--1);
+  break-inside: avoid;
+}
+
+.genus-region-name {
+  color: var(--ink);
+}
+
+.genus-region-leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1px dotted var(--rule-strong);
+}
+
+.genus-region-count {
+  font-size: var(--step--2);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.genus-regions-more {
+  margin: var(--space-2) 0 0;
+  font-size: var(--step--2);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genus-page * {
+    transition: none !important;
+  }
 }
