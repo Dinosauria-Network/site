@@ -16,12 +16,23 @@ const nextConfig: NextConfig = {
   sassOptions: {
     additionalData: `$chalk: #e7e6e3;`,
   },
-  // Two genus slugs were misspelled in the WordPress import ("geminirapter",
-  // "sauoplites") and corrected in 2026-12; keep old links working.
+  // Legacy genus slugs from the WordPress import: two misspellings
+  // ("geminirapter", "sauoplites") were corrected in 2026-12 and nine
+  // duplicate misspelled records were merged into their correct entries.
+  // Keep old links working.
   async redirects() {
     return [
       { source: "/genus/geminirapter", destination: "/genus/geminiraptor", permanent: true },
       { source: "/genus/sauoplites", destination: "/genus/sauroplites", permanent: true },
+      { source: "/genus/cities", destination: "/genus/citipes", permanent: true },
+      { source: "/genus/boatianmansaurus", destination: "/genus/baotianmansaurus", permanent: true },
+      { source: "/genus/cedarestes", destination: "/genus/cedrorestes", permanent: true },
+      { source: "/genus/elalphrosaurus", destination: "/genus/elaphrosaurus", permanent: true },
+      { source: "/genus/laellynasaurua", destination: "/genus/leaellynasaura", permanent: true },
+      { source: "/genus/muyenlensaurus", destination: "/genus/muyelensaurus", permanent: true },
+      { source: "/genus/ninningosaurus", destination: "/genus/nanningosaurus", permanent: true },
+      { source: "/genus/psittocosaurus", destination: "/genus/psittacosaurus", permanent: true },
+      { source: "/genus/shanzhouraptor", destination: "/genus/shenzhouraptor", permanent: true },
     ];
   },
 };

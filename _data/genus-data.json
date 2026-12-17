@@ -2031,21 +2031,6 @@
         }
       },
       {
-        "post_name": "cities",
-        "post_title": "Cities",
-        "post_date": "2020",
-        "author": "Funston",
-        "taxonomy": [
-          {
-            "name": "Late Cretaceous",
-            "slug": "late-cretaceous",
-            "taxonomy": "geological_time"
-          }
-        ],
-        "post_type": "genus",
-        "meta": {}
-      },
-      {
         "post_name": "dineobellator",
         "post_title": "Dineobellator",
         "post_date": "2020",
@@ -18035,21 +18020,6 @@
         }
       },
       {
-        "post_name": "boatianmansaurus",
-        "post_title": "Boatianmansaurus",
-        "post_date": "2009",
-        "author": "Zhang et al.",
-        "taxonomy": [
-          {
-            "name": "Early Cretaceous",
-            "slug": "early-cretaceous",
-            "taxonomy": "geological_time"
-          }
-        ],
-        "post_type": "genus",
-        "meta": {}
-      },
-      {
         "post_name": "barrosasaurus",
         "post_title": "Barrosasaurus",
         "post_date": "2009",
@@ -21355,36 +21325,6 @@
         }
       },
       {
-        "post_name": "muyenlensaurus",
-        "post_title": "Muyenlensaurus",
-        "post_date": "2007",
-        "author": "Calvo, González Riga & Porfiri",
-        "taxonomy": [
-          {
-            "name": "Early Cretaceous",
-            "slug": "early-cretaceous",
-            "taxonomy": "geological_time"
-          }
-        ],
-        "post_type": "genus",
-        "meta": {}
-      },
-      {
-        "post_name": "ninningosaurus",
-        "post_title": "Ninningosaurus",
-        "post_date": "2007",
-        "author": "Mo et al.",
-        "taxonomy": [
-          {
-            "name": "Early Cretaceous",
-            "slug": "early-cretaceous",
-            "taxonomy": "geological_time"
-          }
-        ],
-        "post_type": "genus",
-        "meta": {}
-      },
-      {
         "post_name": "nedoceratops",
         "post_title": "Nedoceratops",
         "post_date": "2007",
@@ -22743,21 +22683,6 @@
           ],
           "fossilSource": "Paleobiology Database"
         }
-      },
-      {
-        "post_name": "cedarestes",
-        "post_title": "Cedarestes",
-        "post_date": "2006",
-        "author": "Gilpin, DiCroce & Carpenter",
-        "taxonomy": [
-          {
-            "name": "Early Cretaceous",
-            "slug": "early-cretaceous",
-            "taxonomy": "geological_time"
-          }
-        ],
-        "post_type": "genus",
-        "meta": {}
       },
       {
         "post_name": "dracorex",
@@ -28763,21 +28688,6 @@
           ],
           "fossilSource": "Paleobiology Database"
         }
-      },
-      {
-        "post_name": "shanzhouraptor",
-        "post_title": "Shanzhouraptor",
-        "post_date": "2002",
-        "author": "Ji et al.",
-        "taxonomy": [
-          {
-            "name": "Early Cretaceous",
-            "slug": "early-cretaceous",
-            "taxonomy": "geological_time"
-          }
-        ],
-        "post_type": "genus",
-        "meta": {}
       },
       {
         "post_name": "sinovenator",
@@ -38331,21 +38241,6 @@
           ],
           "fossilSource": "Paleobiology Database"
         }
-      },
-      {
-        "post_name": "laellynasaurua",
-        "post_title": "Laellynasaurua",
-        "post_date": "1989",
-        "author": "Rich & Vickers-Rich",
-        "taxonomy": [
-          {
-            "name": "Early Cretaceous",
-            "slug": "early-cretaceous",
-            "taxonomy": "geological_time"
-          }
-        ],
-        "post_type": "genus",
-        "meta": {}
       },
       {
         "post_name": "turanoceratops",
@@ -55085,21 +54980,6 @@
         }
       },
       {
-        "post_name": "psittocosaurus",
-        "post_title": "Psittocosaurus",
-        "post_date": "1923",
-        "author": "Osborn",
-        "taxonomy": [
-          {
-            "name": "Early Cretaceous",
-            "slug": "early-cretaceous",
-            "taxonomy": "geological_time"
-          }
-        ],
-        "post_type": "genus",
-        "meta": {}
-      },
-      {
         "post_name": "thecocoelurus",
         "post_title": "Thecocoelurus",
         "post_date": "1923",
@@ -55961,21 +55841,6 @@
           ],
           "fossilSource": "Paleobiology Database"
         }
-      },
-      {
-        "post_name": "elalphrosaurus",
-        "post_title": "Elalphrosaurus",
-        "post_date": "1920",
-        "author": "Janensch",
-        "taxonomy": [
-          {
-            "name": "Early Cretaceous",
-            "slug": "early-cretaceous",
-            "taxonomy": "geological_time"
-          }
-        ],
-        "post_type": "genus",
-        "meta": {}
       },
       {
         "post_name": "eucnemesaurus",
