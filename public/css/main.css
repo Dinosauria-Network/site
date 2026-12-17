@@ -1999,10 +1999,10 @@ picture {
 
 /* ===========================================================================
    Genus page — natural-history plate template
-   A flat, print-inspired treatment (not a card dashboard): warm paper sheet,
-   Vollkorn everywhere, hairline and double rules, square edges, italic
-   catalog labels, dotted leaders. One type scale and one spacing scale for
-   the whole template. Scoped under .genus-page.
+   A flat, print-inspired treatment (not a card dashboard): Vollkorn
+   everywhere, single hairline rules, square edges, italic catalog labels,
+   dotted leaders. One type scale and one spacing scale for the whole
+   template. Scoped under .genus-page.
    =========================================================================== */
 
 .genus-page {
@@ -2042,8 +2042,6 @@ picture {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0;
-  border: 1px solid var(--rule-strong);
-  background: var(--paper);
   color: var(--ink-soft);
   font-size: var(--step-0);
   line-height: 1.65;
@@ -2090,16 +2088,14 @@ picture {
 
 .genus-section {
   padding-top: var(--space-5);
-  border-top: 3px double var(--rule-strong);
+  border-top: 1px solid var(--rule);
 }
 
 /* --- Hero ------------------------------------------------------------------ */
 
 .genus-hero {
   padding: var(--space-7) var(--space-4) var(--space-6);
-  border-top: 4px solid var(--period-color, var(--rule-strong));
-  border-bottom: 3px double var(--rule-strong);
-  background: var(--paper-deep);
+  border-bottom: 1px solid var(--rule);
   text-align: center;
 }
 
@@ -2245,7 +2241,6 @@ a.genus-taxonomy-name:hover {
 .genus-taxonomy-row--current {
   padding-left: var(--space-2);
   border-left: 3px solid var(--accent);
-  background: var(--paper-deep);
 }
 
 .genus-taxonomy-row--current .genus-taxonomy-name {
@@ -2260,7 +2255,6 @@ a.genus-taxonomy-name:hover {
   margin: var(--space-4) 0 0;
   padding: var(--space-2) var(--space-3);
   border-left: 3px solid var(--accent);
-  background: var(--paper-deep);
   font-size: var(--step--1);
   color: #5a3224;
 }
@@ -2302,7 +2296,6 @@ a.genus-taxonomy-name:hover {
   height: min(54vw, 460px);
   min-height: 300px;
   border: 1px solid var(--rule-strong);
-  background: #ebe7dd;
   z-index: 0;
   overflow: hidden;
 }
