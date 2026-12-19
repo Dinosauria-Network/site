@@ -61,6 +61,12 @@ const CACHE_VERSION = 3;
 const DATA_PATH = path.join(process.cwd(), '_data', 'genus-data.json');
 const OUT_PATH = path.join(process.cwd(), '_data', 'genus-taxonomy.json');
 const CACHE_PATH = path.join(process.cwd(), '_data', 'pbdb-taxonomy-cache.json');
+/**
+ * Curated classification corrections keyed by slug. Applied after the PBDB
+ * cache when writing the sidecar so reruns never revert a reviewed fix
+ * (e.g. Micropachycephalosaurus → Pachycephalosauria per Fonseca et al. 2024).
+ */
+const OVERRIDES_PATH = path.join(process.cwd(), '_data', 'genus-taxonomy-overrides.json');
 
 interface GenusEntry {
   post_name?: string;
@@ -111,6 +117,15 @@ function readCache(): Cache {
 
 function writeCache(cache: Cache) {
   fs.writeFileSync(CACHE_PATH, JSON.stringify(cache));
+}
+
+function readOverrides(): Record<string, GenusClassification> {
+  try {
+    const raw = JSON.parse(fs.readFileSync(OVERRIDES_PATH, 'utf-8'));
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch {
+    return {};
+  }
 }
 
 /** Fetch the PBDB parent chain for one genus. Throws on transport failure. */
@@ -246,18 +261,27 @@ async function main() {
 
 /** Build _data/genus-taxonomy.json from the cache, keyed by slug. */
 function writeSidecar(genera: GenusEntry[], cache: Cache) {
+  const overrides = readOverrides();
   const out: Record<string, GenusClassification> = {};
   for (const genus of genera) {
-    const entry = cache[genus.post_title as string];
-    if (!entry?.chain?.length) continue;
     const slug = genus.post_name;
     if (!slug) continue;
+    if (overrides[slug]) {
+      out[slug] = overrides[slug];
+      continue;
+    }
+    const entry = cache[genus.post_title as string];
+    if (!entry?.chain?.length) continue;
     out[slug] = {
       source: 'Paleobiology Database',
       ...(entry.matchedName ? { matchedName: entry.matchedName } : {}),
       ...(entry.status ? { status: entry.status } : {}),
       chain: entry.chain,
     };
+  }
+  // Curated entries for names PBDB does not index (e.g. 2026 descriptions).
+  for (const [slug, override] of Object.entries(overrides)) {
+    if (!out[slug]) out[slug] = override;
   }
   // Compact one-line JSON: ~1.4 MB, and one stable line per run in diffs.
   fs.writeFileSync(OUT_PATH, JSON.stringify(out) + '\n');

@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
+  buildFieldGuide,
   buildGenusIntro,
+  buildGenusIntroSentences,
   buildGenusOverview,
   buildGenusMetaDescription,
   formatAgeRange,
@@ -204,5 +206,81 @@ describe("buildGenusMetaDescription", () => {
     // No partial final word: the char before the ellipsis is not a space
     // and the truncated text is a prefix of the full intro.
     expect(buildGenusIntro(g).startsWith(meta.slice(0, -1))).toBe(true);
+  });
+});
+
+describe("buildGenusIntroSentences", () => {
+  it("keeps an 'et al.' author together in the lead sentence", () => {
+    const g = genus({
+      post_title: "Aquilops",
+      author: "Farke et al.",
+      taxonomy: [{ name: "Early Cretaceous" }],
+      meta: {
+        fossilLocations: [loc({ country: "USA", state: "Montana", count: 1, minMa: 105, maxMa: 105 })],
+      },
+    });
+    const sentences = buildGenusIntroSentences(g);
+    expect(sentences).toHaveLength(2);
+    expect(sentences[0]).toBe(
+      "Aquilops, described by Farke et al., was a dinosaur genus from the Early Cretaceous, around 105 million years ago.",
+    );
+    expect(sentences[1]).toBe("Its fossils have mainly been found in Montana, USA.");
+  });
+});
+
+describe("buildFieldGuide", () => {
+  it("derives heading, lead, body, facts and notes from the dataset only", () => {
+    const g = genus({
+      post_title: "Tyrannosaurus",
+      author: "Osborn",
+      meta: {
+        classification: {
+          source: "Paleobiology Database",
+          chain: [
+            { name: "Dinosauria", rank: "clade" },
+            { name: "Tyrannosauridae", rank: "family" },
+          ],
+        },
+        fossilLocations: [
+          loc({ country: "USA", state: "North Dakota", count: 23, minMa: 66, maxMa: 68 }),
+          loc({ country: "USA", state: "Montana", count: 17, minMa: 66, maxMa: 68 }),
+          loc({ country: "Canada", state: "Alberta", count: 4, minMa: 66, maxMa: 68 }),
+          loc({ country: "Mexico", state: "Sonora", count: 1, minMa: 66, maxMa: 68 }),
+          loc({ country: "USA", state: "Wyoming", count: 1, minMa: 66, maxMa: 68 }),
+        ],
+      },
+    });
+    const guide = buildFieldGuide(g);
+    expect(guide.heading.startsWith("The ")).toBe(true);
+    expect(guide.lead).toContain("Tyrannosaurus, described by Osborn, was a genus of");
+    expect(guide.body).toContain("Its fossils have mainly been found in");
+    expect(guide.body).toContain("The map below plots 46 recorded fossil occurrences.");
+    expect(guide.facts.map((f) => f.label)).toEqual([
+      "Age range",
+      "Occurrences",
+      "Fossil range",
+    ]);
+    expect(guide.facts[1].value).toBe("46");
+    expect(guide.notes.map((n) => n.title)).toEqual([
+      "Classification",
+      "Geologic age",
+      "Fossil record",
+    ]);
+    expect(guide.notes[0].body).toContain("Classification follows Paleobiology Database.");
+    expect(guide.notes[1].body).toContain("Mapped localities date to");
+    expect(guide.notes[2].body).toContain("across 5 mapped localities");
+  });
+
+  it("omits facts and location notes when there are no locations", () => {
+    const g = genus({
+      post_title: "Australotitan",
+      author: "Hocknull et al.",
+      meta: {},
+    });
+    const guide = buildFieldGuide(g);
+    expect(guide.facts).toEqual([]);
+    expect(guide.notes).toEqual([]);
+    expect(guide.lead).toBe("Australotitan, described by Hocknull et al., was a dinosaur genus from the Late Cretaceous.");
+    expect(guide.body).toBe("");
   });
 });

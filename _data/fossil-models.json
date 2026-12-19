@@ -627,7 +627,7 @@
       "vertices": 74778,
       "sizeBytes": 3296832,
       "scanMethod": "photogrammetry",
-      "cameraOrbit": "0deg 82deg 72%",
+      "cameraOrbit": "180deg 82deg 72%",
       "notes": [
         "Quick photogrammetry capture (under 2 minutes, single loop of 133 photos) of a replica skeleton mount; the source does not document which specimen the replica is based on."
       ],

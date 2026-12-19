@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { FossilModel } from "@/lib/fossil-models";
 import styles from "./genusModelViewer.module.scss";
@@ -11,13 +10,14 @@ interface GenusModelViewerProps {
 }
 
 /**
- * Rotatable specimen viewer for genus pages.
+ * Rotatable specimen viewer for the genus-page hero.
  *
  * `<model-viewer>` (Google's web component) is imported dynamically only once
- * the section approaches the viewport: it is ~400 kB and most genus pages have
+ * the stage approaches the viewport: it is ~400 kB and most genus pages have
  * no model at all, so it must never land in the initial bundle. The poster JPEG
  * (rendered from the same decimated mesh at import time) holds the frame until
- * the GLB takes over.
+ * the GLB takes over. Provenance and specimen notes live in the Specimen
+ * Cabinet section below; this component owns the stage and its control bar.
  */
 export default function GenusModelViewer({ models, genusName }: GenusModelViewerProps) {
   const [active, setActive] = useState(0);
@@ -29,16 +29,19 @@ export default function GenusModelViewer({ models, genusName }: GenusModelViewer
   // Off by default: rotating a one-sided surface scan shows its hollow interior
   // half the time, and a still model is easier to read. Users can start it.
   const [autoRotate, setAutoRotate] = useState(false);
-  // Honour reduced-motion: no animated drag prompt (spinning stays opt-in).
-  const [reducedMotion] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
   const stageRef = useRef<HTMLDivElement | null>(null);
   const viewerRef = useRef<HTMLElement | null>(null);
 
   const model = models[active];
+
+  // The hero copy overlays a wide skeleton scan, but centred specimens
+  // (skulls, claws) stack it below the stage so text never covers the model.
+  // Keep the layout in step when a tab switches between skeleton and skull.
+  useEffect(() => {
+    const body = stageRef.current?.closest(".genus-hero-body");
+    if (!body) return;
+    body.classList.toggle("genus-hero-body--stacked", model.element !== "skeleton");
+  }, [model.element]);
 
   // Defer the 400 kB component until the viewer is nearly on screen.
   useEffect(() => {
@@ -99,149 +102,98 @@ export default function GenusModelViewer({ models, genusName }: GenusModelViewer
 
   const modelAlt = `Interactive 3D scan of the ${model.label.toLowerCase()} of ${genusName} (${model.specimen}). Drag to orbit, or focus the viewer and use the arrow keys.`;
 
-  const technical = [
-    model.triangles ? `${model.triangles.toLocaleString("en-US")} triangles` : null,
-    model.scanMethod && model.scanMethod !== "unknown" ? `${model.scanMethod.toUpperCase()} scan` : null,
-    model.realLengthMm ? `${model.realLengthMm.toLocaleString("en-US")} mm long` : null,
-  ].filter(Boolean) as string[];
-
   return (
-    <section className={styles.section} aria-labelledby="genus-model-heading">
-      <div className={styles.header}>
-        <h2 id="genus-model-heading" className={styles.heading}>
-          3D specimen
-        </h2>
-
-        {models.length > 1 && (
-          <div
-            className={styles.tabs}
-            role="tablist"
-            aria-label="Specimens"
-            onKeyDown={onTabKeyDown}
-          >
-            {models.map((m, i) => (
-              <button
-                key={m.id}
-                id={`genus-model-tab-${m.id}`}
-                type="button"
-                role="tab"
-                aria-selected={i === active}
-                aria-controls="genus-model-panel"
-                tabIndex={i === active ? 0 : -1}
-                className={i === active ? styles.tabActive : styles.tab}
-                onClick={() => setActive(i)}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <figure
-        className={styles.figure}
+    <div className={styles.viewer}>
+      <div
+        ref={stageRef}
+        id="genus-model-panel"
+        className={styles.stage}
         {...(models.length > 1
           ? {
               role: "tabpanel" as const,
-              id: "genus-model-panel",
               "aria-labelledby": `genus-model-tab-${model.id}`,
             }
           : {})}
       >
-        <div className={styles.stage} ref={stageRef}>
-          {elementReady ? (
-            <model-viewer
-              ref={viewerRef as never}
-              src={model.file}
-              poster={model.poster}
-              alt={modelAlt}
-              camera-controls=""
-              camera-orbit={orbit}
-              auto-rotate={autoRotate ? "" : undefined}
-              auto-rotate-delay={1200}
-              rotation-per-second="14deg"
-              interaction-prompt={reducedMotion ? "none" : "auto"}
-              touch-action="pan-y"
-              shadow-intensity={0.55}
-              shadow-softness={0.8}
-              exposure={2.4}
-              environment-image="/models/environment.jpg"
-              loading="lazy"
-              reveal="auto"
-            />
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={model.poster} alt={modelAlt} width={1200} height={800} />
-          )}
+        {elementReady ? (
+          <model-viewer
+            ref={viewerRef as never}
+            src={model.file}
+            poster={model.poster}
+            alt={modelAlt}
+            camera-controls=""
+            camera-orbit={orbit}
+            auto-rotate={autoRotate ? "" : undefined}
+            auto-rotate-delay={1200}
+            rotation-per-second="14deg"
+            interaction-prompt="none"
+            touch-action="pan-y"
+            shadow-intensity={0.55}
+            shadow-softness={0.8}
+            exposure={2.4}
+            environment-image="/models/environment.jpg"
+            loading="lazy"
+            reveal="auto"
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={model.poster} alt={modelAlt} width={1200} height={800} />
+        )}
+      </div>
 
-          <div className={styles.controls}>
-            <button
-              type="button"
-              className={styles.control}
-              aria-pressed={autoRotate}
-              onClick={() => setAutoRotate((v) => !v)}
+      <div className={styles.controlsBar}>
+        <div className={styles.tabsWrap}>
+          {models.length > 1 ? (
+            <div
+              className={styles.tabs}
+              role="tablist"
+              aria-label="Specimens"
+              onKeyDown={onTabKeyDown}
             >
-              {autoRotate ? "Pause spin" : "Spin"}
-            </button>
-            <button type="button" className={styles.control} onClick={resetView}>
-              Reset view
-            </button>
-          </div>
+              {models.map((m, i) => (
+                <button
+                  key={m.id}
+                  id={`genus-model-tab-${m.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === active}
+                  aria-controls="genus-model-panel"
+                  tabIndex={i === active ? 0 : -1}
+                  className={i === active ? styles.tabActive : styles.tab}
+                  onClick={() => setActive(i)}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span className={styles.singleLabel}>{model.label}</span>
+          )}
         </div>
 
-        <figcaption className={styles.caption}>
-          <div className={styles.captionMain}>
-            <p className={styles.note}>
-              A rotatable scan of {models.length === 1 ? "a specimen" : "specimens"} referred to{" "}
-              <em>{genusName}</em>. Drag to orbit, scroll or pinch to zoom — keyboard users can
-              focus the viewer and use the arrow keys.{" "}
-              <Link href="/models">How these models are sourced</Link>.
-            </p>
+        <p className={styles.hint}>
+          Drag to orbit · Scroll or pinch to zoom · Arrow keys when focused
+        </p>
 
-            {model.notes?.map((note) => (
-              <p key={note} className={styles.note}>
-                {note}
-              </p>
-            ))}
-          </div>
+        <div className={styles.buttons}>
+          <button
+            type="button"
+            className={styles.control}
+            aria-pressed={autoRotate}
+            onClick={() => setAutoRotate((v) => !v)}
+          >
+            {autoRotate ? "Pause spin" : "Spin"}
+          </button>
+          <button type="button" className={styles.control} onClick={resetView}>
+            Reset view
+          </button>
+        </div>
+      </div>
 
-          <dl className={styles.facts}>
-            <div className={styles.fact}>
-              <dt>Specimen</dt>
-              <dd>{model.specimen}</dd>
-            </div>
-            {technical.length > 0 && (
-              <div className={styles.fact}>
-                <dt>Model</dt>
-                <dd>{technical.join(" · ")}</dd>
-              </div>
-            )}
-            <div className={styles.fact}>
-              <dt>Credit</dt>
-              <dd>
-                {model.credit}.{" "}
-                <a href={model.licence.url} rel="license noopener noreferrer" target="_blank">
-                  {model.licence.name}
-                </a>
-                .
-              </dd>
-            </div>
-            <div className={styles.fact}>
-              <dt>Source</dt>
-              <dd>
-                <a href={model.source.url} rel="noopener noreferrer" target="_blank">
-                  {model.source.name}
-                </a>
-              </dd>
-            </div>
-          </dl>
-
-          {/* Announce specimen changes when switching tabs. */}
-          <span role="status" className={styles.visuallyHidden}>
-            Showing {model.label}, {model.specimen}
-          </span>
-        </figcaption>
-      </figure>
-    </section>
+      {/* Announce specimen changes when switching tabs. */}
+      <span role="status" className={styles.visuallyHidden}>
+        Showing {model.label}, {model.specimen}
+      </span>
+    </div>
   );
 }

@@ -1,298 +1,240 @@
 import React from "react";
 import type { FossilLocation } from "@/lib/genus-data";
-import {
-  AGES,
-  EPOCHS,
-  MAX_MA,
-  MIN_MA,
-  PERIODS,
-  ageForMa,
-  epochForMa,
-  periodForMa,
-} from "@/lib/geologic-time";
+import type { FossilTimeScale } from "@/lib/genus-fossil";
+import { buildFossilTimeScale, formatMa, markerShapePath } from "@/lib/genus-fossil";
 
 interface GeologicTimeBarProps {
   locations: FossilLocation[];
   highlightMa?: number | undefined;
   onHighlightAge?: (range?: [number, number] | undefined) => void;
+  /** Unused legacy prop kept so callers can keep passing it harmlessly. */
   periods?: string[] | undefined;
 }
 
-// Eras/periods/ages now live in @/lib/geologic-time (single source of truth).
-// (epochColorForMa is re-exported from @/lib/geologic-time if needed.)
+const VIEW_W = 1000;
+const BAND_Y = 10;
+const BAND_H = 26;
+const MARKER_Y = 66;
+const AXIS_Y = 112;
+const TICK_LABEL_Y = 130;
+const VIEW_H = 144;
+const EXACT_AGE_TOLERANCE = 0.06;
 
+function bandLabelX(x: number): number {
+  return Math.min(Math.max(x, 1), VIEW_W - 1);
+}
 
-// Which periods are represented by the genus' fossil locations.
-function presentPeriods(locations: FossilLocation[]): Set<string> {
-  const out = new Set<string>();
-  for (const loc of locations) {
-    const lo = loc.minMa ?? loc.maxMa;
-    const hi = loc.maxMa ?? loc.minMa;
-    if (lo !== undefined && hi !== undefined) {
-      for (const p of PERIODS) {
-        if (hi >= p.end && lo <= p.start) out.add(p.name);
-      }
-    } else if (loc.period) {
-      out.add(loc.period);
+function rangeForAge(ma: number): [number, number] {
+  return [ma - 0.05, ma + 0.05];
+}
+
+/**
+ * Compact stage timeline for the fossil atlas.
+ *
+ * Shows the stages that hold mapped occurrences (oldest left → youngest
+ * right), one marker per rounded occurrence age in the same brand colour and
+ * shape used on the map, and the stage-boundary ticks beneath. Hovering or
+ * clicking a marker or stage band highlights the matching map markers via
+ * `onHighlightAge`; `highlightMa` (driven by map hover/click) highlights the
+ * matching marker or stage here.
+ */
+export default function GeologicTimeBar({
+  locations,
+  highlightMa,
+  onHighlightAge,
+}: GeologicTimeBarProps) {
+  const scale: FossilTimeScale | null = buildFossilTimeScale(locations);
+  if (!scale) return null;
+
+  const span = scale.start - scale.end;
+  const xFor = (ma: number) => ((scale.start - ma) / span) * VIEW_W;
+
+  const activeGroup =
+    highlightMa === undefined
+      ? undefined
+      : scale.groups.find((g) => Math.abs(g.ma - highlightMa) <= EXACT_AGE_TOLERANCE);
+  const activeBand =
+    highlightMa === undefined
+      ? undefined
+      : scale.bands.find(
+          (b) => highlightMa <= b.start + 1e-6 && highlightMa >= b.end - 1e-6,
+        );
+
+  // Thin the boundary labels when the window holds many narrow stages so the
+  // axis stays legible; first and last (window bounds) always remain.
+  const tickX = (ma: number) => xFor(ma);
+  const tickLabelAnchor = (index: number) =>
+    index === 0 ? "start" : index === scale.ticks.length - 1 ? "end" : "middle";
+  const visibleTicks = scale.ticks.filter((tick, index) => {
+    if (index === 0 || index === scale.ticks.length - 1) return true;
+    const x = tickX(tick.ma);
+    const prev = tickX(scale.ticks[index - 1].ma);
+    const next = tickX(scale.ticks[index + 1].ma);
+    const first = tickX(scale.ticks[0].ma);
+    const last = tickX(scale.ticks[scale.ticks.length - 1].ma);
+    return x - prev >= 78 && next - x >= 78 && x - first >= 60 && last - x >= 60;
+  });
+
+  const handleKey = (
+    e: React.KeyboardEvent<SVGGElement | SVGRectElement>,
+    range: [number, number],
+  ) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onHighlightAge?.(range);
     }
-  }
-  return out;
-}
-
-function clampDomain(locations: FossilLocation[]): { visStart: number; visEnd: number } {
-  const present = presentPeriods(locations);
-  if (present.size === 0) return { visStart: MIN_MA, visEnd: MAX_MA };
-  const visStart = Math.max(...Array.from(present).map((n) => PERIODS.find((p) => p.name === n)!.start)); // oldest boundary
-  const visEnd = Math.min(...Array.from(present).map((n) => PERIODS.find((p) => p.name === n)!.end)); // youngest boundary
-  return { visStart, visEnd };
-}
-
-export default function GeologicTimeBar({ locations, highlightMa, onHighlightAge, periods }: GeologicTimeBarProps) {
-  const { visStart, visEnd } = clampDomain(locations);
-  const visRange = visStart - visEnd;
-
-  // Use passed periods if provided, otherwise derive from locations
-  const periodSet = periods ? new Set(periods) : presentPeriods(locations);
-  const activePeriods = PERIODS.filter((p) => periodSet.has(p.name));
-
-  const activeEpochs = EPOCHS.filter((e) =>
-    activePeriods.some((p) => p.name === e.period)
-  );
-  const activeAges = AGES.filter((a) =>
-    activePeriods.some((p) => a.start > p.end && a.end < p.start)
-  );
-
-  const xMeso = (ma: number) => ((visStart - ma) / visRange) * 800;
-
-  const labelPos = (center: number, text: string, fontSize: number) => {
-    const half = (text.length * fontSize * 0.55) / 2;
-    if (center - half < 0) return { x: 1, anchor: "start" as const };
-    if (center + half > 800) return { x: 799, anchor: "end" as const };
-    return { x: center, anchor: "middle" as const };
+    if (e.key === "Escape") {
+      onHighlightAge?.(undefined);
+    }
   };
 
-  // Ticks land on the actual epoch (and thus age) boundaries within the
-  // visible window, so the number axis aligns with the colour-bar divisions.
-  const boundarySet = new Set<number>();
-  boundarySet.add(visStart);
-  boundarySet.add(visEnd);
-  for (const e of activeEpochs) {
-    if (e.start <= visStart + 1e-9 && e.start >= visEnd - 1e-9) boundarySet.add(e.start);
-    if (e.end <= visStart + 1e-9 && e.end >= visEnd - 1e-9) boundarySet.add(e.end);
-  }
-  const sortedBoundaries = [...boundarySet].sort((a, b) => b - a);
-  const ticks: { x: number; label: string; anchor: "start" | "middle" | "end" }[] = sortedBoundaries.map((ma) => ({
-    x: xMeso(ma),
-    label: `${ma} Ma`,
-    anchor: ma === visStart ? "start" : (ma === visEnd ? "end" : "middle"),
-  }));
-
-  const topPad = 6;
-  const rowH = 20;
-  const gap = 0;
-  const height = topPad + 5 * rowH + 4 + 58 + 20;
-
-  const yPhan = topPad;
-  const yMesoEra = yPhan + rowH;
-  const yPeriod = yMesoEra + rowH;
-  const yEpoch = yPeriod + rowH;
-  const yAge = yEpoch + rowH;
-  const ageLabelY = yAge + rowH + 4;
-  const axisY = ageLabelY + 58;
-
   return (
-    <div className="genus-geotime">
-      <h3 className="genus-geotime-title">Geologic time of fossil occurrences</h3>
+    <div className="genus-timeline-panel">
       <svg
-        viewBox={`0 0 800 ${height}`}
-        className="genus-geotime-svg"
-        role="img"
-        aria-label="Mesozoic geologic time scale showing periods, epochs, and ages"
+        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+        className="genus-timeline-svg"
+        role="group"
+        aria-label={`Geologic time of fossil occurrences, ${formatMa(scale.start)} to ${formatMa(scale.end)} million years ago`}
       >
-        {/* Row 0: Phanerozoic — full width, since it spans far beyond the Mesozoic shown below */}
-        <rect
-          x={0}
-          y={yPhan}
-          width={800}
-          height={rowH}
-          fill="#9AD9DD"
-          stroke="#fff"
-          strokeWidth={0.5}
-        />
-        <text
-          x={400}
-          y={yPhan + rowH / 2 + 4}
-          textAnchor="middle"
-          fontSize={12}
-          fontWeight={700}
-          fill="#000"
-        >
-          Phanerozoic
-        </text>
-
-        {/* Row 1: Mesozoic era (clamped to visible window) */}
-        <rect
-          x={xMeso(visStart)}
-          y={yMesoEra}
-          width={xMeso(visEnd) - xMeso(visStart)}
-          height={rowH}
-          fill="#67C5CA"
-          stroke="#fff"
-          strokeWidth={0.5}
-          opacity={0.9}
-        />
-        <text
-          x={(xMeso(visStart) + xMeso(visEnd)) / 2}
-          y={yMesoEra + rowH / 2 + 4}
-          textAnchor="middle"
-          fontSize={12}
-          fontWeight={700}
-          fill="#000"
-        >
-          Mesozoic
-        </text>
-
-        {/* Row 2: Mesozoic periods */}
-        {activePeriods.map((p) => {
-          const w = xMeso(p.end) - xMeso(p.start);
-          const lp = labelPos((xMeso(p.start) + xMeso(p.end)) / 2, p.name, 11);
-          const isHighlighted = periodForMa(highlightMa)?.name === p.name;
+        {/* Stage bands, oldest (left) to youngest (right). */}
+        {scale.bands.map((band, index) => {
+          const x0 = xFor(band.start);
+          const x1 = xFor(band.end);
+          const width = Math.max(1, x1 - x0);
+          const isActive = activeBand?.name === band.name && activeBand?.start === band.start;
+          const labelFits = width > band.name.length * 6.6 + 18;
           return (
-            <g key={p.name}>
-              <rect
-                x={xMeso(p.start)}
-                y={yPeriod}
-                width={w}
-                height={rowH}
-                fill={p.color}
-                stroke={isHighlighted ? "#2f271d" : "#fff"}
-                strokeWidth={isHighlighted ? 2 : 0.5}
-                onMouseEnter={() => onHighlightAge?.([p.start, p.end])}
-                onMouseLeave={() => onHighlightAge?.(undefined)}
-                onClick={() => onHighlightAge?.([p.start, p.end])}
-                style={{ cursor: "pointer", transition: "stroke 220ms ease-out, stroke-width 220ms ease-out" }}
-              />
-              {w > 30 && (
-                <text
-                  x={lp.x}
-                  y={yPeriod + rowH / 2 + 4}
-                  textAnchor={lp.anchor}
-                  fontSize={11}
-                  fontWeight={600}
-                  fill={p.name === "Jurassic" || p.name === "Triassic" ? "#fff" : "#000"}
-                >
-                  {p.name}
-                </text>
-              )}
-            </g>
-          );
-        })}
-
-        {/* Row 3: epochs */}
-        {activeEpochs.map((e) => {
-          const w = xMeso(e.end) - xMeso(e.start);
-          const lp = labelPos((xMeso(e.start) + xMeso(e.end)) / 2, e.name, 9);
-          const highlightedEpoch = epochForMa(highlightMa);
-          const isHighlighted =
-            highlightedEpoch?.name === e.name && highlightedEpoch?.period === e.period;
-          return (
-            <g key={`${e.period}-${e.name}`}>
-              <rect
-                x={xMeso(e.start)}
-                y={yEpoch}
-                width={w}
-                height={rowH}
-                fill={e.color}
-                stroke={isHighlighted ? "#2f271d" : "#fff"}
-                strokeWidth={isHighlighted ? 2 : 0.5}
-                onMouseEnter={() => onHighlightAge?.([e.start, e.end])}
-                onMouseLeave={() => onHighlightAge?.(undefined)}
-                onClick={() => onHighlightAge?.([e.start, e.end])}
-                style={{ cursor: "pointer", transition: "stroke 220ms ease-out, stroke-width 220ms ease-out" }}
-              />
-              {w > 20 && (
-                <text
-                  x={lp.x}
-                  y={yEpoch + rowH / 2 + 4}
-                  textAnchor={lp.anchor}
-                  fontSize={9}
-                  fill="#000"
-                >
-                  {e.name}
-                </text>
-              )}
-            </g>
-          );
-        })}
-
-        {/* Row 4: ages */}
-        {activeAges.map((a) => {
-          const x0 = xMeso(a.start);
-          const x1 = xMeso(a.end);
-          const w = Math.max(1, x1 - x0);
-          const isHighlighted = ageForMa(highlightMa)?.name === a.name;
-          return (
-            <g key={a.name}>
+            <g key={`${band.name}-${band.start}`}>
               <rect
                 x={x0}
-                y={yAge}
-                width={w}
-                height={rowH}
-                fill={a.color}
-                stroke={isHighlighted ? "#2f271d" : "#fff"}
-                strokeWidth={isHighlighted ? 2 : 0.3}
-                onMouseEnter={() => onHighlightAge?.([a.start, a.end])}
+                y={BAND_Y}
+                width={width}
+                height={BAND_H}
+                fill={index % 2 === 0 ? "#e7e6e3" : "#f1ecdf"}
+                stroke={isActive ? "#8f3f2a" : "transparent"}
+                strokeWidth={isActive ? 1.5 : 0}
+                tabIndex={0}
+                role="button"
+                aria-label={`Highlight the ${band.name} stage (${formatMa(band.start)}–${formatMa(band.end)} Ma)`}
+                style={{ cursor: "pointer", outline: "none" }}
+                onMouseEnter={() => onHighlightAge?.([band.start, band.end])}
                 onMouseLeave={() => onHighlightAge?.(undefined)}
-                onClick={() => onHighlightAge?.([a.start, a.end])}
-                style={{ cursor: "pointer", transition: "stroke 220ms ease-out, stroke-width 220ms ease-out" }}
+                onClick={() => onHighlightAge?.([band.start, band.end])}
+                onKeyDown={(e) => handleKey(e, [band.start, band.end])}
               />
-              {w >= 5 && (
+              {labelFits && (
                 <text
-                  x={(x0 + x1) / 2 + 2.5}
-                  y={ageLabelY}
-                  transform={`rotate(-90 ${(x0 + x1) / 2 + 2.5} ${ageLabelY})`}
-                  textAnchor="end"
-                  fontSize={7}
-                  fill="#000"
+                  x={bandLabelX(x0 + 9)}
+                  y={BAND_Y + BAND_H / 2 + 4}
+                  fontSize={11}
+                  fontWeight={600}
+                  fill="#1a1612"
+                  style={{ pointerEvents: "none", fontFamily: "inherit" }}
                 >
-                  {a.name}
+                  {band.name}
                 </text>
               )}
             </g>
           );
         })}
 
-        {/* age axis at the bottom of the chart */}
+        {/* Stems and age-group markers, tied to the shapes/colours on the map. */}
+        {scale.groups.map((group) => {
+          const x = xFor(group.ma);
+          const isActive = activeGroup?.ma === group.ma;
+          const label = `${group.label} · ${group.count} ${group.count === 1 ? "record" : "records"}`;
+          const placeLabelLeft = x > VIEW_W - 170;
+          const labelX = placeLabelLeft ? x - 13 : x + 13;
+          return (
+            <g
+              key={group.ma}
+              className="genus-timeline-group"
+              tabIndex={0}
+              role="button"
+              aria-label={`${label} (${group.localities} ${group.localities === 1 ? "locality" : "localities"})`}
+              style={{ cursor: "pointer", outline: "none" }}
+              onMouseEnter={() => onHighlightAge?.(rangeForAge(group.ma))}
+              onMouseLeave={() => onHighlightAge?.(undefined)}
+              onClick={() => onHighlightAge?.(rangeForAge(group.ma))}
+              onKeyDown={(e) => handleKey(e, rangeForAge(group.ma))}
+            >
+              <line
+                x1={x}
+                x2={x}
+                y1={MARKER_Y + 9}
+                y2={AXIS_Y}
+                stroke="#b8b0a0"
+                strokeWidth={1}
+              />
+              <circle cx={x} cy={MARKER_Y} r={14} fill="transparent" />
+              <path
+                d={markerShapePath(group.shape)}
+                transform={`translate(${x} ${MARKER_Y}) scale(6.2)`}
+                fill={group.color}
+                stroke={isActive ? "#8f3f2a" : "#1a1612"}
+                strokeWidth={isActive ? 2.2 : 1}
+                vectorEffect="non-scaling-stroke"
+              />
+              <text
+                x={labelX}
+                y={MARKER_Y + 4}
+                textAnchor={placeLabelLeft ? "end" : "start"}
+                fontSize={11.5}
+                fontWeight={600}
+                fill={group.color}
+                style={{ fontFamily: "inherit" }}
+              >
+                {label}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Boundary axis. */}
         <line
           x1={0}
-          y1={axisY}
-          x2={800}
-          y2={axisY}
-          stroke="#444"
+          x2={VIEW_W}
+          y1={AXIS_Y}
+          y2={AXIS_Y}
+          stroke="#6b6257"
           strokeWidth={1}
         />
-        {ticks.map((t, idx) => (
-          <g key={idx}>
-            <line
-              x1={t.x}
-              y1={axisY}
-              x2={t.x}
-              y2={axisY + 4}
-              stroke="#444"
-              strokeWidth={1}
-            />
-            <text
-              x={t.x}
-              y={axisY + 15}
-              textAnchor={t.anchor}
-              fontSize={10}
-              fill="#444"
-            >
-              {t.label}
-            </text>
-          </g>
+        {scale.ticks.map((tick) => (
+          <line
+            key={`tick-${tick.ma}`}
+            x1={tickX(tick.ma)}
+            x2={tickX(tick.ma)}
+            y1={AXIS_Y}
+            y2={AXIS_Y + 5}
+            stroke="#6b6257"
+            strokeWidth={1}
+          />
         ))}
+        {visibleTicks.map((tick) => {
+          const index = scale.ticks.indexOf(tick);
+          return (
+            <text
+              key={`label-${tick.ma}`}
+              x={tickX(tick.ma)}
+              y={TICK_LABEL_Y}
+              textAnchor={tickLabelAnchor(index)}
+              fontSize={10.5}
+              fill="#6b6257"
+            >
+              {tick.label}
+            </text>
+          );
+        })}
       </svg>
+
+      <div className="genus-timeline-foot">
+        <p className="genus-timeline-tip">
+          Match the shapes and colors on the timeline to the plotted localities.
+        </p>
+        <p className="genus-timeline-source">
+          Ages and identifications follow the source records.
+        </p>
+      </div>
     </div>
   );
 }
