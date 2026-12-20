@@ -1,0 +1,183 @@
+{
+  "jiangzhousaurus": {
+    "source": "Dai et al. 2026, Communications Biology",
+    "matchedName": "Jiangzhousaurus",
+    "chain": [
+      {
+        "name": "Animalia",
+        "rank": "kingdom"
+      },
+      {
+        "name": "Chordata",
+        "rank": "phylum"
+      },
+      {
+        "name": "Reptilia",
+        "rank": "class"
+      },
+      {
+        "name": "Eureptilia",
+        "rank": "subclass"
+      },
+      {
+        "name": "Romeriida",
+        "rank": "clade"
+      },
+      {
+        "name": "Diapsida",
+        "rank": "clade"
+      },
+      {
+        "name": "Archosauromorpha",
+        "rank": "clade"
+      },
+      {
+        "name": "Crocopoda",
+        "rank": "clade"
+      },
+      {
+        "name": "Archosauriformes",
+        "rank": "clade"
+      },
+      {
+        "name": "Eucrocopoda",
+        "rank": "clade"
+      },
+      {
+        "name": "Archosauria",
+        "rank": "clade"
+      },
+      {
+        "name": "Ornithodira",
+        "rank": "clade"
+      },
+      {
+        "name": "Dinosauromorpha",
+        "rank": "clade"
+      },
+      {
+        "name": "Dinosauriformes",
+        "rank": "clade"
+      },
+      {
+        "name": "Dinosauria",
+        "rank": "clade"
+      },
+      {
+        "name": "Theropoda",
+        "rank": "clade"
+      },
+      {
+        "name": "Neotheropoda",
+        "rank": "clade"
+      },
+      {
+        "name": "Averostra",
+        "rank": "clade"
+      },
+      {
+        "name": "Tetanurae",
+        "rank": "clade"
+      },
+      {
+        "name": "Allosauroidea",
+        "rank": "superfamily"
+      },
+      {
+        "name": "Metriacanthosauridae",
+        "rank": "family"
+      }
+    ]
+  },
+  "micropachycephalosaurus": {
+    "source": "Fonseca et al. 2024, Journal of Systematic Palaeontology",
+    "matchedName": "Micropachycephalosaurus",
+    "status": "Recovered as a basal pachycephalosaur by Fonseca et al. (2024, doi:10.1080/14772019.2024.2346577); the Paleobiology Database still places it in Ceratopsia.",
+    "chain": [
+      {
+        "name": "Animalia",
+        "rank": "kingdom"
+      },
+      {
+        "name": "Chordata",
+        "rank": "phylum"
+      },
+      {
+        "name": "Reptilia",
+        "rank": "class"
+      },
+      {
+        "name": "Eureptilia",
+        "rank": "subclass"
+      },
+      {
+        "name": "Romeriida",
+        "rank": "clade"
+      },
+      {
+        "name": "Diapsida",
+        "rank": "clade"
+      },
+      {
+        "name": "Archosauromorpha",
+        "rank": "clade"
+      },
+      {
+        "name": "Crocopoda",
+        "rank": "clade"
+      },
+      {
+        "name": "Archosauriformes",
+        "rank": "clade"
+      },
+      {
+        "name": "Eucrocopoda",
+        "rank": "clade"
+      },
+      {
+        "name": "Archosauria",
+        "rank": "clade"
+      },
+      {
+        "name": "Ornithodira",
+        "rank": "clade"
+      },
+      {
+        "name": "Dinosauromorpha",
+        "rank": "clade"
+      },
+      {
+        "name": "Dinosauriformes",
+        "rank": "clade"
+      },
+      {
+        "name": "Dinosauria",
+        "rank": "clade"
+      },
+      {
+        "name": "Ornithischia",
+        "rank": "clade"
+      },
+      {
+        "name": "Neornithischia",
+        "rank": "clade"
+      },
+      {
+        "name": "Pyrodontia",
+        "rank": "clade"
+      },
+      {
+        "name": "Cerapoda",
+        "rank": "clade"
+      },
+      {
+        "name": "Marginocephalia",
+        "rank": "clade"
+      },
+      {
+        "name": "Pachycephalosauria",
+        "rank": "suborder"
+      }
+    ]
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "allosaurus": {
+    "source": "Wikipedia: Allosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Allosaurus",
+    "events": [
+      {
+        "year": "1869",
+        "title": "First fossil found",
+        "body": "Ferdinand V. Hayden's survey obtained a partial tail vertebra in Colorado; Joseph Leidy later named the material Antrodemus."
+      },
+      {
+        "year": "1877",
+        "title": "Allosaurus named",
+        "body": "Othniel Charles Marsh named Allosaurus fragilis from remains collected by Benjamin Mudge and Samuel W. Williston at Garden Park, Colorado."
+      },
+      {
+        "year": "1960–1965",
+        "title": "Cleveland-Lloyd quarry",
+        "body": "A cooperative excavation led by William L. Madsen recovered thousands of bones; at least 46 of the 73 dinosaurs preserved there were Allosaurus fragilis."
+      }
+    ]
+  },
+  "aquilops": {
+    "source": "Wikipedia: Aquilops",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Aquilops",
+    "events": [
+      {
+        "year": "1997",
+        "title": "Tiny skull spotted",
+        "body": "Volunteer Scott K. Madsen noticed a grapefruit-sized skull in the Cloverly Formation of Carbon County, Montana; it was catalogued as OMNH 34557."
+      },
+      {
+        "year": "2014",
+        "title": "Aquilops named",
+        "body": "Andrew A. Farke, W. Desmond Maxwell, Richard L. Cifelli and Mathew J. Wedel named Aquilops americanus and published downloadable 3D surface scans of the skull."
+      }
+    ]
+  },
+  "brontosaurus": {
+    "source": "Wikipedia: Brontosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Brontosaurus",
+    "events": [
+      {
+        "year": "1879",
+        "title": "Brontosaurus named",
+        "body": "Othniel Charles Marsh announced a large sauropod skeleton collected by William Harlow Reed at Como Bluff, Wyoming, naming it Brontosaurus excelsus."
+      },
+      {
+        "year": "1903",
+        "title": "Folded into Apatosaurus",
+        "body": "Elmer S. Riggs argued the two genera were not distinct enough and reclassified Brontosaurus excelsus as Apatosaurus excelsus."
+      },
+      {
+        "year": "2015",
+        "title": "Brontosaurus reinstated",
+        "body": "An extensive study by Emanuel Tschopp, Octavio Mateus and Roger Benson found Brontosaurus distinct from Apatosaurus."
+      }
+    ]
+  },
+  "camarasaurus": {
+    "source": "Wikipedia: Camarasaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Camarasaurus",
+    "events": [
+      {
+        "year": "1877",
+        "title": "Camarasaurus named",
+        "body": "Edward Drinker Cope named Camarasaurus supremus from bones collected by Oramel W. Lucas near Garden Park, Colorado."
+      },
+      {
+        "year": "1897",
+        "title": "Cope collection to AMNH",
+        "body": "After Cope's death his collection was acquired by the American Museum of Natural History; the type vertebrae are catalogued AMNH 5760."
+      },
+      {
+        "year": "1909",
+        "title": "Carnegie Quarry skeletons",
+        "body": "Excavations at Carnegie Quarry in what is now Dinosaur National Monument revealed several largely complete Camarasaurus skeletons."
+      }
+    ]
+  },
+  "camptosaurus": {
+    "source": "Wikipedia: Camptosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Camptosaurus",
+    "events": [
+      {
+        "year": "1879",
+        "title": "Camptonotus named",
+        "body": "William Harlow Reed found a partial skeleton in Albany County, Wyoming; Othniel Charles Marsh described and named it Camptonotus."
+      },
+      {
+        "year": "1885",
+        "title": "Renamed Camptosaurus",
+        "body": "Marsh renamed the genus Camptosaurus because the original name was already in use for a cricket."
+      }
+    ]
+  },
+  "edmontosaurus": {
+    "source": "Wikipedia: Edmontosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Edmontosaurus",
+    "events": [
+      {
+        "year": "1891",
+        "title": "Lance Formation skeletons",
+        "body": "John Bell Hatcher collected two skulls and skeletons, USNM 2414 and YPM 2182, from the Lance Formation of Niobrara County, Wyoming."
+      },
+      {
+        "year": "1892",
+        "title": "Claosaurus annectens named",
+        "body": "Othniel Charles Marsh named the material Claosaurus annectens."
+      },
+      {
+        "year": "1917",
+        "title": "Edmontosaurus named",
+        "body": "Lawrence Lambe named Edmontosaurus regalis for partial skeletons found along the Red Deer River in Alberta."
+      }
+    ]
+  },
+  "erlikosaurus": {
+    "source": "Wikipedia: Erlikosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Erlikosaurus",
+    "events": [
+      {
+        "year": "1972",
+        "title": "Holotype found",
+        "body": "A Soviet-Mongolian expedition collected the skull and partial skeleton, MPC-D 100/111, at Bayshin Tsav in Mongolia's Ömnögovi Province."
+      },
+      {
+        "year": "1980",
+        "title": "Erlikosaurus named",
+        "body": "Rinchen Barsbold and Altangerel Perle named Erlikosaurus andrewsi from the specimen."
+      }
+    ]
+  },
+  "giraffatitan": {
+    "source": "Wikipedia: Giraffatitan",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Giraffatitan",
+    "events": [
+      {
+        "year": "1906",
+        "title": "Tendaguru bones noticed",
+        "body": "Mining engineer Bernhard Wilhelm Sattler spotted an enormous bone near Tendaguru, in what is now Tanzania."
+      },
+      {
+        "year": "1914",
+        "title": "Brachiosaurus brancai named",
+        "body": "Werner Janensch described the Tendaguru material recovered between 1909 and 1912 as Brachiosaurus brancai."
+      },
+      {
+        "year": "2009",
+        "title": "Giraffatitan recognised",
+        "body": "Michael P. Taylor's detailed comparison of the Tendaguru material moved it into its own genus, Giraffatitan."
+      }
+    ]
+  },
+  "iguanodon": {
+    "source": "Wikipedia: Iguanodon",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Iguanodon",
+    "events": [
+      {
+        "year": "1822",
+        "title": "Tilgate Forest fossils",
+        "body": "Gideon Mantell's collection from Tilgate Forest in Sussex included fossil teeth and bones he recognised as a large herbivorous reptile."
+      },
+      {
+        "year": "1825",
+        "title": "Iguanodon named",
+        "body": "Mantell formally published the name Iguanodon."
+      },
+      {
+        "year": "1878",
+        "title": "Bernissart skeletons",
+        "body": "Two miners at Bernissart, Belgium struck a skeleton at a depth of 322 m; at least 38 Iguanodon individuals were eventually uncovered."
+      }
+    ]
+  },
+  "massospondylus": {
+    "source": "Wikipedia: Massospondylus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Massospondylus",
+    "events": [
+      {
+        "year": "1854",
+        "title": "Massospondylus named",
+        "body": "Joseph Millard Orpen and his brothers found fossils near Harrismith, South Africa; Richard Owen described and named Massospondylus carinatus in 1854."
+      },
+      {
+        "year": "1976",
+        "title": "Clutches of eggs found",
+        "body": "James Kitching discovered clutches of eggs in a roadcut at Golden Gate Highlands National Park, later found to contain embryos among the oldest known for amniotes."
+      },
+      {
+        "year": "2010",
+        "title": "Neotype proposed",
+        "body": "Yates and Barrett proposed an almost complete skeleton with skull, BP/1/4934, as the neotype after the original syntypes could not diagnose the species."
+      }
+    ]
+  },
+  "pachycephalosaurus": {
+    "source": "Wikipedia: Pachycephalosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Pachycephalosaurus",
+    "events": [
+      {
+        "year": "1872",
+        "title": "Tylosteus ornatus named",
+        "body": "Joseph Leidy named Tylosteus ornatus from a bone fragment collected by Ferdinand Vandeveer Hayden, later recognised as part of a pachycephalosaur skull."
+      },
+      {
+        "year": "1943",
+        "title": "Pachycephalosaurus established",
+        "body": "Barnum Brown and Erich Maren Schlaikjer established the genus Pachycephalosaurus from more complete material."
+      },
+      {
+        "year": "1986",
+        "title": "Name conserved",
+        "body": "The International Commission on Zoological Nomenclature rejected Tylosteus and conserved Pachycephalosaurus, which had replaced it in use."
+      }
+    ]
+  },
+  "panoplosaurus": {
+    "source": "Wikipedia: Panoplosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panoplosaurus",
+    "events": [
+      {
+        "year": "1917",
+        "title": "Holotype discovered",
+        "body": "Charles M. Sternberg discovered a well-preserved skull and partial skeleton, CMN 2759, in the Dinosaur Park Formation of Alberta."
+      },
+      {
+        "year": "1919",
+        "title": "Panoplosaurus named",
+        "body": "Lawrence Lambe described the material as Panoplosaurus mirus; his work was published posthumously after his death in March 1919."
+      }
+    ]
+  },
+  "parasaurolophus": {
+    "source": "Wikipedia: Parasaurolophus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Parasaurolophus",
+    "events": [
+      {
+        "year": "1920",
+        "title": "Holotype found",
+        "body": "A University of Toronto field party found skull and partial skeleton ROM 768 near Sand Creek on the Red Deer River, Alberta."
+      },
+      {
+        "year": "1922",
+        "title": "Parasaurolophus named",
+        "body": "William Parks described the genus and its type species, Parasaurolophus walkeri."
+      },
+      {
+        "year": "1995",
+        "title": "Complete P. tubicen skull",
+        "body": "A nearly complete skull, NMMNH P-25100, was found in New Mexico; CT scanning informed Sullivan and Williamson's 1999 revision."
+      }
+    ]
+  },
+  "plateosaurus": {
+    "source": "Wikipedia: Plateosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Plateosaurus",
+    "events": [
+      {
+        "year": "1834",
+        "title": "First fossils found",
+        "body": "Physician Johann Friedrich Engelhardt discovered vertebrae and leg bones at Heroldsberg near Nuremberg, Germany."
+      },
+      {
+        "year": "1837",
+        "title": "Plateosaurus named",
+        "body": "Hermann von Meyer named Plateosaurus from Engelhardt's material."
+      },
+      {
+        "year": "1911–1932",
+        "title": "Trossingen excavations",
+        "body": "Six field seasons at Trossingen in the Black Forest uncovered 35 complete or partial skeletons and fragmentary remains of about 70 more individuals."
+      }
+    ]
+  },
+  "protoceratops": {
+    "source": "Wikipedia: Protoceratops",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Protoceratops",
+    "events": [
+      {
+        "year": "1922",
+        "title": "Holotype skull found",
+        "body": "Photographer James B. Shackelford spotted a partial juvenile skull at the Flaming Cliffs on 2 September; it became AMNH 6251."
+      },
+      {
+        "year": "1923",
+        "title": "Protoceratops named",
+        "body": "Walter W. Granger and William K. Gregory described Protoceratops andrewsi; the same season's expedition also recovered fossilised eggs, then attributed to this genus."
+      }
+    ]
+  },
+  "stegosaurus": {
+    "source": "Wikipedia: Stegosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Stegosaurus",
+    "events": [
+      {
+        "year": "1877",
+        "title": "Stegosaurus named",
+        "body": "Arthur Lakes and H. C. Beckwith collected fragmentary bones north of Morrison, Colorado; Othniel Charles Marsh named Stegosaurus armatus."
+      },
+      {
+        "year": "1886–1887",
+        "title": "Stegosaurus stenops",
+        "body": "Marshall Felch collected a nearly complete articulated skeleton at Garden Park, Colorado, in 1886; Marsh named it Stegosaurus stenops in 1887."
+      },
+      {
+        "year": "1891",
+        "title": "First skeletal reconstruction",
+        "body": "Marsh published the first reconstructed Stegosaurus skeleton, using S. ungulatus with missing parts filled in from S. stenops."
+      }
+    ]
+  },
+  "therizinosaurus": {
+    "source": "Wikipedia: Therizinosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Therizinosaurus",
+    "events": [
+      {
+        "year": "1948",
+        "title": "Giant claws found",
+        "body": "A Soviet-Mongolian expedition recovered three large manual unguals, PIN 551-483, from the Nemegt Formation in the Gobi Desert."
+      },
+      {
+        "year": "1954",
+        "title": "Therizinosaurus named",
+        "body": "Evgeny Maleev described Therizinosaurus cheloniformis, initially interpreting it as a large turtle-like reptile."
+      },
+      {
+        "year": "1970",
+        "title": "Reinterpreted as a theropod",
+        "body": "Anatoly Rozhdestvensky was among the first to reinterpret the claws as belonging to a theropod dinosaur."
+      }
+    ]
+  },
+  "triceratops": {
+    "source": "Wikipedia: Triceratops",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Triceratops",
+    "events": [
+      {
+        "year": "1887",
+        "title": "First brow horns found",
+        "body": "George Lyman Cannon found a pair of brow horns near Denver, Colorado; Othniel Charles Marsh named the specimen Bison alticornis."
+      },
+      {
+        "year": "1888",
+        "title": "Holotype collected",
+        "body": "John Bell Hatcher recovered a large skull, YPM 1820, from the Lance Formation of Wyoming."
+      },
+      {
+        "year": "1889",
+        "title": "Triceratops named",
+        "body": "Marsh described the genus Triceratops after preparation revealed the third horn."
+      }
+    ]
+  },
+  "tyrannosaurus": {
+    "source": "Wikipedia: Tyrannosaurus",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+    "events": [
+      {
+        "year": "1902",
+        "title": "The type skeleton",
+        "body": "Barnum Brown found the specimen now catalogued as CM 9380 in Montana."
+      },
+      {
+        "year": "1905",
+        "title": "A new genus and species",
+        "body": "Henry Fairfield Osborn formally named Tyrannosaurus rex."
+      },
+      {
+        "year": "1990",
+        "title": "SUE is discovered",
+        "body": "Sue Hendrickson found the specimen in South Dakota. It is now held by the Field Museum."
+      }
+    ]
+  },
+  "utahraptor": {
+    "source": "Wikipedia: Utahraptor",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Utahraptor",
+    "events": [
+      {
+        "year": "1975",
+        "title": "First remains found",
+        "body": "Jim Jensen found the first specimens at the Dalton Wells Quarry near Moab, Utah."
+      },
+      {
+        "year": "1991",
+        "title": "Further remains recovered",
+        "body": "After Carl Limone found a large claw in October 1991, James Kirkland, Robert Gaston and Donald Burge uncovered further remains in Grand County, Utah."
+      },
+      {
+        "year": "1993",
+        "title": "Utahraptor named",
+        "body": "Kirkland, Gaston and Burge named Utahraptor ostrommaysi in June 1993."
+      }
+    ]
+  }
+}

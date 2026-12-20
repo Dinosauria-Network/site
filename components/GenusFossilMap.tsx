@@ -2,15 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FossilLocation } from "@/lib/genus-data";
-import { ageColorForMa, colorForAgeRange } from "@/lib/geologic-time";
+import {
+  buildAgeGroups,
+  markerShapePath,
+  markerStyleForLocation,
+} from "@/lib/genus-fossil";
 
-const PERIOD_COLORS: Record<string, string> = {
-  Triassic: "#812B92",
-  Jurassic: "#34B2C9",
-  Cretaceous: "#82cc73",
-  Permian: "#f04c23",
-  Cenozoic: "#ffe951",
-};
+const MAP_INK = "#1a1612";
+const MAP_ACCENT = "#8f3f2a";
+const MAP_BORDER = "#b8b6ad";
+const MAP_LAND = "#e7e6e3";
+const MAP_OCEAN = "#f8f5ec";
 
 interface GenusFossilMapProps {
   locations: FossilLocation[];
@@ -113,20 +115,20 @@ function escapeXml(s: string) {
     .replace(/'/g, "&apos;");
 }
 
-// Colour markers whose age (midpoint Ma) falls inside the highlighted range.
+// Colour/shape markers whose age (midpoint Ma) falls inside the highlighted range.
 function applyMarkerHighlight(markers: any, range?: [number, number]) {
   if (!markers) return;
   if (!range) {
-    markers.transition().duration(250).attr("stroke", "#2f271d").attr("stroke-width", 1);
+    markers.transition().duration(200).attr("stroke", MAP_INK).attr("stroke-width", 1);
     return;
   }
   const [lo, hi] = range;
   const inRange = (d: any) => d.midMa !== undefined && d.midMa >= lo && d.midMa <= hi;
   markers
     .transition()
-    .duration(250)
-    .attr("stroke", (d: any) => (inRange(d) ? "#ff6b35" : "#2f271d"))
-    .attr("stroke-width", (d: any) => (inRange(d) ? 3 : 1));
+    .duration(200)
+    .attr("stroke", (d: any) => (inRange(d) ? MAP_ACCENT : MAP_INK))
+    .attr("stroke-width", (d: any) => (inRange(d) ? 2.5 : 1));
 }
 
 function visibleCountryCodes(
@@ -281,7 +283,8 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
           .attr("tabindex", "0")
           .attr("aria-label", `Map of fossil find locations for ${genusName}`)
           .attr("aria-describedby", "genus-fossil-map-hint")
-          .style("background", "#e9e6de")
+          .style("background", MAP_OCEAN)
+          .style("font-family", 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif')
           .style("touch-action", "none")
           .style("outline", "none");
 
@@ -290,9 +293,17 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
         // Sphere outline (ocean).
         zoomLayer.append("path")
           .attr("d", path({ type: "Sphere" } as any) || "")
-          .attr("fill", "#f4f1e8")
-          .attr("stroke", "#808080")
+          .attr("fill", MAP_OCEAN)
+          .attr("stroke", MAP_BORDER)
           .attr("stroke-width", 0.8)
+          .attr("vector-effect", "non-scaling-stroke");
+
+        // Graticule (latitude/longitude lines), under the land.
+        zoomLayer.append("path")
+          .datum(d3geo.geoGraticule10())
+          .attr("fill", "none")
+          .attr("stroke", "#d5cfc0")
+          .attr("stroke-width", 0.5)
           .attr("vector-effect", "non-scaling-stroke");
 
         // Countries.
@@ -302,9 +313,9 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
           .append("path")
           .attr("class", "country")
           .attr("d", (d: any) => path(d) || "")
-          .attr("fill", "#e9e6de")
-          .attr("stroke", "#808080")
-          .attr("stroke-width", 0.5)
+          .attr("fill", MAP_LAND)
+          .attr("stroke", MAP_BORDER)
+          .attr("stroke-width", 0.6)
           .attr("vector-effect", "non-scaling-stroke");
 
         // Global 50m admin-1 (loaded on zoom >=2).
@@ -356,48 +367,61 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
           if (tooltip) tooltip.style.display = "none";
         }
 
-        // Markers.
-        const markerData = locations.map((loc) => {
-          const lng = loc.lng;
-          const lat = loc.lat;
-          const weight = loc.count ?? 1;
-          const r = Math.min(8, 3 + Math.sqrt(weight) * 1.2);
-          const place = [loc.state, loc.country].filter(Boolean).join(", ");
-          const lo = loc.minMa ?? loc.maxMa;
-          const hi = loc.maxMa ?? loc.minMa;
-          const mid = lo !== undefined && hi !== undefined ? (lo + hi) / 2 : undefined;
-          let timeLabel = loc.period || "";
-          if (lo !== undefined && hi !== undefined && mid !== undefined) {
-            const range =
-              Math.abs(Math.round(hi) - Math.round(lo)) > 2
-                ? `${Math.round(hi)}–${Math.round(lo)} Ma`
-                : `~${Math.round(mid)} Ma`;
-            timeLabel = loc.period ? `${loc.period} · ${range}` : range;
-          }
-          return { lng, lat, r, place, count: weight, timeLabel, period: loc.period, midMa: mid, location: loc };
-        });
+        // Markers — shape/colour match the age groups on the timeline.
+        const ageGroups = buildAgeGroups(locations);
+        const markerData = locations
+          .map((loc) => {
+            const lng = loc.lng;
+            const lat = loc.lat;
+            const weight = loc.count ?? 1;
+            const r = Math.min(10, 4.5 + Math.sqrt(weight) * 1.5);
+            const xy = projection([lng, lat]);
+            const place = [loc.state, loc.country].filter(Boolean).join(", ");
+            const lo = loc.minMa ?? loc.maxMa;
+            const hi = loc.maxMa ?? loc.minMa;
+            const mid = lo !== undefined && hi !== undefined ? (lo + hi) / 2 : undefined;
+            let timeLabel = loc.period || "";
+            if (lo !== undefined && hi !== undefined && mid !== undefined) {
+              const range =
+                Math.abs(hi - lo) > 2
+                  ? `${Math.round(hi * 10) / 10}–${Math.round(lo * 10) / 10} Ma`
+                  : `~${Math.round(mid * 10) / 10} Ma`;
+              timeLabel = loc.period ? `${loc.period} · ${range}` : range;
+            }
+            const style = markerStyleForLocation(loc, ageGroups);
+            return {
+              lng,
+              lat,
+              x: xy ? xy[0] : 0,
+              y: xy ? xy[1] : 0,
+              r,
+              shape: style.shape,
+              color: style.color,
+              place,
+              count: weight,
+              timeLabel,
+              period: loc.period,
+              midMa: mid,
+              location: loc,
+            };
+          })
+          .sort((a, b) => b.r - a.r);
 
-        const markers = zoomLayer.selectAll("circle.marker")
+        const markerTransform = (k: number) => (d: any) => {
+          const radius = d.r / k;
+          return `translate(${d.x} ${d.y}) scale(${radius})`;
+        };
+
+        const markers = zoomLayer.selectAll("path.marker")
           .data(markerData)
           .enter()
-          .append("circle")
+          .append("path")
           .attr("class", "marker")
-          .attr("cx", (d: any) => {
-            const xy = projection([d.lng, d.lat]);
-            return xy ? xy[0] : 0;
-          })
-          .attr("cy", (d: any) => {
-            const xy = projection([d.lng, d.lat]);
-            return xy ? xy[1] : 0;
-          })
-          .attr("r", (d: any) => d.r)
-           .attr("fill", (d: any) => {
-            const c = colorForAgeRange(d.location?.minMa, d.location?.maxMa);
-            if (c) return c;
-            return d.midMa !== undefined ? ageColorForMa(d.midMa) : (PERIOD_COLORS[d.period] || "#999");
-          })
-          .attr("fill-opacity", 0.85)
-          .attr("stroke", "#2f271d")
+          .attr("d", (d: any) => markerShapePath(d.shape))
+          .attr("transform", markerTransform(1))
+          .attr("fill", (d: any) => d.color)
+          .attr("fill-opacity", 0.9)
+          .attr("stroke", MAP_INK)
           .attr("stroke-width", 1)
           .attr("vector-effect", "non-scaling-stroke")
           .style("cursor", "pointer")
@@ -454,15 +478,16 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
           .attr("x", (d: any) => d.x)
           .attr("y", (d: any) => d.y)
           .attr("text-anchor", "middle")
-          .attr("font-size", 11)
+          .attr("font-size", 9.5)
           .attr("font-weight", 600)
-          .attr("fill", "#2f271d")
-          .attr("stroke", "#f4f1e8")
+          .attr("letter-spacing", "1.4px")
+          .attr("fill", "#6b6257")
+          .attr("stroke", MAP_OCEAN)
           .attr("stroke-width", 3)
           .attr("stroke-linejoin", "round")
           .attr("paint-order", "stroke")
           .style("display", "none")
-          .text((d: any) => d.name);
+          .text((d: any) => d.name.toUpperCase());
 
         let cityText: any = null;
         let cityData: any[] = [];
@@ -485,21 +510,21 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
           lastTransform = t;
           const boxes: number[][] = [];
 
-          // Country labels at zoom >= 2x, largest first (pre-sorted once).
+          // Country labels at the fitted view and above, largest first (pre-sorted once).
           const countries = countryLabels;
           for (const d of countries) {
             d.show = false;
-            if (k < 2 || d.area * k * k < 700) continue;
+            if (k < 1 || d.area * k * k < 900) continue;
             const sx = t.x + d.x * k;
             const sy = t.y + d.y * k;
             if (sx < 10 || sx > width - 10 || sy < 10 || sy > height - 6) continue;
-            const tw = d.name.length * 5.6;
+            const tw = d.name.length * 6.9;
             if (overlaps(boxes, sx, sy, tw)) continue;
             boxes.push([sx - tw / 2, sy - 6, sx + tw / 2, sy + 6]);
             d.show = true;
           }
           countryText.style("display", (d: any) => (d.show ? null : "none"))
-            .attr("font-size", 11 / k)
+            .attr("font-size", 9.5 / k)
             .attr("stroke-width", 3 / k);
 
           // Cities at zoom >= 4x, lazy load.
@@ -527,16 +552,16 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
                   .style("display", "none");
                 cityText.append("circle")
                   .attr("r", 2.5)
-                  .attr("fill", "#2f271d")
-                  .attr("stroke", "#f4f1e8")
+                  .attr("fill", "#6b6257")
+                  .attr("stroke", MAP_OCEAN)
                   .attr("stroke-width", 1);
                 cityText.append("text")
                   .attr("x", 5)
                   .attr("y", 3.5)
                   .attr("font-size", 10)
                   .attr("font-weight", 500)
-                  .attr("fill", "#2f271d")
-                  .attr("stroke", "#f4f1e8")
+                  .attr("fill", "#6b6257")
+                  .attr("stroke", MAP_OCEAN)
                   .attr("stroke-width", 3)
                   .attr("stroke-linejoin", "round")
                   .attr("paint-order", "stroke")
@@ -576,8 +601,9 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
           .attr("x", width - 8)
           .attr("y", height - 8)
           .attr("text-anchor", "end")
-          .attr("font-size", 10)
-          .attr("fill", "#555")
+          .attr("font-size", 9)
+          .attr("fill", "#6b6257")
+          .style("display", "none")
           .text("detail: 110m");
 
         // Pan & zoom. The translate extent is the whole-world sphere, so
@@ -592,7 +618,7 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
           .on("zoom", (event: any) => {
             zoomLayer.attr("transform", event.transform);
             const k = event.transform.k || 1;
-            markers.attr("r", (d: any) => d.r / k);
+            markers.attr("transform", markerTransform(k));
 
             // Coalesce heavy work (labels, admin loading, React state) to one
             // pass per animation frame to keep pan/zoom snappy.
@@ -636,7 +662,7 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
                       .attr("class", "country50")
                       .attr("d", (d: any) => path(d) || "")
                       .attr("fill", "none")
-                      .attr("stroke", "#333333")
+                      .attr("stroke", "#807d76")
                       .attr("stroke-width", 0.5)
                       .attr("vector-effect", "non-scaling-stroke")
                       .attr("opacity", 0.9);
@@ -658,7 +684,7 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
                           .attr("class", "region50")
                           .attr("d", (d: any) => path(d) || "")
                           .attr("fill", "none")
-                          .attr("stroke", "#a8a8a8")
+                          .attr("stroke", "#b8b6ad")
                           .attr("stroke-width", 0.3)
                           .attr("vector-effect", "non-scaling-stroke")
                           .attr("opacity", 0.75)
@@ -674,7 +700,7 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
                     country50Group.style("display", "none");
                     country50Loaded = false;
                     // Fall back to the 110m country border.
-                    zoomLayer.selectAll("path.country").attr("stroke", "#808080").attr("stroke-width", 0.5);
+                    zoomLayer.selectAll("path.country").attr("stroke", "#b8b6ad").attr("stroke-width", 0.5);
                     detailText.text("detail: 110m");
                   });
                 } else {
@@ -693,7 +719,7 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
                         .attr("class", "region50")
                         .attr("d", (d: any) => path(d) || "")
                         .attr("fill", "none")
-                        .attr("stroke", "#a8a8a8")
+                        .attr("stroke", "#b8b6ad")
                         .attr("stroke-width", 0.3)
                         .attr("vector-effect", "non-scaling-stroke")
                         .attr("opacity", 0.75)
@@ -723,7 +749,7 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
               } else {
                 admin50Group.style("display", "none");
                 country50Group.style("display", "none");
-                zoomLayer.selectAll("path.country").attr("stroke", "#808080").attr("stroke-width", 0.5);
+                zoomLayer.selectAll("path.country").attr("stroke", "#b8b6ad").attr("stroke-width", 0.5);
               }
 
             // Per-country 10m when zoomed in further: fetch visible countries only.
@@ -751,7 +777,7 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
                       .attr("class", `region10-${code}`)
                       .attr("d", (d: any) => path(d) || "")
                       .attr("fill", "none")
-                      .attr("stroke", "#a8a8a8")
+                      .attr("stroke", "#b8b6ad")
                       .attr("stroke-width", 0.25)
                       .attr("vector-effect", "non-scaling-stroke")
                       .attr("opacity", 0.7)
@@ -794,7 +820,7 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
           .attr("x", 8)
           .attr("y", height - 8)
           .attr("font-size", 10)
-          .attr("fill", "#555")
+          .attr("fill", "#6b6257")
           .text("Drag to pan · scroll to zoom · arrow keys to pan");
 
         cleanupZoom = () => {
@@ -843,6 +869,10 @@ export default function GenusFossilMap({ locations, genusName, highlightAgeRange
       aria-label={`Map of fossil find locations for ${genusName}`}
     >
       <div ref={svgHostRef} style={{ width: "100%", height: "100%" }} />
+      <p id="genus-fossil-map-hint" className="genus-sr-only">
+        Drag to pan, scroll or pinch to zoom. Hover or click a marker to highlight its
+        age on the timeline.
+      </p>
       <div
         ref={tooltipRef}
         className="genus-fossil-map-tooltip"

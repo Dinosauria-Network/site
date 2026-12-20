@@ -1,5 +1,6 @@
-.section {
-  margin: 0;
+.viewer {
+  width: 100%;
+  min-width: 0;
 }
 
 /* Screen-reader-only text (live status). */
@@ -15,90 +16,34 @@
   border: 0;
 }
 
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-3, 0.75rem) var(--space-5, 1.5rem);
-  margin: 0 0 var(--space-4, 1rem);
-  padding-bottom: var(--space-2, 0.5rem);
-  border-bottom: 2px groove var(--groove, #e7e6e3);
-}
-
-.heading {
-  margin: 0;
-  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
-  font-size: var(--step-2, 1.5rem);
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--ink, #1a1612);
-}
-
-/* Specimen switch — a flat rectangular tab strip, like a ledger index. */
-.tabs {
-  display: inline-flex;
-  flex-wrap: wrap;
-  border: 2px groove var(--groove, #e7e6e3);
-}
-
-.tab,
-.tabActive {
-  min-height: 40px;
-  margin: 0;
-  padding: 0.4rem 0.85rem;
-  border: 0;
-  border-right: 1px solid var(--rule-strong, #b8b0a0);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink-muted, #6b6257);
-  font: inherit;
-  font-size: var(--step--1, 0.84rem);
-  line-height: 1.2;
-  cursor: pointer;
-}
-
-.tab:last-child,
-.tabActive:last-child {
-  border-right: 0;
-}
-
-.tab:hover {
-  color: var(--ink, #1a1612);
-}
-
-.tabActive {
-  color: var(--ink, #1a1612);
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--accent, #8f3f2a);
-}
-
-.tab:focus-visible,
-.tabActive:focus-visible {
-  outline: 2px solid var(--accent, #8f3f2a);
-  outline-offset: -2px;
-}
-
-.figure {
-  margin: 0;
-}
-
+/* The stage has no frame: the specimen floats on the page canvas like a
+   mounted skeleton on a plate. */
 .stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 2;
-  border: 2px groove var(--groove, #e7e6e3);
+  aspect-ratio: 1.6 / 1;
   overflow: hidden;
+  background: transparent;
 
   img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
+    mix-blend-mode: darken;
+    transform: scale(1.12);
+    transform-origin: center 46%;
+    pointer-events: none;
   }
 
   :global(model-viewer) {
+    display: block;
     width: 100%;
     height: 100%;
+    background: transparent;
+    mix-blend-mode: darken;
+    transform: scale(1.12);
+    transform-origin: center 46%;
     --poster-color: transparent;
     --progress-bar-color: #4f362a;
   }
@@ -109,98 +54,140 @@
   }
 }
 
-.controls {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 1;
-  display: flex;
-  gap: 4px;
+@media (max-width: 700px) {
+  .stage {
+    aspect-ratio: 1.4 / 1;
+  }
+
+  .stage img,
+  .stage :global(model-viewer) {
+    transform: scale(1.05);
+  }
+}
+
+.controlsBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: clamp(0.25rem, 1.5vw, 1rem);
+  padding: 0.65rem 0 0.35rem;
+  border-top: 1px solid var(--rule-strong, #b8b0a0);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--ink, #1a1612);
+}
+
+.tabsWrap {
+  justify-self: start;
+  min-width: 0;
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+}
+
+.tab,
+.tabActive,
+.singleLabel {
+  display: inline-block;
+  margin: 0;
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-soft, #3a322a);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.tab,
+.tabActive {
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--ink, #1a1612);
+}
+
+.tabActive,
+.singleLabel {
+  color: var(--ink, #1a1612);
+  font-weight: 600;
+  border-bottom-color: var(--ink, #1a1612);
+}
+
+.tab:focus-visible,
+.tabActive:focus-visible,
+.control:focus-visible {
+  outline: 2px solid var(--accent, #8f3f2a);
+  outline-offset: 3px;
+}
+
+.hint {
+  justify-self: center;
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--ink-muted, #6b6257);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.buttons {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .control {
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
-  border: 2px groove var(--groove, #e7e6e3);
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  border: 0;
   border-radius: 0;
-  background: var(--paper, #f8f5ec);
+  background: transparent;
   color: var(--ink, #1a1612);
   font: inherit;
-  font-size: var(--step--1, 0.84rem);
-  line-height: 1.2;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .control:hover {
-  background: var(--paper-deep, #f1ecdf);
-  border-color: var(--ink-muted, #6b6257);
+  color: var(--accent, #8f3f2a);
+  text-decoration-color: var(--accent, #8f3f2a);
 }
 
-.control:focus-visible {
-  outline: 2px solid var(--accent, #8f3f2a);
-  outline-offset: 2px;
-}
-
-.caption {
-  display: grid;
-  gap: var(--space-4, 1rem) var(--space-6, 2rem);
-  margin: 0;
-  padding: var(--space-4, 1rem) 0 0;
-  border-top: 2px groove var(--groove, #e7e6e3);
-  margin-top: var(--space-4, 1rem);
-  font-size: var(--step--1, 0.84rem);
-  line-height: 1.6;
-  color: var(--ink-soft, #3a322a);
-}
-
-@media (min-width: 800px) {
-  .caption {
-    grid-template-columns: 1.1fr 1fr;
-  }
-}
-
-.captionMain {
-  min-width: 0;
-}
-
-.note {
-  margin: 0 0 var(--space-2, 0.5rem);
-
-  &:last-child {
-    margin-bottom: 0;
+@media (max-width: 860px) {
+  .controlsBar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.35rem;
   }
 
-  a {
-    color: var(--accent, #8f3f2a);
-  }
-}
-
-/* Structured provenance: specimen, model, credit, source. */
-.facts {
-  margin: 0;
-  border-top: 2px groove var(--groove, #e7e6e3);
-}
-
-.fact {
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
-  padding: var(--space-2, 0.5rem) 0;
-  border-bottom: 2px groove var(--groove, #e7e6e3);
-
-  dt {
-    margin: 0;
-    font-style: italic;
-    color: var(--ink-muted, #6b6257);
+  .tabsWrap {
+    grid-column: 1;
+    grid-row: 1;
   }
 
-  dd {
-    margin: 0;
-    color: var(--ink-soft, #3a322a);
-    overflow-wrap: anywhere;
+  .buttons {
+    grid-column: 2;
+    grid-row: 1;
   }
 
-  a {
-    color: var(--accent, #8f3f2a);
+  .hint {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    text-align: left;
+    white-space: normal;
   }
 }

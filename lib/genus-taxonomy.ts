@@ -209,6 +209,7 @@ const DINOSAUR_DESCRIPTORS: Record<string, string> = {
   Spinosauridae: "spinosaurid",
   Carcharodontosauridae: "carcharodontosaurid",
   Allosauridae: "allosaurid",
+  Metriacanthosauridae: "metriacanthosaurid",
   Megalosauridae: "megalosaurid",
   Compsognathidae: "compsognathid",
   Coelophysidae: "coelophysid",

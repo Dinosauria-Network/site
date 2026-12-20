@@ -100,6 +100,17 @@ interface GenusData {
 const DATA_PATH = path.join(process.cwd(), "_data", "genus-data.json");
 /** Classification sidecar, keyed by genus slug (see scripts/enrich-genus-taxonomy.ts). */
 const TAXONOMY_PATH = path.join(process.cwd(), "_data", "genus-taxonomy.json");
+/**
+ * Curated classification corrections keyed by genus slug. Merged after the
+ * sidecar so reviewed fixes (e.g. Micropachycephalosaurus → Pachycephalosauria
+ * per Fonseca et al. 2024, not PBDB's stale Ceratopsia) win at load; the
+ * enrichment script also writes them into the sidecar on rerun.
+ */
+const TAXONOMY_OVERRIDES_PATH = path.join(
+  process.cwd(),
+  "_data",
+  "genus-taxonomy-overrides.json",
+);
 
 let cachedData: GenusData | null = null;
 let cachedKey = "";
@@ -113,9 +124,9 @@ function fileMtime(target: string): number {
 }
 
 /** Read the classification sidecar; tolerate a missing/corrupt file. */
-function loadTaxonomy(): Record<string, import("./genus-taxonomy").GenusClassification> {
+function readClassificationFile(target: string): Record<string, import("./genus-taxonomy").GenusClassification> {
   try {
-    const raw = JSON.parse(fs.readFileSync(TAXONOMY_PATH, "utf-8"));
+    const raw = JSON.parse(fs.readFileSync(target, "utf-8"));
     return raw && typeof raw === "object" ? raw : {};
   } catch {
     return {};
@@ -126,14 +137,18 @@ function loadData(): GenusData {
   // In dev the server process outlives data edits (both the PBDB enrichment
   // and the taxonomy sidecar rewrite files), so re-read when either mtime
   // changes.
-  const key = `${fileMtime(DATA_PATH)}:${fileMtime(TAXONOMY_PATH)}`;
+  const key = `${fileMtime(DATA_PATH)}:${fileMtime(TAXONOMY_PATH)}:${fileMtime(TAXONOMY_OVERRIDES_PATH)}`;
   if (cachedData && key === cachedKey) return cachedData;
   try {
     const raw = fs.readFileSync(DATA_PATH, "utf-8");
     const parsed = JSON.parse(raw) as GenusData;
     // Merge classification into meta so callers see one `Genus` shape; the
     // sidecar exists so enrich:taxonomy never rewrites the 2.3 MB genera file.
-    const taxonomy = loadTaxonomy();
+    // Curated overrides win over the PBDB-derived sidecar.
+    const taxonomy = {
+      ...readClassificationFile(TAXONOMY_PATH),
+      ...readClassificationFile(TAXONOMY_OVERRIDES_PATH),
+    };
     for (const genus of parsed.postTypes.genus) {
       const classification = taxonomy[genus.post_name];
       if (classification) {

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   buildClassificationChain,
+  chainNames,
   classificationClass,
   countGeneraByClade,
   describeGenusGroup,
@@ -12,7 +13,7 @@ import {
   classificationLineage,
   type PbdbTaxonRecord,
 } from "../lib/genus-taxonomy";
-import type { Genus } from "../lib/genus-data";
+import { getGenusBySlug, type Genus } from "../lib/genus-data";
 
 /** Minimal PBDB `rel=all_parents` record (root → genus), like the live API. */
 function rec(nam: string, rnk: number, tdf?: string): PbdbTaxonRecord {
@@ -420,5 +421,26 @@ describe("isDinosaurLineage", () => {
       ),
     ).toBe(true);
     expect(isDinosaurLineage(genusWith(null, { post_name: "newgenus" }))).toBe(true);
+  });
+});
+
+describe("curated classification overrides", () => {
+  it("places Micropachycephalosaurus in Pachycephalosauria, not Ceratopsia", () => {
+    const genus = getGenusBySlug("micropachycephalosaurus");
+    expect(genus).not.toBeNull();
+    const names = chainNames(genus!);
+    expect(names).toContain("Pachycephalosauria");
+    expect(names).not.toContain("Ceratopsia");
+    expect(describeGenusGroup(genus!)).toBe("pachycephalosaur dinosaur");
+    expect(getClassification(genus!)?.status).toMatch(/Fonseca et al\. \(2024/);
+  });
+
+  it("classifies Jiangzhousaurus from its 2026 original description (not PBDB)", () => {
+    const genus = getGenusBySlug("jiangzhousaurus");
+    expect(genus).not.toBeNull();
+    const classification = getClassification(genus!);
+    expect(chainNames(genus!)).toContain("Metriacanthosauridae");
+    expect(classification?.source).toMatch(/Dai et al\. 2026/);
+    expect(describeGenusGroup(genus!)).toBe("metriacanthosaurid dinosaur");
   });
 });

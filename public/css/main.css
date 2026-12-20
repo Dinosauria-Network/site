@@ -1997,37 +1997,44 @@ picture {
   gap: 2rem;
 }
 
+
 /* ===========================================================================
-   Genus page — natural-history plate template
-   A flat, print-inspired treatment (not a card dashboard): Vollkorn
-   everywhere, 2px groove rules matching the home page, square edges, italic
-   catalog labels, dotted leaders. One type scale and one spacing scale for the whole
-   template. Scoped under .genus-page.
+   Genus page — natural-history plate template (Figma)
+   A flat, print-inspired treatment on the chalk canvas: giant italic serif
+   titling, monospace catalog labels/eyebrows, sans-serif reading copy,
+   full-bleed limestone Fossil Atlas and cream Reference bands. Structural
+   rules use the 1px/2px hairlines; link underlines stay 1px. All colours are
+   existing site tokens/brand palette tokens. Scoped under .genus-page.
    =========================================================================== */
 
 .genus-page {
-  /* Palette */
+  /* Palette (existing tokens; brand colours only) */
   --paper: #f8f5ec;
   --paper-deep: #f1ecdf;
   --ink: #1a1612;
   --ink-soft: #3a322a;
   --ink-muted: #6b6257;
   --rule: #d5cfc0;
-  --rule-soft: #e7e1d4;
   --rule-strong: #b8b0a0;
   --groove: #e7e6e3;
+  --canvas: #e7e6e3;
+  --limestone: #b8b6ad;
+  --gold: #a17f42;
   --accent: #8f3f2a;
 
-  /* Type scale */
-  --step--2: 0.74rem;
-  --step--1: 0.86rem;
-  --step-0: 1rem;
+  /* Type */
+  --font-serif: "Vollkorn", Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+
+  --step--2: 0.72rem;
+  --step--1: 0.84rem;
+  --step-0: 0.95rem;
   --step-1: 1.2rem;
   --step-2: 1.5rem;
   --step-3: 2rem;
-  --step-hero: clamp(2.3rem, 5vw + 0.5rem, 4.25rem);
 
-  /* Spacing scale (0.25rem base) */
+  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -2038,15 +2045,45 @@ picture {
   --space-8: 3.5rem;
 
   box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 1120px;
-  margin: 0 auto;
+  width: auto;
+  max-width: none;
+  margin-left: -1rem;
+  margin-right: -1rem;
   padding: 0;
+  background: var(--canvas);
   color: var(--ink-soft);
+  font-family: var(--font-sans);
   font-size: var(--step-0);
-  line-height: 1.65;
+  line-height: 1.6;
+  font-variant-numeric: lining-nums;
   text-shadow: none;
+}
+
+@media (min-width: 640px) {
+  .genus-page {
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .genus-page {
+    margin-left: -1.5vw;
+    margin-right: -1.5vw;
+  }
+}
+
+@media (min-width: 1280px) {
+  .genus-page {
+    margin-left: -1.5vw;
+    margin-right: -240px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .genus-page {
+    margin-right: -25vw;
+  }
 }
 
 .genus-page *,
@@ -2057,253 +2094,523 @@ picture {
 
 .genus-page a {
   color: var(--accent);
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 .genus-page :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-/* --- Shared headings ------------------------------------------------------- */
+.genus-shell {
+  width: 100%;
+  margin: 0;
+  padding-left: clamp(1.25rem, 4.5vw, 4rem);
+  padding-right: clamp(1.25rem, 4.5vw, 4rem);
+}
 
-.genus-heading {
-  margin: 0 0 var(--space-4);
-  padding-bottom: var(--space-2);
-  border-bottom: 2px groove var(--groove);
-  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
-  font-size: var(--step-2);
-  font-weight: 600;
-  line-height: 1.15;
+@media (min-width: 1280px) {
+  .genus-shell {
+    padding-left: clamp(1.5rem, 4vw, 3.5rem);
+    padding-right: 264px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .genus-shell {
+    padding-right: 25%;
+  }
+}
+
+.genus-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Shared kicker row / section labels ----------------------------------- */
+
+.genus-kicker-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.genus-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.genus-kicker--end {
+  text-align: right;
+}
+
+/* --- Breadcrumb ------------------------------------------------------------ */
+
+.genus-crumbs {
+  background: var(--canvas);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.genus-crumbs-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  margin: 0;
+  padding: 0.7rem 0;
+  list-style: none;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.genus-crumbs-list a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-strong);
+}
+
+.genus-crumbs-list a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.genus-crumbs-list li[aria-current] {
   color: var(--ink);
-}
-
-.genus-subheading {
-  margin: 0 0 var(--space-1);
-  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
-  font-size: var(--step-1);
   font-weight: 600;
-  line-height: 1.25;
-  color: var(--ink);
 }
 
-.genus-section {
-  padding-top: var(--space-5);
-  border-top: 2px groove var(--groove);
+.genus-crumb-sep {
+  color: var(--ink-muted);
 }
 
 /* --- Hero ------------------------------------------------------------------ */
 
 .genus-hero {
-  padding: var(--space-7) var(--space-4) var(--space-6);
-  border-bottom: 2px groove var(--groove);
-  text-align: center;
+  padding: clamp(1.5rem, 3.5vw, 3rem) 0 0;
+  background: var(--canvas);
 }
 
-.genus-hero-inner {
-  max-width: 1000px;
-  margin: 0 auto;
+.genus-hero-shell {
+  position: relative;
 }
 
 .genus-hero-title {
+  position: relative;
+  z-index: 2;
   margin: 0;
-  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: var(--step-hero);
-  line-height: 0.98;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.4rem, 6.4vw, 6.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.022em;
   color: var(--ink);
-  overflow-wrap: anywhere;
+  pointer-events: none;
+  overflow-wrap: break-word;
 }
 
-.genus-hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2) var(--space-5);
-  margin: var(--space-4) 0 0;
+.genus-hero-title--long {
+  font-size: clamp(1.75rem, 5.7vw, 5.6rem);
 }
 
-.genus-hero-fact {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
+.genus-hero-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.genus-hero-fact dd {
+.genus-hero-copy {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  max-width: min(32ch, 40%);
+  margin-bottom: clamp(4.2rem, 5vw, 5rem);
+  padding-bottom: 0;
+  pointer-events: none;
+}
+
+.genus-hero-body--solo .genus-hero-copy {
+  align-self: start;
+  max-width: 42ch;
+  margin-bottom: 0;
+  padding-top: clamp(0.75rem, 2vw, 1.5rem);
+  padding-bottom: 0;
+}
+
+.genus-eyebrow {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.genus-hero-lede {
   margin: 0;
-}
-
-.genus-meta-label {
-  font-size: var(--step--1);
-  font-style: italic;
-  color: var(--ink-muted);
-}
-
-.genus-hero-authority {
-  font-style: italic;
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 2vw, 1.7rem);
+  line-height: 1.42;
   color: var(--ink);
 }
 
-.genus-hero-period {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--ink);
-}
-
-.genus-period-mark {
-  width: 0.62rem;
-  height: 0.62rem;
-  border: 1px solid rgba(26, 22, 18, 0.35);
-  background: var(--period-color, #8a877f);
-}
-
-@media (min-width: 900px) {
-  .genus-hero {
-    padding: var(--space-8) var(--space-6) var(--space-7);
-  }
-}
-
-/* --- Body ------------------------------------------------------------------ */
-
-.genus-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-7);
-  padding: var(--space-6) var(--space-5) var(--space-8);
-}
-
-@media (min-width: 900px) {
-  .genus-body {
-    gap: var(--space-7);
-    padding: var(--space-7) var(--space-7) var(--space-8);
-  }
-}
-
-/* --- Overview -------------------------------------------------------------- */
-
-.genus-overview {
+.genus-hero-viewer {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
   min-width: 0;
+  width: 100%;
+  margin-top: clamp(-5rem, -5.2vw, -2rem);
 }
 
-.genus-lead {
-  max-width: 68ch;
-  margin: 0;
-  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
-  font-size: var(--step-1);
-  line-height: 1.6;
+.genus-hero-body--stacked .genus-hero-copy {
+  grid-row: 2;
+  align-self: start;
+  max-width: 42ch;
+  margin-bottom: 0;
+  padding-top: 0.5rem;
+  padding-bottom: 0;
+}
+
+.genus-hero-body--solo .genus-hero-copy {
+  grid-row: 1;
+}
+
+@media (max-width: 860px) {
+  .genus-hero-viewer {
+    margin-top: 0;
+  }
+
+  .genus-hero-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .genus-hero-viewer {
+    grid-row: 1;
+  }
+
+  .genus-hero-copy {
+    grid-row: 2;
+    align-self: start;
+    max-width: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .genus-hero-body--stacked .genus-hero-copy,
+  .genus-hero-body--solo .genus-hero-copy {
+    grid-row: 2;
+  }
+
+  .genus-hero-body--solo .genus-hero-copy {
+    grid-row: 1;
+    padding-top: 0.5rem;
+  }
+}
+
+/* --- Field guide ----------------------------------------------------------- */
+
+.genus-guide {
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.genus-guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.genus-guide-heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.genus-guide-lead {
+  margin: 0 0 1rem;
+  max-width: 36ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.genus-guide-body {
+  margin: 0 0 1.75rem;
+  max-width: 56ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
   color: var(--ink-soft);
 }
 
-/* --- Classification ledger ------------------------------------------------- */
-
-.genus-taxonomy {
-  max-width: 720px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 2px groove var(--groove);
-}
-
-.genus-taxonomy-row {
+.genus-facts {
   display: grid;
-  grid-template-columns: 6.75rem minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: baseline;
-  padding: var(--space-2) var(--space-1);
-  border-bottom: 2px groove var(--groove);
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1.1rem 1.4rem;
+  max-width: 560px;
+  margin: 1.5rem 0 0;
 }
 
-.genus-taxonomy-rank {
-  font-size: var(--step--1);
-  font-style: italic;
+.genus-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.3rem;
+  margin: 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.genus-fact dt {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
   color: var(--ink-muted);
 }
 
-.genus-taxonomy-name {
-  justify-self: start;
-  font-size: var(--step-0);
+.genus-fact dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.4vw, 1.22rem);
+  line-height: 1.25;
   color: var(--ink);
-  text-decoration: none;
 }
 
-a.genus-taxonomy-name {
-  padding-bottom: 1px;
+.genus-guide-notes {
+  min-width: 0;
+}
+
+.genus-note {
+  padding: 0.95rem 0 1.1rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.genus-note:last-child {
   border-bottom: 1px solid var(--rule-strong);
 }
 
-a.genus-taxonomy-name:hover {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
+.genus-note-title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
 }
 
-.genus-taxonomy-row--current {
-  padding-left: var(--space-2);
-  border-left: 3px solid var(--accent);
+.genus-note p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
 }
 
-.genus-taxonomy-row--current .genus-taxonomy-name {
-  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
-  font-style: italic;
+/* --- Fossil atlas (full-bleed limestone band) ------------------------------ */
+
+.genus-atlas {
+  background: var(--limestone);
+  color: var(--ink);
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0 clamp(2rem, 4vw, 3rem);
+}
+
+.genus-atlas .genus-kicker {
+  color: var(--ink-soft);
+}
+
+.genus-atlas-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  gap: 1rem 2rem;
+  align-items: end;
+  margin-bottom: 1.4rem;
+}
+
+.genus-section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.genus-atlas-desc {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.genus-atlas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(250px, 0.8fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.genus-atlas-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.genus-atlas-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 0.65rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.genus-fig-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.genus-atlas-stats {
+  min-width: 0;
+}
+
+.genus-atlas-count {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 1.05rem;
+}
+
+.genus-atlas-number {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 5vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.88;
+  color: var(--ink);
+}
+
+.genus-atlas-count-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-top: 0.4rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.genus-atlas-count-meta strong {
   font-weight: 600;
-  font-size: var(--step-0);
+  color: var(--ink);
 }
 
-.genus-taxonomic-note {
-  max-width: 720px;
-  margin: var(--space-4) 0 0;
-  padding: var(--space-2) var(--space-3);
-  border-left: 3px solid var(--accent);
-  font-size: var(--step--1);
-  color: #5a3224;
+.genus-region-bars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(26, 22, 18, 0.25);
 }
 
-.genus-taxonomic-note-label {
-  margin-right: 0.45rem;
+.genus-region-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem minmax(36px, 32%) 2.2rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(26, 22, 18, 0.2);
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.genus-region-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.genus-region-code {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.genus-region-track {
+  display: block;
+  height: 5px;
+  background: rgba(26, 22, 18, 0.12);
+}
+
+.genus-region-fill {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+.genus-region-count {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.genus-regions-more {
+  margin: 0.5rem 0 0;
+  font-size: 0.74rem;
   font-style: italic;
-  color: var(--accent);
+  color: var(--ink-soft);
 }
 
-.genus-source {
-  margin: var(--space-3) 0 0;
-  font-size: var(--step--2);
-  color: var(--ink-muted);
-}
-
-@media (max-width: 520px) {
-  .genus-taxonomy-row {
-    grid-template-columns: 5.25rem minmax(0, 1fr);
-    gap: var(--space-3);
-  }
-}
-
-/* --- Fossil distribution --------------------------------------------------- */
-
-.genus-fossil-section .genus-heading {
-  margin-bottom: var(--space-2);
-}
-
-.genus-fossil-note {
-  margin: 0 0 var(--space-4);
-  font-size: var(--step--1);
-  color: var(--ink-muted);
-}
+/* Map panel */
 
 .genus-fossil-map {
   position: relative;
   width: 100%;
-  height: min(54vw, 460px);
-  min-height: 300px;
-  border: 2px groove var(--groove);
+  height: clamp(300px, 30vw, 440px);
+  min-height: 280px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
   z-index: 0;
   overflow: hidden;
 }
 
 @media (max-width: 700px) {
   .genus-fossil-map {
-    height: 320px;
+    height: 300px;
   }
 }
 
@@ -2318,14 +2625,14 @@ a.genus-taxonomy-name:hover {
 }
 
 .genus-fossil-map-btn {
-  width: 44px;
-  height: 44px;
-  border: 2px groove var(--groove);
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule-strong);
   border-radius: 0;
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  font-size: 1.15rem;
+  font-size: 1rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -2367,19 +2674,19 @@ a.genus-taxonomy-name:hover {
   z-index: 5;
   max-width: 240px;
   padding: 6px 9px;
-  border: 2px groove var(--groove);
+  border: 1px solid var(--rule-strong);
   border-radius: 0;
   background: var(--paper);
-  font-size: var(--step--2);
+  font-size: 0.72rem;
   line-height: 1.4;
   color: var(--ink-soft);
   text-align: center;
 }
 
 .genus-fossil-map-tooltip-place {
-  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-weight: 600;
-  font-size: var(--step--1);
+  font-size: 0.84rem;
   color: var(--ink);
 }
 
@@ -2390,7 +2697,7 @@ a.genus-taxonomy-name:hover {
 .genus-fossil-map-tooltip-time {
   margin-top: 4px;
   padding-top: 4px;
-  border-top: 1px solid var(--rule-soft);
+  border-top: 1px solid var(--rule);
 }
 
 .genus-fossil-map-scroll-hint {
@@ -2408,106 +2715,541 @@ a.genus-taxonomy-name:hover {
   animation: fadeIn 0.15s ease-out;
 }
 
-/* --- Geologic time scale --------------------------------------------------- */
+/* Timeline */
 
-.genus-geotime {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 2px groove var(--groove);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+.genus-atlas-time {
+  margin-top: clamp(1.5rem, 2.5vw, 2.25rem);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(26, 22, 18, 0.25);
 }
 
-.genus-geotime-title {
-  margin: 0 0 var(--space-3);
-  font-family: "Vollkorn", Georgia, "Times New Roman", serif;
-  font-size: var(--step-0);
-  font-weight: 600;
-  line-height: 1.3;
+.genus-atlas-time-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.genus-atlas-subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-.genus-geotime-svg {
+.genus-timeline-panel {
+  padding: clamp(1rem, 1.8vw, 1.4rem) clamp(1rem, 2vw, 1.75rem) 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+}
+
+.genus-timeline-svg {
   display: block;
   width: 100%;
   height: auto;
-  min-width: 520px;
+  min-width: 540px;
+  overflow: visible;
 }
 
-@media (min-width: 560px) {
-  .genus-geotime-svg {
+@media (min-width: 760px) {
+  .genus-timeline-svg {
     min-width: unset;
   }
 }
 
-.genus-geotime-note {
-  margin: var(--space-2) 0 0;
-  font-size: var(--step--1);
+.genus-timeline-group:focus-visible path,
+.genus-timeline-panel rect:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.genus-timeline-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin-top: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.genus-timeline-tip {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.genus-timeline-source {
+  margin: 0;
   color: var(--ink-muted);
 }
 
-/* --- Most reported regions (dotted-leader ledger) -------------------------- */
-
-.genus-regions {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 2px groove var(--groove);
+.genus-atlas-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
 }
 
-.genus-regions-summary {
-  margin: 0 0 var(--space-3);
-  font-size: var(--step--1);
+.genus-atlas-foot a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.genus-atlas-foot a:hover {
+  color: var(--accent);
+}
+
+.genus-atlas-foot a:first-child {
+  text-transform: none;
+}
+
+/* --- Specimen cabinet ------------------------------------------------------ */
+
+.genus-cabinet {
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.genus-cabinet .genus-kicker-row {
+  border-bottom-color: var(--rule-strong);
+}
+
+.genus-cabinet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.genus-plate {
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  background: var(--paper-deep);
+}
+
+.genus-plate-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.genus-plate-meta > span:first-child {
+  white-space: nowrap;
+}
+
+.genus-plate-specimen {
+  text-align: right;
   color: var(--ink-muted);
 }
 
-.genus-region-list {
-  max-width: 780px;
+.genus-plate-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.genus-plate-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  mix-blend-mode: darken;
+}
+
+.genus-plate-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.85rem;
+}
+
+.genus-plate-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.genus-plate-note {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.genus-cabinet-record {
+  min-width: 0;
+}
+
+.genus-cabinet-heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.genus-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.genus-history-row {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  padding: 0.8rem 0 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.genus-history-year {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.genus-history-entry {
+  min-width: 0;
+}
+
+.genus-history-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.genus-history-body {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.genus-specimen-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genus-specimen-row {
+  padding: 0.8rem 0 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.genus-specimen-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.genus-specimen-label {
+  margin: 0 0 0.22rem;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.genus-specimen-meta {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.genus-specimen-note {
+  margin: 0 0 0.35rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.genus-specimen-credit {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.genus-specimen-credit a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.genus-specimen-credit a:hover {
+  color: var(--ink);
+}
+
+.genus-cabinet-source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+}
+
+.genus-cabinet-source a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.genus-cabinet-source a:hover {
+  color: var(--accent);
+}
+
+/* --- Reference (cream band) ------------------------------------------------ */
+
+.genus-reference {
+  background: var(--paper-deep);
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0 clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.genus-reference-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(240px, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.genus-reference-heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.genus-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  column-gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule-strong);
+  min-width: 0;
+}
+
+.genus-ledger-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: baseline;
+  padding: 0.42rem 0.35rem;
+  border-top: 1px solid var(--rule-strong);
+  font-size: 0.82rem;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.genus-ledger-rank {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.genus-ledger-name {
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.86rem;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+a.genus-ledger-name {
+  border-bottom: 1px solid transparent;
+}
+
+a.genus-ledger-name:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.genus-ledger-row--current {
+  background: var(--groove);
+}
+
+.genus-ledger-row--current .genus-ledger-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.genus-taxonomic-note {
+  margin: 1rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(143, 63, 42, 0.06);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.genus-taxonomic-note-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.genus-source {
+  margin: 0.85rem 0 0;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.genus-reference-missing {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.genus-reading-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 720px) {
-  .genus-region-list {
-    column-count: 2;
-    column-gap: var(--space-6);
-  }
-}
-
-.genus-region-list li {
+.genus-reading-list li {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding: var(--space-1) 0;
-  font-size: var(--step--1);
-  break-inside: avoid;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.8rem 0 0.9rem;
+  border-top: 1px solid var(--rule-strong);
 }
 
-.genus-region-name {
+.genus-reading-list li:last-child {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.genus-reading-list a {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.genus-reading-list a:hover {
   color: var(--ink);
 }
 
-.genus-region-leader {
-  flex: 1;
-  min-width: 1rem;
-  border-bottom: 1px dotted var(--rule-strong);
+.genus-reading-list span {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
 }
 
-.genus-region-count {
-  font-size: var(--step--2);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
+/* --- Responsive ------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+  .genus-reference-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
 }
 
-.genus-regions-more {
-  margin: var(--space-2) 0 0;
-  font-size: var(--step--2);
-  font-style: italic;
-  color: var(--ink-muted);
+@media (max-width: 960px) {
+  .genus-guide-grid,
+  .genus-atlas-grid,
+  .genus-cabinet-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .genus-atlas-title {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .genus-fossil-map {
+    height: clamp(300px, 48vw, 400px);
+  }
+}
+
+@media (max-width: 640px) {
+  .genus-ledger {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    grid-template-rows: none !important;
+  }
+
+  .genus-ledger-row {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .genus-history-row {
+    grid-template-columns: 4.4rem minmax(0, 1fr);
+    gap: 0.2rem 0.55rem;
+  }
+
+  .genus-history-year {
+    font-size: 0.78rem;
+  }
+
+  .genus-facts {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.9rem 1rem;
+  }
+
+  .genus-region-bars li {
+    grid-template-columns: minmax(0, 1fr) 1.4rem minmax(28px, 26%) 2rem;
+  }
+
+  .genus-kicker--end {
+    text-align: left;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .genus-page * {
     transition: none !important;
+    animation: none !important;
   }
 }
